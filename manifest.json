@@ -1,0 +1,25 @@
+{
+  "name": "BYD 차량 안내 · 상담 허브",
+  "short_name": "BYD 상담허브",
+  "description": "BYD 차량 제원·컬러 안내, 보조금 견적서, 삼성카드 할부 및 충전비 계산기",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#0066cc",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

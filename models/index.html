@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BYD 전체 모델 안내</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f0f4f8;
+      --surface-hover: #f8fafc;
+      --border: #e2e8f0;
+      --text: #111827;
+      --muted: #5b6472;
+      --accent: #0066cc;
+      --accent-hover: #0052a3;
+      --accent-soft: #eaf3ff;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* 상단 네비게이션 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+    .brand span {
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0;
+      margin-left: 8px;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: 0.18s;
+    }
+    nav a:hover, nav a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 18px;
+      transition: 0.18s;
+    }
+    .back-link:hover { color: var(--accent); }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 24px 0 24px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .model-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    }
+    .model-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    .card-link-area {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .model-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #eef2f7, #e2e8f0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .model-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .model-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .model-body {
+      padding: 20px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .model-en { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); }
+    .model-body h2 { font-size: 1.25rem; color: var(--text); }
+    .model-desc { font-size: 0.9rem; color: var(--muted); }
+    .spec-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+    .spec-item span { display: block; font-size: 0.76rem; color: var(--muted); }
+    .spec-item strong { font-size: 0.98rem; color: var(--text); }
+    .model-actions {
+      display: flex;
+      gap: 8px;
+      padding: 0 20px 20px;
+    }
+    .btn-detail, .btn-quote {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: 0.18s;
+    }
+    .btn-detail {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-detail:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-quote {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-quote:hover { background: var(--accent-hover); }
+
+    .notice { margin-top: 22px; font-size: 0.82rem; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* 하단 보증 안내 섹션 (EV / DM-i 분리) */
+    .warranty-section {
+      margin-top: 48px;
+      margin-bottom: 16px;
+    }
+    .warranty-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-top: 16px;
+    }
+    .warranty-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .warranty-tabs {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .w-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .w-tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .w-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .w-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.9rem;
+    }
+    .w-table th, .w-table td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .w-table thead th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .w-table tbody td:first-child {
+      color: var(--text);
+      font-weight: 600;
+      width: 62%;
+    }
+    .w-table tbody td:last-child {
+      color: var(--accent);
+      font-weight: 700;
+      width: 38%;
+    }
+    .w-table tbody tr:last-child td { border-bottom: none; }
+    .w-subnote {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .w-foot-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .w-foot-note strong { color: var(--text); }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="../index.html">BYD <span>차량 안내 · 계산기 허브</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="index.html" class="active">전체 모델</a>
+        <a href="../quote.html">견적서</a>
+        <a href="../installment.html">삼성카드 할부</a>
+        <a href="../charging.html">충전비 계산</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <a class="back-link" href="../index.html">← 메인 허브로 돌아가기</a>
+
+    <p class="eyebrow">BYD ALL LINEUP</p>
+    <h1>BYD 전체 모델 라인업</h1>
+    <p class="sub">차종을 선택하면 실내외 컬러 미리보기와 트림별 상세 제원·가격을 확인할 수 있습니다.</p>
+
+    <div class="filter-bar" role="group" aria-label="모델 유형 필터">
+      <button class="filter-btn active" data-filter="all">전체 (6)</button>
+      <button class="filter-btn" data-filter="ev-suv">전기 SUV</button>
+      <button class="filter-btn" data-filter="phev">PHEV SUV</button>
+      <button class="filter-btn" data-filter="sedan-hatch">세단 · 해치백</button>
+    </div>
+
+    <div class="model-grid">
+      <article class="model-card" data-category="ev-suv">
+        <a class="card-link-area" href="sealion7.html">
+          <div class="model-thumb">
+            <img src="../assets/sealion7.webp" alt="BYD 씨라이언 7" onerror="this.style.display='none'" />
+            <span class="model-tag">전기 SUV</span>
+          </div>
+          <div class="model-body">
+            <span class="model-en">BYD SEALION 7</span>
+            <h2>씨라이언 7</h2>
+            <p class="model-desc">스포티한 디자인과 실용적인 공간을 함께 살펴보세요.</p>
+            <div class="spec-row">
+              <div class="spec-item"><span>복합 주행거리</span><strong>398 km</strong></div>
+              <div class="spec-item"><span>공식 가격</span><strong>4,490만원부터</strong></div>
+            </div>
+          </div>
+        </a>
+        <div class="model-actions">
+          <a class="btn-detail" href="sealion7.html">컬러 · 제원 보기</a>
+          <a class="btn-quote" href="../quote.html">견적 내기</a>
+        </div>
+      </article>
+
+      <article class="model-card" data-category="phev">
+        <a class="card-link-area" href="sealion6.html">
+          <div class="model-thumb">
+            <img src="../assets/sealion6.webp" alt="BYD 씨라이언 6 DM-i" onerror="this.style.display='none'" />
+            <span class="model-tag">플러그인 하이브리드 SUV</span>
+          </div>
+          <div class="model-body">
+            <span class="model-en">BYD SEALION 6 DM-i</span>
+            <h2>씨라이언 6 DM-i</h2>
+            <p class="model-desc">EV 주행과 하이브리드 주행을 함께 고려하는 SUV입니다.</p>
+            <div class="spec-row">
+              <div class="spec-item"><span>EV 복합 주행</span><strong>70 km</strong></div>
+              <div class="spec-item"><span>공식 가격</span><strong>3,750만원부터</strong></div>
+            </div>
+          </div>
+        </a>
+        <div class="model-actions">
+          <a class="btn-detail" href="sealion6.html">컬러 · 제원 보기</a>
+          <a class="btn-quote" href="../quote.html">견적 내기</a>
+        </div>
+      </article>
+
+      <article class="model-card" data-category="sedan-hatch">
+        <a class="card-link-area" href="dolphin.html">
+          <div class="model-thumb">
+            <img src="../assets/dolphin.webp" alt="BYD 돌핀" onerror="this.style.display='none'" />
+            <span class="model-tag">전기 해치백</span>
+          </div>
+          <div class="model-body">
+            <span class="model-en">BYD DOLPHIN</span>
+            <h2>돌핀</h2>
+            <p class="model-desc">작은 차체 안에 실용성을 담은 전기 해치백입니다.</p>
+            <div class="spec-row">
+              <div class="spec-item"><span>복합 주행거리</span><strong>307 km</strong></div>
+              <div class="spec-item"><span>공식 가격</span><strong>2,450만원부터</strong></div>
+            </div>
+          </div>
+        </a>
+        <div class="model-actions">
+          <a class="btn-detail" href="dolphin.html">컬러 · 제원 보기</a>
+          <a class="btn-quote" href="../quote.html">견적 내기</a>
+        </div>
+      </article>
+
+      <article class="model-card" data-category="ev-suv">
+        <a class="card-link-area" href="atto3.html">
+          <div class="model-thumb">
+            <img src="../assets/atto3.webp" alt="BYD 아토 3" onerror="this.style.display='none'" />
+            <span class="model-tag">전기 SUV</span>
+          </div>
+          <div class="model-body">
+            <span class="model-en">BYD ATTO 3</span>
+            <h2>아토 3</h2>
+            <p class="model-desc">도심과 주말의 이동을 함께 생각하는 전기 SUV입니다.</p>
+            <div class="spec-row">
+              <div class="spec-item"><span>복합 주행거리</span><strong>321 km</strong></div>
+              <div class="spec-item"><span>공식 가격</span><strong>3,490만원부터</strong></div>
+            </div>
+          </div>
+        </a>
+        <div class="model-actions">
+          <a class="btn-detail" href="atto3.html">컬러 · 제원 보기</a>
+          <a class="btn-quote" href="../quote.html">견적 내기</a>
+        </div>
+      </article>
+
+      <article class="model-card" data-category="sedan-hatch">
+        <a class="card-link-area" href="seal.html">
+          <div class="model-thumb">
+            <img src="../assets/seal.webp" alt="BYD 씰" onerror="this.style.display='none'" />
+            <span class="model-tag">전기 세단</span>
+          </div>
+          <div class="model-body">
+            <span class="model-en">BYD SEAL</span>
+            <h2>씰</h2>
+            <p class="model-desc">후륜구동과 사륜구동을 비교할 수 있는 전기 세단입니다.</p>
+            <div class="spec-row">
+              <div class="spec-item"><span>복합 주행거리</span><strong>449 km</strong></div>
+              <div class="spec-item"><span>공식 가격</span><strong>3,990만원부터</strong></div>
+            </div>
+          </div>
+        </a>
+        <div class="model-actions">
+          <a class="btn-detail" href="seal.html">컬러 · 제원 보기</a>
+          <a class="btn-quote" href="../quote.html">견적 내기</a>
+        </div>
+      </article>
+      <article class="model-card" data-category="ev-suv">
+        <a class="card-link-area" href="ti7.html">
+          <div class="model-thumb">
+            <img src="../assets/ti7.webp" alt="BYD Ti-7" onerror="this.style.display='none'" />
+            <span class="model-tag">출시 예정 · EV</span>
+          </div>
+          <div class="model-body">
+            <span class="model-en">BYD Ti-7</span>
+            <h2>Ti-7</h2>
+            <p class="model-desc">408마력 고출력과 493km 인증 주행거리를 갖춘 출시 예정 EV입니다.</p>
+            <div class="spec-row">
+              <div class="spec-item"><span>상온 복합 주행</span><strong>493 km</strong></div>
+              <div class="spec-item"><span>공식 가격</span><strong>출시 시 공개</strong></div>
+            </div>
+          </div>
+        </a>
+        <div class="model-actions">
+          <a class="btn-detail" href="ti7.html">인증 제원 보기</a>
+          <a class="btn-quote" href="../quote.html">견적 내기</a>
+        </div>
+      </article>
+    </div>
+
+    <p class="notice">
+      ※ 제원·가격은 2026.11.03 국내 공식 모델 페이지 확인 기준이며 보조금·프로모션 적용 전 표시 금액입니다.
+    </p>
+    <section id="warranty" class="warranty-section">
+      <p class="eyebrow">BYD WARRANTY CARE</p>
+      <div class="warranty-head">
+        <div>
+          <h2>보증 케어 안내 (EV · DM-i)</h2>
+          <p class="sub">차량 구분에 따라 보증 항목 및 보증 기간을 확인해 보세요.</p>
+        </div>
+        <div class="warranty-tabs" role="tablist" aria-label="보증 유형 선택">
+          <button type="button" class="w-tab-btn active" id="wTabEv" onclick="setWarrantyTab('ev')">EV (전기차)</button>
+          <button type="button" class="w-tab-btn" id="wTabDmi" onclick="setWarrantyTab('dmi')">DM-i (플러그인 하이브리드)</button>
+        </div>
+      </div>
+
+      <div class="warranty-card">
+        <div class="w-table-wrap">
+          <table class="w-table">
+            <thead>
+              <tr>
+                <th>보증 항목</th>
+                <th>보증 기간</th>
+              </tr>
+            </thead>
+            <tbody id="warrantyTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="w-foot-note">
+          <strong>긴급출동 · 무상 견인:</strong> 상기 보증사항과 함께 긴급출동 서비스 및 무상 견인 서비스가 <strong>6년 혹은 150,000km</strong>까지 제공됩니다.<br />
+          <strong>유의사항:</strong> 보증기간은 차량 인도일로부터 시작되며, 기간과 주행거리 중 먼저 도래하는 시점을 만료로 간주합니다. 보증기간 내 소유주가 변경되더라도 잔여 보증 기간은 차량에 귀속되며, 세부 사항은 보증서 및 BYD 공식 서비스센터 안내를 참고해 주세요.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    BYD 차량 안내 및 스마트 계산기 허브 · 표시 가격 및 사양은 최신 공식 조건에 따라 변동될 수 있습니다.
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".model-card");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          card.style.display = (filter === "all" || card.dataset.category === filter) ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+  <script>
+    const WARRANTY_DATA = {
+      ev: [
+        {
+          item: "구동 배터리 (고전압 배터리)",
+          sub: "8년 혹은 160,000km 중 선도래 시점까지 SOH 70% 이상 유지 보증 (70% 미만 저하 시 보증 서비스 제공)",
+          period: "8년 혹은 160,000km (SOH 70% 이상)"
+        },
+        {
+          item: "구동 장치",
+          sub: "모터, 모터 컨트롤러, DC 어셈블리가 있는 모터 컨트롤러, 고전압 전기 제어 어셈블리",
+          period: "8년 혹은 150,000km"
+        },
+        {
+          item: "차체 및 일반 주요 부품 (녹·부식 및 시동배터리 포함)",
+          sub: "단, 아래 3년/6개월 항목 및 각종 오일·소모품·충전 장비·사은품·냉매 제외 (세부 사항 보증서 참조)",
+          period: "6년 혹은 150,000km"
+        },
+        {
+          item: "차량 전체 조명, 타이어 공기압 모니터링 모듈, 서스펜션, 볼 조인트",
+          sub: "",
+          period: "4년 혹은 100,000km"
+        },
+        {
+          item: "멀티미디어 시스템, 쇼크 업소버, 더스트 커버, 부싱 또는 가스켓, 휠 베어링, PM2.5 측정 장치, AC/DC 충전 포트 어셈블리, USB 충전 포트 커넥터",
+          sub: "",
+          period: "3년 혹은 60,000km"
+        },
+        {
+          item: "에어컨 필터(필터망·미립자 공기 필터·정전기 필터), 차량 키 배터리, 브레이크 패드, 타이어, 와이퍼 블레이드 어셈블리, 전구, 퓨즈, 일반 릴레이(통합 제어 장치 제외)",
+          sub: "",
+          period: "6개월 혹은 10,000km"
+        }
+      ],
+      dmi: [
+        {
+          item: "구동 배터리 (고전압 배터리)",
+          sub: "8년 혹은 160,000km 중 선도래 시점까지 SOH 70% 이상 유지 보증 (70% 미만 저하 시 보증 서비스 제공)",
+          period: "8년 혹은 160,000km (SOH 70% 이상)"
+        },
+        {
+          item: "구동 장치",
+          sub: "모터, 모터 컨트롤러, DC 어셈블리가 있는 모터 컨트롤러, 고전압 전기 제어 어셈블리",
+          period: "8년 혹은 150,000km"
+        },
+        {
+          item: "엔진 포함 차량 전체의 모든 부품 (녹·부식 포함)",
+          sub: "단, 아래 3년/6개월 항목 및 각종 오일·소모품·충전 장비·사은품·냉매 제외 (세부 사항 보증서 참조)",
+          period: "6년 혹은 150,000km"
+        },
+        {
+          item: "차량 전체 조명, 타이어 공기압 모니터링 모듈, 마운트(서포트), 볼 조인트",
+          sub: "",
+          period: "4년 혹은 100,000km"
+        },
+        {
+          item: "멀티미디어 시스템, 쇼크 업소버, 더스트 커버, 부싱 또는 가스켓, 릴리즈 베어링, 휠 베어링, PM2.5 측정 장치, AC/DC 충전 포트 어셈블리, USB 충전 포트 커넥터, 캐니스터 먼지 필터, 연료히터 어셈블리",
+          sub: "",
+          period: "3년 혹은 60,000km"
+        },
+        {
+          item: "흡기 에어크리너, 에어컨 필터(필터망·미립자 공기 필터·정전기 필터), 오일필터, 연료필터, 차량 키 배터리, 브레이크 패드, 클러치 디스크, 타이어, 와이퍼 블레이드 어셈블리, 전구, 점화 플러그, 퓨즈, 일반 릴레이(통합 제어 장치 제외)",
+          sub: "",
+          period: "6개월 혹은 10,000km"
+        }
+      ]
+    };
+
+    function setWarrantyTab(mode) {
+      const isEv = mode === "ev";
+      document.getElementById("wTabEv").classList.toggle("active", isEv);
+      document.getElementById("wTabDmi").classList.toggle("active", !isEv);
+
+      const rows = WARRANTY_DATA[mode] || WARRANTY_DATA.ev;
+      const tbody = document.getElementById("warrantyTableBody");
+      tbody.innerHTML = rows
+        .map(
+          (r) => `
+          <tr>
+            <td>
+              ${r.item}
+              ${r.sub ? `<span class="w-subnote">${r.sub}</span>` : ""}
+            </td>
+            <td>${r.period}</td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    setWarrantyTab("ev");
+  </script>
+</body>
+</html>

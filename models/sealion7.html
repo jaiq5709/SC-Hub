@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BYD 씨라이언 7 컬러 · 제원 · 트림 비교</title>
+  <style>
+
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f0f4f8;
+      --surface-hover: #f8fafc;
+      --border: #e2e8f0;
+      --text: #111827;
+      --muted: #5b6472;
+      --accent: #0066cc;
+      --accent-hover: #0052a3;
+      --accent-soft: #eaf3ff;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* 상단 네비게이션 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+    .brand span {
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0;
+      margin-left: 8px;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: 0.18s;
+    }
+    nav a:hover, nav a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    section { margin-bottom: 56px; }
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    h2 {
+      font-size: clamp(1.35rem, 2.8vw, 1.72rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 26px 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 18px;
+      transition: 0.18s;
+    }
+    .back-link:hover { color: var(--accent); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding: 20px; }
+    }
+    .hero-img {
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #eef2f7, #e2e8f0);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .en-name { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .btn {
+      flex: 1;
+      min-width: 135px;
+      text-align: center;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.18s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-sub { background: var(--surface-soft); border: 1px solid var(--border); color: var(--text); }
+    .btn-sub:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 섹션 바로가기 탭 */
+    .quick-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .quick-nav a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: 0.18s;
+    }
+    .quick-nav a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    /* KPI 카드 */
+    .basis-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-card span { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .kpi-card strong { font-size: 1.25rem; color: var(--text); }
+
+    /* 실내외 컬러 갤러리 */
+    .color-box {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .color-mode-tabs {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .color-viewer {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .color-viewer { grid-template-columns: 1fr; }
+    }
+    .color-stage {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .color-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .stage-fallback {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .stage-fallback .big-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(15, 23, 42, 0.18);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+    }
+    .stage-fallback strong { color: var(--text); font-size: 1rem; }
+    .stage-fallback code {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+    .color-info-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .color-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .color-en {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .swatch-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .swatch-btn:hover { border-color: var(--accent); }
+    .swatch-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .swatch-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      flex-shrink: 0;
+    }
+    .official-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .official-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: 0.18s;
+    }
+    .official-link:hover { background: var(--accent); color: #fff; }
+
+    /* 특징 카드 3종 */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hl-num {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+    }
+    .highlight-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--text); }
+    .highlight-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* 차체 크기 */
+    .dim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .dim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .dim-card span { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+    .dim-card strong { font-size: 1.25rem; color: var(--text); }
+
+    /* 제원 비교 표 */
+    .table-wrap {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    thead th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+    }
+    tbody th {
+      color: var(--muted);
+      font-weight: 600;
+      width: 34%;
+    }
+    tbody tr:first-child td {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+
+    .notice {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* 다른 모델 비교 */
+    .other-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .other-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: 0.18s;
+    }
+    .other-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .other-card span { display: block; font-size: 0.76rem; color: var(--muted); }
+    .other-card strong { font-size: 1.02rem; color: var(--text); }
+    .other-arrow { color: var(--accent); font-weight: 700; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="../index.html">BYD <span>차량 안내 · 계산기 허브</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="index.html">전체 모델</a>
+        <a href="../quote.html">견적서</a>
+        <a href="../installment.html">삼성카드 할부</a>
+        <a href="../charging.html">충전비 계산</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <a class="back-link" href="index.html">← 전체 모델 목록으로 돌아가기</a>
+
+    <section class="hero">
+      <div class="hero-img">
+        <img src="../assets/sealion7.webp" alt="BYD SEALION 7 공식 이미지" onerror="this.style.display='none'" />
+      </div>
+      <div>
+        <span class="badge">전기 SUV</span>
+        <p class="en-name">BYD SEALION 7</p>
+        <h1>유려한 쿠페 라인,<br>일상을 넓히는 전기 SUV.</h1>
+        <p class="sub">스포티한 디자인과 실용적인 공간을 함께 살펴보세요.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="../quote.html">견적서 계산하기</a>
+          <a class="btn btn-sub" href="../installment.html">삼성카드 할부 계산</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick-nav">
+      <a href="#overview">주요 정보 ↓</a>
+      <a href="#colors">실내외 컬러 ↓</a>
+      <a href="#features">디자인 · 특징 ↓</a>
+      <a href="#dimensions">차체 크기 ↓</a>
+      <a href="#specs">트림별 제원 · 가격 ↓</a>
+    </div>
+
+    <section id="overview">
+      <p class="basis-label">SEALION 7 기본 · Plus 기준</p>
+      <div class="kpi-grid">
+        <div class="kpi-card"><span>배터리 용량</span><strong>82.56 kWh</strong></div>
+        <div class="kpi-card"><span>복합 주행거리</span><strong>398 km</strong></div>
+        <div class="kpi-card"><span>휠베이스</span><strong>2,930 mm</strong></div>
+        <div class="kpi-card"><span>공식 시작가</span><strong>4,490만원~</strong></div>
+      </div>
+    </section>
+
+    <section id="colors">
+      <p class="eyebrow">EXTERIOR &amp; INTERIOR COLORS</p>
+      <h2>실내외 컬러 미리보기</h2>
+      <p class="sub">외장과 내장 탭을 전환해 색상을 확인하세요. </p>
+
+      <div class="color-box">
+        <div class="color-mode-tabs" role="tablist">
+          <button class="mode-btn active" id="tab-ext" type="button">외장 컬러</button>
+          <button class="mode-btn" id="tab-int" type="button">내장 컬러</button>
+        </div>
+
+        <div class="color-viewer">
+          <div class="color-stage">
+            <img id="color-img" src="" alt="" />
+            <div class="stage-fallback" id="color-fallback">
+              <div class="big-dot" id="fallback-dot"></div>
+              <strong id="fallback-name"></strong>
+              <span>이미지 파일 또는 온라인 URL 연결 대기 중</span>
+              <code id="fallback-path"></code>
+            </div>
+          </div>
+
+          <div>
+            <p class="color-info-label" id="color-type-label">EXTERIOR COLOR</p>
+            <h3 class="color-title" id="color-title"></h3>
+            <p class="color-en" id="color-en"></p>
+            <div class="swatch-list" id="swatch-list"></div>
+
+            <div class="official-links">
+              <a class="official-link" href="https://www.bydauto.kr/car/byd-sealion7" target="_blank" rel="noopener noreferrer">BYD 코리아 공식 모델 페이지 ↗</a>
+              <a class="official-link" href="https://www.bydauto.kr/purchase/build-my-car" target="_blank" rel="noopener noreferrer">공식 사이트 컬러 조합 보기 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <p class="eyebrow">TAKE A CLOSER LOOK</p>
+      <h2>씨라이언 7의 핵심 특징</h2>
+      <div class="highlight-grid">
+        <article class="highlight-card">
+          <span class="hl-num">01 / 디자인</span>
+          <h3>쿠페 실루엣과 긴 휠베이스</h3>
+          <p>낮게 흐르는 루프 라인과 2,930mm 휠베이스가 특징입니다. 전장 4,830mm의 여유로운 차체 크기를 갖췄습니다.</p>
+        </article>
+        <article class="highlight-card">
+          <span class="hl-num">02 / 공간</span>
+          <h3>전방과 후방의 수납 공간</h3>
+          <p>전방 프렁크 58L, 후방 트렁크 500L로 일상과 레저에 맞춰 짐을 효율적으로 나눠 실을 수 있습니다.</p>
+        </article>
+        <article class="highlight-card">
+          <span class="hl-num">03 / 편의</span>
+          <h3>15.6인치 대형 터치스크린</h3>
+          <p>내비게이션과 차량 설정 등 주요 기능을 15.6인치 고정형 대형 화면에서 직관적으로 확인할 수 있습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="dimensions">
+      <p class="eyebrow">SIZE &amp; SPACE</p>
+      <h2>차체 크기 및 실내 공간</h2>
+      <div class="dim-grid">
+        <div class="dim-card"><span>전장</span><strong>4,830 mm</strong></div>
+        <div class="dim-card"><span>전폭</span><strong>1,925 mm</strong></div>
+        <div class="dim-card"><span>전고</span><strong>1,620 mm</strong></div>
+        <div class="dim-card"><span>축거 (휠베이스)</span><strong>2,930 mm</strong></div>
+      </div>
+    </section>
+
+    <section id="specs">
+      <p class="eyebrow">SPECIFICATIONS</p>
+      <h2>트림별 제원과 공식 가격</h2>
+      <p class="sub">표가 화면보다 넓으면 좌우로 밀어서 비교할 수 있습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>SEALION 7</th><th>SEALION 7 Plus</th><th>Dynamic AWD</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th>공식 판매 가격</th><td>4,490만원</td><td>4,690만원</td><td>5,390만원</td></tr>
+            <tr><th>구동 방식</th><td>후륜 RWD</td><td>후륜 RWD</td><td>사륜 AWD</td></tr>
+            <tr><th>배터리 용량 (kWh)</th><td>82.56</td><td>82.56</td><td>82.56</td></tr>
+            <tr><th>모터 최고 출력 (kW)</th><td>230</td><td>230</td><td>390</td></tr>
+            <tr><th>모터 최대 토크 (Nm)</th><td>380</td><td>380</td><td>690</td></tr>
+            <tr><th>1회 충전 복합 주행거리 (km)</th><td>398</td><td>398</td><td>384</td></tr>
+            <tr><th>복합 전비 (km/kWh)</th><td>4.3</td><td>4.3</td><td>4.0</td></tr>
+            <tr><th>최고속도 (km/h)</th><td>215</td><td>215</td><td>215</td></tr>
+            <tr><th>공차중량 (kg)</th><td>2,225</td><td>2,225</td><td>2,340</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="notice">
+        ※ 가격은 BYD Korea 공식 모델 페이지 확인 기준(2026.11.03)이며 보조금 및 프로모션 적용 전 금액입니다.<br />
+        ※ 주행거리와 에너지 소비 효율은 도로·기온·적재량·운전 방법에 따라 달라질 수 있습니다.
+      </p>
+    </section>
+
+    <section>
+      <p class="eyebrow">EXPLORE MORE</p>
+      <h2>다른 BYD 모델 비교하기</h2>
+      <div class="other-grid">
+        <a class="other-card" href="sealion6.html">
+          <div><span>플러그인 하이브리드 SUV</span><strong>씨라이언 6 DM-i</strong></div>
+          <span class="other-arrow">↗</span>
+        </a>
+        <a class="other-card" href="dolphin.html">
+          <div><span>전기 해치백</span><strong>돌핀</strong></div>
+          <span class="other-arrow">↗</span>
+        </a>
+        <a class="other-card" href="atto3.html">
+          <div><span>전기 SUV</span><strong>아토 3</strong></div>
+          <span class="other-arrow">↗</span>
+        </a>
+        <a class="other-card" href="seal.html">
+          <div><span>전기 세단</span><strong>씰</strong></div>
+          <span class="other-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    BYD 차량 안내 및 스마트 계산기 허브 · 표시 가격 및 사양은 최신 공식 조건에 따라 변동될 수 있습니다.
+  </footer>
+
+  <script>
+    // 아래 img 값에 온라인 이미지 링크(https://...) 또는 assets/ 폴더 파일명을 넣으면 바로 표시됩니다.
+    const COLOR_DATA = {
+  "exterior": [
+    {
+      "name": "오로라 화이트",
+      "en": "Aurora White",
+      "swatch": "#f4f5f7",
+      "img": "../assets/sealion7-ext-white.webp"
+    },
+    {
+      "name": "코스모스 블랙",
+      "en": "Cosmos Black",
+      "swatch": "#1b1e24",
+      "img": "../assets/sealion7-ext-black.webp"
+    },
+    {
+      "name": "아틀란티스 그레이",
+      "en": "Atlantis Grey",
+      "swatch": "#5e6d7d",
+      "img": "../assets/sealion7-ext-atlantis.webp"
+    },
+    {
+      "name": "샤크 그레이",
+      "en": "Shark Grey",
+      "swatch": "#8d959e",
+      "img": "../assets/sealion7-ext-shark.webp"
+    }
+  ],
+  "interior": [
+    {
+      "name": "블랙",
+      "en": "Black",
+      "swatch": "#22262e",
+      "img": "../assets/sealion7-int-black.webp"
+    },
+    {
+      "name": "타히티 블루",
+      "en": "Tahiti Blue",
+      "swatch": "#2d4c6e",
+      "img": "../assets/sealion7-int-blue.webp"
+    }
+  ]
+};
+
+    let currentMode = "exterior";
+    let currentIndex = 0;
+
+    const tabExt = document.getElementById("tab-ext");
+    const tabInt = document.getElementById("tab-int");
+    const colorImg = document.getElementById("color-img");
+    const fallback = document.getElementById("color-fallback");
+    const fallbackDot = document.getElementById("fallback-dot");
+    const fallbackName = document.getElementById("fallback-name");
+    const fallbackPath = document.getElementById("fallback-path");
+    const typeLabel = document.getElementById("color-type-label");
+    const titleEl = document.getElementById("color-title");
+    const enEl = document.getElementById("color-en");
+    const swatchList = document.getElementById("swatch-list");
+
+    function renderColor() {
+      const list = COLOR_DATA[currentMode];
+      const item = list[currentIndex] || list[0];
+
+      tabExt.classList.toggle("active", currentMode === "exterior");
+      tabInt.classList.toggle("active", currentMode === "interior");
+      typeLabel.textContent = currentMode === "exterior" ? "EXTERIOR COLOR" : "INTERIOR COLOR";
+      titleEl.textContent = item.name;
+      enEl.textContent = item.en;
+
+      colorImg.style.display = "block";
+      fallback.style.display = "none";
+      colorImg.alt = "씨라이언 7 " + item.name;
+      colorImg.onerror = () => {
+        colorImg.style.display = "none";
+        fallback.style.display = "flex";
+        fallbackDot.style.background = item.swatch;
+        fallbackName.textContent = item.name + " (" + item.en + ")";
+        fallbackPath.textContent = item.img;
+      };
+      colorImg.src = item.img;
+
+      swatchList.innerHTML = "";
+      list.forEach((c, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch-btn" + (idx === currentIndex ? " active" : "");
+        btn.innerHTML = '<span class="swatch-dot" style="background:' + c.swatch + '"></span>' + c.name;
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          renderColor();
+        });
+        swatchList.appendChild(btn);
+      });
+    }
+
+    tabExt.addEventListener("click", () => { currentMode = "exterior"; currentIndex = 0; renderColor(); });
+    tabInt.addEventListener("click", () => { currentMode = "interior"; currentIndex = 0; renderColor(); });
+
+    renderColor();
+  </script>
+</body>
+</html>
