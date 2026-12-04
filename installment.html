@@ -46,58 +46,51 @@
     }
 
 
-    /* 최상단 공통 네비게이션 바 (index.html 기준 통일) */
+    /* 최상단 공통 네비게이션 바 */
     .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 110;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid #e2e8f0;
     }
     .top-nav-inner {
-      max-width: 1120px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
     .top-nav-brand {
-      font-size: 1.15rem;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #111827;
+      letter-spacing: 0.06em;
+      color: var(--text-main);
       text-decoration: none;
-    }
-    .top-nav-brand span {
-      font-weight: 500;
-      font-size: 0.85rem;
-      color: #5b6472;
-      letter-spacing: 0;
-      margin-left: 8px;
     }
     .top-nav-links {
       display: flex;
       gap: 6px;
-      flex-wrap: wrap;
       align-items: center;
     }
     .top-nav-links a {
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: #5b6472;
       text-decoration: none;
-      transition: 0.18s;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      transition: all 0.15s;
     }
-    .top-nav-links a:hover,
-    .top-nav-links a.active {
-      background: #eaf3ff;
-      color: #0066cc;
+    .top-nav-links a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
     }
 
     header {
@@ -711,10 +704,30 @@
 
     .quote-sheet-meta {
       font-size: 11.5px;
-      color: var(--text-muted);
+      color: var(--text-sub);
       text-align: right;
-      line-height: 1.4;
+      line-height: 1.45;
       white-space: nowrap;
+    }
+
+    .qs-manager-highlight {
+      display: inline-block;
+      margin-top: 4px;
+      background: var(--primary-light);
+      border: 1px solid #c9ddf7;
+      color: var(--primary-dark);
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .qs-manager-highlight .mgr-tel {
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 900;
+      margin-left: 3px;
     }
 
     .quote-meta-grid {
@@ -936,13 +949,11 @@
 
 <nav class="top-nav-bar no-export" aria-label="주 메뉴">
   <div class="top-nav-inner">
-    <a class="top-nav-brand" href="index.html">BYD <span>차량 안내 · 계산기 허브</span></a>
+    <a class="top-nav-brand" href="index.html">BYD</a>
     <div class="top-nav-links">
       <a href="index.html">홈</a>
-      <a href="models/index.html">모델 안내</a>
+      <a href="models/index.html">모델안내</a>
       <a href="quote.html">견적서</a>
-      <a href="installment.html" class="active">삼성카드 할부</a>
-      <a href="charging.html">충전비 계산</a>
     </div>
   </div>
 </nav>
@@ -1117,7 +1128,11 @@
         <div class="quote-sheet-title">삼성카드 다이렉트 오토 금융 견적서</div>
         <div class="quote-sheet-subtitle">카드할부 원리금균등상환 및 선납금(일시불) 캐시백 요약</div>
       </div>
-      <div class="quote-sheet-meta" id="quoteSheetDate">견적일: -</div>
+      <div class="quote-sheet-meta">
+        <div>견적일: <strong id="quoteSheetDate">-</strong></div>
+        <div>딜러사: <strong id="qsDealer">DT Networks</strong> · 전시장: <strong id="qsShowroom">BYD 분당전시장</strong></div>
+        <div class="qs-manager-highlight">담당자: <strong id="qsManagerName">정찬우 과장</strong> <span class="mgr-tel" id="qsManagerPhone">010-9647-5709</span></div>
+      </div>
     </div>
 
     <div class="quote-meta-grid">
@@ -1275,13 +1290,40 @@
     const mm = String(now.getMonth() + 1).padStart(2, "0");
     const dd = String(now.getDate()).padStart(2, "0");
     const qDate = document.getElementById("quoteSheetDate");
-    if (qDate) qDate.textContent = `견적일: ${yyyy}.${mm}.${dd}`;
+    if (qDate) qDate.textContent = `${yyyy}.${mm}.${dd}`;
   }
 
 
 
   function printOrPdf() {
-    updateDocDate();
+    const PROFILE_KEY = "byd_sales_profile";
+  const DEFAULT_PROFILE = {
+    dealer: "DT Networks",
+    showroom: "BYD 분당전시장",
+    name: "정찬우 과장",
+    phone: "010-9647-5709"
+  };
+
+  function loadSalesProfile() {
+    let p = Object.assign({}, DEFAULT_PROFILE);
+    try {
+      const raw = localStorage.getItem(PROFILE_KEY);
+      if (raw) p = Object.assign(p, JSON.parse(raw));
+    } catch (e) {}
+
+    const dealerEl = document.getElementById("qsDealer");
+    const showroomEl = document.getElementById("qsShowroom");
+    const nameEl = document.getElementById("qsManagerName");
+    const phoneEl = document.getElementById("qsManagerPhone");
+
+    if (dealerEl) dealerEl.textContent = p.dealer || DEFAULT_PROFILE.dealer;
+    if (showroomEl) showroomEl.textContent = p.showroom || DEFAULT_PROFILE.showroom;
+    if (nameEl) nameEl.textContent = p.name || DEFAULT_PROFILE.name;
+    if (phoneEl) phoneEl.textContent = p.phone || DEFAULT_PROFILE.phone;
+  }
+
+  loadSalesProfile();
+  updateDocDate();
     const prevTitle = document.title;
     const now = new Date();
     const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
@@ -1300,6 +1342,7 @@
       return;
     }
 
+    loadSalesProfile();
     updateDocDate();
     btn.innerHTML = "<span>생성 중...</span>";
     btn.disabled = true;
