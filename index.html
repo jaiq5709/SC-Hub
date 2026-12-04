@@ -87,6 +87,26 @@
       background: var(--accent-soft);
       color: var(--accent);
     }
+    .nav-settings-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.18s;
+      margin-left: 4px;
+    }
+    .nav-settings-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
     main {
       max-width: 1120px;
@@ -490,6 +510,22 @@
       outline: none;
     }
     .m-field input:focus { border-color: var(--accent); }
+    .modal-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0 12px;
+    }
+    .modal-pwa-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
     .modal-actions {
       display: flex;
       gap: 8px;
@@ -516,18 +552,19 @@
         <a href="quote.html">견적서</a>
         <a href="installment.html">삼성카드 할부</a>
         <a href="charging.html">충전비 계산</a>
+        <button type="button" class="nav-settings-btn" onclick="openProfileModal()" title="영업사원 정보 및 앱 설정" aria-label="영업사원 정보 및 앱 설정">⚙️</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <div class="sales-bar">
+    <div class="sales-bar" id="initialSetupBar">
       <div class="sales-bar-info" id="salesProfileSummary">
-        담당자 정보: <strong>미설정 (기본값 사용 중)</strong>
+        최초 1회 <strong>내 영업사원 정보</strong>를 설정하면 견적서에 자동 반영됩니다.
       </div>
       <div class="sales-bar-actions">
-        <button type="button" class="btn-mini" onclick="openProfileModal()">내 영업사원 정보 설정</button>
-        <button type="button" class="btn-mini primary" id="pwaInstallBtn" onclick="handleInstallClick()">앱으로 설치</button>
+        <button type="button" class="btn-mini primary" onclick="openProfileModal()">내 정보 설정하기</button>
+        <button type="button" class="btn-mini" id="pwaInstallBtn" onclick="handleInstallClick()">앱으로 설치</button>
       </div>
     </div>
     <section id="tools">
@@ -883,6 +920,13 @@
         <button type="button" class="btn-mini" onclick="closeProfileModal()">취소</button>
         <button type="button" class="btn-mini primary" onclick="saveProfile()">저장하기</button>
       </div>
+      <div id="modalPwaWrap">
+        <div class="modal-divider"></div>
+        <div class="modal-pwa-row">
+          <span>홈 화면에 앱처럼 추가해 바로 실행</span>
+          <button type="button" class="btn-mini" onclick="handleInstallClick()">앱으로 설치</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -903,13 +947,23 @@
       return null;
     }
 
+    function isStandaloneMode() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
     function renderProfileSummary() {
       const p = getSavedProfile();
-      const el = document.getElementById("salesProfileSummary");
-      if (p) {
-        el.innerHTML = `견적서 담당자: <strong>${p.showroom} · ${p.name}</strong> (${p.phone})`;
-      } else {
-        el.innerHTML = `견적서 담당자: <strong>기본 정보 사용 중</strong> (본인 정보로 변경 가능)`;
+      const bar = document.getElementById("initialSetupBar");
+      const pwaBtn = document.getElementById("pwaInstallBtn");
+      const modalPwaWrap = document.getElementById("modalPwaWrap");
+
+      if (isStandaloneMode()) {
+        if (pwaBtn) pwaBtn.style.display = "none";
+        if (modalPwaWrap) modalPwaWrap.style.display = "none";
+      }
+
+      if (bar) {
+        bar.style.display = p ? "none" : "flex";
       }
     }
 
