@@ -88,23 +88,19 @@
       color: var(--accent);
     }
     .nav-settings-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
+      border: none;
+      background: transparent;
+      padding: 7px 13px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
       color: var(--muted);
-      font-size: 0.95rem;
       cursor: pointer;
       transition: 0.18s;
-      margin-left: 4px;
     }
     .nav-settings-btn:hover {
       background: var(--accent-soft);
-      border-color: var(--accent);
       color: var(--accent);
     }
 
@@ -552,7 +548,7 @@
         <a href="quote.html">견적서</a>
         <a href="installment.html">삼성카드 할부</a>
         <a href="charging.html">충전비 계산</a>
-        <button type="button" class="nav-settings-btn" onclick="openProfileModal()" title="영업사원 정보 및 앱 설정" aria-label="영업사원 정보 및 앱 설정">⚙️</button>
+        <button type="button" class="nav-settings-btn" onclick="openProfileModal()">설정</button>
       </nav>
     </div>
   </header>
