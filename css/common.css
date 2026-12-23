@@ -3430,3 +3430,96 @@ body.page-hub .nav-settings-btn {
   padding: 5px 9px;
   white-space: nowrap;
 }
+
+/* 하나캐피탈 견적서 A4 1페이지 PNG 캡처 전용 컴팩트 고정 규격 (794px 기준) */
+.capture-a4-lock#fullQuoteSheet {
+  width: 794px !important;
+  max-width: 794px !important;
+  padding: 18px 22px !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  line-height: 1.32 !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .quote-sheet-header {
+  padding-bottom: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .quote-sheet-title {
+  font-size: 20px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .quote-meta-grid {
+  gap: 6px !important;
+  margin-bottom: 8px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .quote-meta-item {
+  padding: 6px 10px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .quote-block-title {
+  margin: 9px 0 4px !important;
+  font-size: 12px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .quote-table {
+  font-size: 12px !important;
+  margin-bottom: 5px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .quote-table th,
+.capture-a4-lock#fullQuoteSheet .quote-table td {
+  padding: 5px 9px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .quote-memo-box {
+  margin-top: 7px !important;
+  padding: 6px 9px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .quote-memo-box textarea {
+  min-height: 26px !important;
+  font-size: 11px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .doc-section {
+  margin-top: 7px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .doc-head {
+  padding: 4px 9px !important;
+  font-size: 11px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .doc-table {
+  font-size: 10px !important;
+  line-height: 1.32 !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .doc-table th,
+.capture-a4-lock#fullQuoteSheet .doc-table td {
+  padding: 4px 8px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .doc-notes {
+  padding: 4px 8px !important;
+  font-size: 9.5px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .quote-footer-note {
+  margin-top: 6px !important;
+  font-size: 10px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .byd-biz-card {
+  margin-top: 7px !important;
+  padding: 7px 10px !important;
+}
+
+.capture-a4-lock#fullQuoteSheet .byd-disclaimer-box {
+  margin-top: 5px !important;
+  padding: 5px 9px !important;
+  font-size: 9.5px !important;
+}
