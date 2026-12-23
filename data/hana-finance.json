@@ -1,0 +1,192 @@
+{
+  "version": "2026.12.23",
+  "displayDate": "2026.12 기준",
+  "productName": "오토할부",
+  "providerName": "하나캐피탈",
+  "rates": {
+    "irrNormal": 0.0534,
+    "irrDeferred": 0.0634,
+    "feeRate1": 0.0055,
+    "feeRate1RoundDigits": -2,
+    "feeRate2": 0.015,
+    "feeRate2RoundDigits": -1,
+    "paymentRoundUpDigits": -1,
+    "feeCap": {
+      "threshold": 5000000,
+      "rateLow": 0.03,
+      "baseHigh": 150000,
+      "rateHigh": 0.0225,
+      "fee2Multiplier": 1.03412
+    }
+  },
+  "limits": {
+    "minLoanAmount": 10000000,
+    "terms": [12, 24, 36, 48, 60],
+    "deferredTerms": [36, 48, 60],
+    "deferredDownRateMin": 0.10,
+    "deferredDownRateMax": 0.30,
+    "deferredMinRate": 0.10
+  },
+  "defaults": {
+    "deliveryCost": 72600,
+    "regCost": 66900,
+    "evTax": {
+      "taxRate": 0.07,
+      "vatDivisor": 1.1,
+      "reductionLimit": 1400000,
+      "roundUnit": 10
+    }
+  },
+  "maxDeferredRates": {
+    "ATTO 3":    { "36": 0.43, "48": 0.37, "60": 0.31 },
+    "SEAL":      { "36": 0.42, "48": 0.36, "60": 0.30 },
+    "SEALION 7": { "36": 0.44, "48": 0.38, "60": 0.32 },
+    "Dolphin":   { "36": 0.43, "48": 0.37, "60": 0.31 },
+    "SEALION 6": { "36": 0.43, "48": 0.37, "60": 0.31 }
+  },
+  "interestSubsidyRules": {
+    "SEALION 6": {
+      "label": "SEALION 6 DM-i 및 AWD",
+      "allowDeferred": true,
+      "maxAmount": 1520000,
+      "note": "정상할부 및 유예할부 대상 · 최대 1,520,000원"
+    },
+    "Dolphin": {
+      "label": "Dolphin 및 Dolphin Active",
+      "allowDeferred": false,
+      "maxAmount": 1260000,
+      "note": "정상할부 限 (유예할부 적용 불가) · 최대 1,260,000원"
+    }
+  },
+  "trims": [
+    {
+      "code": "ATTO3",
+      "baseModel": "ATTO 3",
+      "trim": "ATTO 3 Plus 27MY",
+      "price": 34900000,
+      "noEvTaxReduction": false,
+      "subsidyEligible": true,
+      "extColors": ["Ski White", "Parkour Red", "Cosmos Black", "Time Grey", "Atlantis Gray", "Athene Blue"],
+      "intColors": ["Beige+Brown", "Grey"]
+    },
+    {
+      "code": "ATTO3",
+      "baseModel": "ATTO 3",
+      "trim": "ATTO 3 Plus",
+      "price": 33500000,
+      "noEvTaxReduction": false,
+      "subsidyEligible": true,
+      "extColors": ["Ski White", "Cosmos Black", "Time Grey", "Atlantis Gray"],
+      "intColors": ["Black"]
+    },
+    {
+      "code": "SEAL",
+      "baseModel": "SEAL",
+      "trim": "SEAL RWD",
+      "price": 39900000,
+      "noEvTaxReduction": false,
+      "subsidyEligible": true,
+      "extColors": ["Aurora White", "Cosmos Black", "Atlantis Gray", "Shark Gray"],
+      "intColors": ["Thaumas Black"]
+    },
+    {
+      "code": "SEAL",
+      "baseModel": "SEAL",
+      "trim": "SEAL Plus RWD",
+      "price": 41900000,
+      "noEvTaxReduction": false,
+      "subsidyEligible": true,
+      "extColors": ["Aurora White", "Cosmos Black", "Atlantis Gray", "Shark Gray"],
+      "intColors": ["Thaumas Black"]
+    },
+    {
+      "code": "SEAL",
+      "baseModel": "SEAL",
+      "trim": "SEAL Dynamic AWD",
+      "price": 46900000,
+      "noEvTaxReduction": false,
+      "subsidyEligible": true,
+      "extColors": ["Aurora White", "Cosmos Black", "Atlantis Gray", "Shark Gray"],
+      "intColors": ["Thaumas Black"]
+    },
+    {
+      "code": "SEALION7",
+      "baseModel": "SEALION 7",
+      "trim": "SEALION 7",
+      "price": 44900000,
+      "noEvTaxReduction": false,
+      "subsidyEligible": true,
+      "extColors": ["Aurora White", "Cosmos Black", "Atlantis Gray", "Shark Gray"],
+      "intColors": ["Tahiti Blue", "Thaumas Black", "Black"]
+    },
+    {
+      "code": "SEALION7",
+      "baseModel": "SEALION 7",
+      "trim": "SEALION 7 Plus",
+      "price": 46900000,
+      "noEvTaxReduction": false,
+      "subsidyEligible": true,
+      "extColors": ["Aurora White", "Cosmos Black", "Atlantis Gray", "Shark Gray"],
+      "intColors": ["Tahiti Blue", "Thaumas Black", "Black"]
+    },
+    {
+      "code": "SEALION7",
+      "baseModel": "SEALION 7",
+      "trim": "SEALION 7 Dynamic AWD",
+      "price": 53900000,
+      "noEvTaxReduction": true,
+      "subsidyEligible": false,
+      "extColors": ["Aurora White", "Cosmos Black", "Atlantis Gray", "Shark Gray"],
+      "intColors": ["Tahiti Blue", "Thaumas Black", "Black"]
+    },
+    {
+      "code": "DOLPHIN",
+      "baseModel": "Dolphin",
+      "trim": "DOLPHIN",
+      "price": 24500000,
+      "noEvTaxReduction": false,
+      "subsidyEligible": true,
+      "extColors": ["Ski White", "Sand White"],
+      "intColors": ["Grey & Black"]
+    },
+    {
+      "code": "DOLPHIN",
+      "baseModel": "Dolphin",
+      "trim": "DOLPHIN Active",
+      "price": 29200000,
+      "noEvTaxReduction": false,
+      "subsidyEligible": true,
+      "extColors": ["Ski White", "Sand White", "Time Grey & Ski White", "Cosmos Black & Atlantis Gray"],
+      "intColors": ["Grey & Black"]
+    },
+    {
+      "code": "SEALION6",
+      "baseModel": "SEALION 6",
+      "trim": "SEALION 6 DM-i",
+      "price": 37500000,
+      "noEvTaxReduction": true,
+      "subsidyEligible": false,
+      "extColors": ["Aurora White", "Cosmos Black", "Stone Grey", "Time Grey"],
+      "intColors": ["Black / Brown", "Black"]
+    },
+    {
+      "code": "SEALION6",
+      "baseModel": "SEALION 6",
+      "trim": "SEALION 6 AWD",
+      "price": 41900000,
+      "noEvTaxReduction": true,
+      "subsidyEligible": false,
+      "extColors": ["Aurora White", "Cosmos Black", "Stone Grey", "Time Grey"],
+      "intColors": ["Black / Brown", "Black"]
+    }
+  ],
+  "documents": {
+    "individual": "운전면허증 / 재직증명서 / 원천징수영수증 / 자동이체 통장 / 소득금액증명원 / 재산세과세표준증명원 / 자격증(전문직 한정)",
+    "soleProprietor": "운전면허증 사본 / 사업자등록증 사본 / 부가가치세과세표준증명원",
+    "corporate": "사업자등록증 / 법인등기부등본 / 법인인감증명서 / 최근 2개년도 재무제표 / 주주명부 / 자동이체 통장 / 대표이사(신분증, 인감증명서, 재산세과세표준증명원)",
+    "notes": [
+      "※ (개인/법인) 인감증명서, 주민등록등본, 법인등기부등본은 계약체결시점 3개월 이내 발급분만 인정합니다.",
+      "※ 연대보증인 필요서류도 동일합니다."
+    ]
+  }
+}

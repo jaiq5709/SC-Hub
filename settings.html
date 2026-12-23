@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>내 명함 설정 · BYD 상담 허브</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0066cc" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BYD 상담허브" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="css/common.css" />
+</head>
+<body class="page-hub">
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">BYD <span>차량 안내 · 계산기 허브</span></a>
+      <nav aria-label="주 메뉴">
+        <a href="index.html">홈</a>
+        <a href="models/index.html">모델 안내</a>
+        <a href="quote.html">견적서</a>
+        <a href="installment.html">삼성카드</a>
+        <a href="hana-installment.html">하나캐피탈</a>
+        <a href="charging.html">충전비 계산</a>
+        <a href="settings.html" class="active">내 명함 설정</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="settings-wrap">
+      <a class="back-link" href="index.html">← 메인 허브로 돌아가기</a>
+
+      <p class="eyebrow">BUSINESS CARD SETTINGS</p>
+      <h1>내 명함 설정</h1>
+      <p class="sub" style="margin-bottom: 22px;">
+        영업사원 정보를 한 번 저장해 두면 견적서와 삼성카드 할부 요약서 하단에 담당자 명함이 자동으로 표시됩니다.
+      </p>
+
+      <div id="settingsToast" class="settings-toast" role="status" aria-live="polite"></div>
+
+      <section class="settings-card" aria-label="기본 프로필 입력">
+        <h2>기본 정보</h2>
+        <div class="form-grid-2">
+          <div class="s-field">
+            <label for="profName">이름</label>
+            <input type="text" id="profName" placeholder="예: 홍길동" autocomplete="name" />
+          </div>
+          <div class="s-field">
+            <label for="profTitle">직급</label>
+            <input type="text" id="profTitle" placeholder="예: 과장" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="s-field">
+            <label for="profDealer">소속 딜러사</label>
+            <input type="text" id="profDealer" placeholder="예: BYD 공식 딜러" />
+          </div>
+          <div class="s-field">
+            <label for="profShowroom">소속 전시장</label>
+            <input type="text" id="profShowroom" placeholder="예: OO전시장" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="s-field">
+            <label for="profPhone">전화번호</label>
+            <input type="tel" id="profPhone" placeholder="예: 010-1234-5678" autocomplete="tel" />
+          </div>
+          <div class="s-field">
+            <label for="profKakao">카카오톡 오픈채팅 링크 (선택)</label>
+            <input type="url" id="profKakao" placeholder="예: https://open.kakao.com/o/..." />
+          </div>
+        </div>
+
+        <div class="s-field">
+          <label for="profTagline">한 줄 안내 문구 (선택)</label>
+          <input type="text" id="profTagline" placeholder="예: 시승 · 보조금 · 금융 맞춤 상담 도와드립니다." maxlength="80" />
+        </div>
+      </section>
+
+      <section class="settings-card" aria-label="카카오톡 QR 이미지 등록">
+        <h2>카카오톡 QR 이미지 (선택)</h2>
+        <div class="qr-upload-box">
+          <div class="qr-preview-frame" id="qrPreviewFrame">
+            <span>등록된 QR 없음</span>
+          </div>
+          <div class="qr-upload-controls">
+            <input type="file" id="qrFileInput" accept="image/*" style="display: none;" />
+            <div class="qr-btn-row">
+              <button type="button" class="settings-btn primary" id="qrSelectBtn">QR 이미지 업로드</button>
+              <button type="button" class="settings-btn danger" id="qrDeleteBtn" style="display: none;">QR 삭제</button>
+            </div>
+            <p class="qr-hint">
+              업로드한 이미지는 기기 저장 공간 보호를 위해 가로·세로 최대 <strong>240px 이하</strong>로 자동 축소되어 저장됩니다.
+            </p>
+            <p class="qr-status" id="qrStatusText" style="display: none;"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-card" aria-label="명함 미리보기">
+        <h2>견적서 하단 명함 미리보기</h2>
+        <div id="liveBizPreview"></div>
+      </section>
+
+      <div class="settings-actions">
+        <button type="button" class="settings-btn primary" id="saveBtn">저장하기</button>
+        <button type="button" class="settings-btn danger" id="resetBtn">명함 초기화</button>
+        <a class="settings-btn" href="index.html">메인으로 돌아가기</a>
+      </div>
+
+      <!-- 개인정보 처리 안내 (법적 필수 항목) -->
+      <section class="settings-card privacy-section" aria-label="개인정보 처리 안내" style="margin-top: 22px;">
+        <h2>개인정보 처리 안내</h2>
+        <div class="privacy-box">
+          <p class="privacy-lead">
+            <strong>고객명, 상담 메모, 영업사원 프로필은 외부 서버로 전송·수집되지 않으며 현재 기기 내부에만 저장됩니다.</strong>
+          </p>
+          <ul class="privacy-list">
+            <li>저장 항목: 담당자 명함 정보 및 QR 이미지, 견적 저장함(최대 50건), 오프라인용 차량·보조금 데이터 캐시</li>
+            <li>저장 위치: 현재 브라우저/앱 기기 내부 저장소(<code>localStorage</code> · <code>sessionStorage</code>)</li>
+            <li>삭제 방법: 아래 완전 초기화 버튼을 누르면 저장된 모든 데이터가 기기에서 즉시 삭제됩니다.</li>
+          </ul>
+          <div class="privacy-actions">
+            <button type="button" class="settings-btn danger" id="clearAllDataBtn">저장된 모든 데이터(프로필·견적함·캐시) 완전 초기화</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 운영 창구: 데이터 오류 / 보조금 변동 제보 -->
+      <section class="settings-card report-section" aria-label="데이터 오류 및 보조금 변동 제보">
+        <h2>데이터 오류 / 보조금 변동 제보</h2>
+        <p class="report-desc">
+          차량 공식 가격, 지자체 보조금 마감 여부, 금융 조건 변동 사항이 있다면 아래 버튼으로 제보해 주세요.
+        </p>
+        <div class="report-actions">
+          <button type="button" class="settings-btn" id="reportErrorBtn">데이터 오류 / 보조금 변동 제보하기 ↗</button>
+          <span class="report-version-note" id="reportVersionNote">데이터 기준일 확인 중...</span>
+        </div>
+      </section>
+
+      <p class="privacy-note">
+        본 안내 페이지는 외부 분석 추적이나 광고 SDK를 사용하지 않으며, 모든 상담 정보는 현재 기기 내부에만 보관됩니다.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    BYD 차량 안내 및 스마트 계산기 허브 · 기기 내부 로컬 저장소(localStorage) 전용
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data-fallback.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script>
+    let currentQrImage = "";
+    let currentReportUrl = "";
+
+    const elName = document.getElementById("profName");
+    const elTitle = document.getElementById("profTitle");
+    const elDealer = document.getElementById("profDealer");
+    const elShowroom = document.getElementById("profShowroom");
+    const elPhone = document.getElementById("profPhone");
+    const elKakao = document.getElementById("profKakao");
+    const elTagline = document.getElementById("profTagline");
+    const elQrInput = document.getElementById("qrFileInput");
+    const elQrFrame = document.getElementById("qrPreviewFrame");
+    const elQrDelete = document.getElementById("qrDeleteBtn");
+    const elQrStatus = document.getElementById("qrStatusText");
+    const elPreview = document.getElementById("liveBizPreview");
+    const elToast = document.getElementById("settingsToast");
+    const elReportNote = document.getElementById("reportVersionNote");
+
+    function showToast(msg, isError) {
+      elToast.textContent = msg;
+      elToast.className = "settings-toast visible" + (isError ? " is-error" : "");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      clearTimeout(window.__bydSettingsToastTimer);
+      window.__bydSettingsToastTimer = setTimeout(() => {
+        elToast.classList.remove("visible");
+      }, 3600);
+    }
+
+    function collectFormData() {
+      return {
+        name: elName.value.trim(),
+        title: elTitle.value.trim(),
+        dealer: elDealer.value.trim(),
+        showroom: elShowroom.value.trim(),
+        phone: elPhone.value.trim(),
+        kakaoLink: elKakao.value.trim(),
+        tagline: elTagline.value.trim(),
+        qrImage: currentQrImage
+      };
+    }
+
+    function renderQrPreview() {
+      if (currentQrImage) {
+        elQrFrame.innerHTML = `<img src="${currentQrImage}" alt="카카오톡 QR 미리보기" />`;
+        elQrDelete.style.display = "inline-flex";
+      } else {
+        elQrFrame.innerHTML = `<span>등록된 QR 없음</span>`;
+        elQrDelete.style.display = "none";
+        elQrStatus.style.display = "none";
+      }
+    }
+
+    function renderLivePreview() {
+      const data = collectFormData();
+      if (window.BydStorage.hasProfile(data)) {
+        elPreview.innerHTML = window.BydStorage.renderBusinessCardHtml(data);
+      } else {
+        elPreview.innerHTML = `<p style="font-size:0.86rem; color:var(--muted); text-align:center; padding:14px 8px;">위 항목을 입력하면 견적서 하단에 표시될 명함이 여기에 미리 표시됩니다.</p>`;
+      }
+    }
+
+    function populateForm(profile) {
+      const p = profile || {};
+      elName.value = p.name || "";
+      elTitle.value = p.title || "";
+      elDealer.value = p.dealer || "";
+      elShowroom.value = p.showroom || "";
+      elPhone.value = p.phone || "";
+      elKakao.value = p.kakaoLink || "";
+      elTagline.value = p.tagline || "";
+      currentQrImage = p.qrImage || "";
+      renderQrPreview();
+      if (currentQrImage) {
+        const kb = Math.max(1, Math.round((currentQrImage.length * 3) / 4 / 1024));
+        elQrStatus.textContent = `저장된 QR 이미지 사용 중 (약 ${kb}KB)`;
+        elQrStatus.style.display = "block";
+      }
+      renderLivePreview();
+    }
+
+    [elName, elTitle, elDealer, elShowroom, elPhone, elKakao, elTagline].forEach((input) => {
+      input.addEventListener("input", renderLivePreview);
+    });
+
+    document.getElementById("qrSelectBtn").addEventListener("click", () => {
+      elQrInput.click();
+    });
+
+    elQrInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const resized = await window.BydStorage.resizeQrImage(file, 240);
+        currentQrImage = resized.dataUrl;
+        const kb = Math.max(1, Math.round(resized.approxBytes / 1024));
+        renderQrPreview();
+        elQrStatus.textContent = `자동 축소 완료: ${resized.width}×${resized.height}px (약 ${kb}KB) — '저장하기'를 눌러야 최종 반영됩니다.`;
+        elQrStatus.style.display = "block";
+        renderLivePreview();
+      } catch (err) {
+        showToast(err.message || "QR 이미지를 처리하지 못했습니다.", true);
+      } finally {
+        elQrInput.value = "";
+      }
+    });
+
+    elQrDelete.addEventListener("click", () => {
+      currentQrImage = "";
+      renderQrPreview();
+      renderLivePreview();
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const res = window.BydStorage.saveProfile(collectFormData());
+      if (res.ok) {
+        showToast("영업사원 명함 정보가 이 기기에 저장되었습니다. 견적서·할부 계산서에 자동 반영됩니다.", false);
+      } else {
+        showToast(res.error || "저장에 실패했습니다.", true);
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("저장된 영업사원 명함 정보와 QR 이미지를 모두 삭제할까요?")) return;
+      const res = window.BydStorage.resetProfile();
+      if (res.ok) {
+        populateForm(null);
+        showToast("명함 프로필 정보가 초기화되었습니다.", false);
+      } else {
+        showToast(res.error || "초기화에 실패했습니다.", true);
+      }
+    });
+
+    document.getElementById("clearAllDataBtn").addEventListener("click", async () => {
+      if (!confirm("담당자 명함, 저장된 견적함(최대 50건), 금융 프리셋, 데이터 캐시까지 이 기기의 모든 정보를 완전히 삭제합니다.\n계속 진행할까요?")) {
+        return;
+      }
+      const res = await window.BydStorage.clearAllAppData();
+      if (res.ok) {
+        populateForm(null);
+        showToast("프로필 · 견적함 · 캐시 등 모든 저장 데이터가 기기에서 완전히 삭제되었습니다.", false);
+      } else {
+        showToast(res.error || "전체 데이터 초기화 중 오류가 발생했습니다.", true);
+      }
+    });
+
+    document.getElementById("reportErrorBtn").addEventListener("click", () => {
+      const url = String(currentReportUrl || "").trim();
+      if (url && /^https?:\/\//i.test(url)) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      } else {
+        showToast("현재 준비 중인 제보 창구입니다. 추후 구글 폼 링크(data/version.json의 reportUrl)가 연결됩니다.", false);
+      }
+    });
+
+    async function loadVersionMeta() {
+      if (!window.BydDataLoader) return;
+      const res = await window.BydDataLoader.loadAll({ basePath: "./data" });
+      if (res && res.ok && res.version) {
+        currentReportUrl = String(res.version.reportUrl || "").trim();
+        const dateText = res.version.displayDate || "기준일 미지정";
+        elReportNote.textContent = currentReportUrl
+          ? `데이터 기준일: ${dateText} · 외부 제보 폼 연결됨`
+          : `데이터 기준일: ${dateText} · 제보 폼 주소 연결 준비 중`;
+      } else {
+        elReportNote.textContent = "데이터 기준일을 불러오지 못했습니다.";
+      }
+    }
+
+    // 초기 진입 시 기기 내부 저장된 프로필 및 버전 정보 불러오기
+    populateForm(window.BydStorage.loadProfile());
+    loadVersionMeta();
+  </script>
+</body>
+</html>

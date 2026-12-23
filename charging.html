@@ -1,359 +1,306 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BYD 충전비 계산기</title>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>충전비 계산기 · BYD 상담 허브</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0066cc" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BYD 상담허브" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="css/common.css" />
   <style>
-    :root {
-      --bg-page: #f4f5f7;
-      --bg-card-left: #ffffff;
-      --bg-card-right: #0f1c2e;
-      --bg-badge: #1d2d44;
-      --text-main: #111827;
-      --text-sub: #6b7280;
-      --border-color: #e5e7eb;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.5;
-    }
-
-    /* 메인 컨테이너 (계산기) */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 40px 24px 80px;
-    }
-
-    .page-header {
-      margin-bottom: 36px;
-    }
-
-    .en-sub {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: #2c4a6f;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .page-header h1 {
-      font-size: 32px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: #111827;
-    }
-
-    .page-header p {
-      font-size: 15px;
-      color: var(--text-sub);
-    }
-
-    .calc-grid {
+    /* 충전비 계산기 전용 스타일 (폰트 · 색상 · 헤더 · 푸터는 css/common.css 공통 규칙 상속) */
+    body.page-hub .calc-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 20px;
       align-items: start;
-    }
-
-    .card-left {
-      background: var(--bg-card-left);
-      padding: 40px;
-      border-radius: 4px;
-      border: 1px solid var(--border-color);
-    }
-
-    .card-left h2 {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 28px;
-    }
-
-    .form-group {
-      margin-bottom: 24px;
-    }
-
-    .label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #1f2937;
-    }
-
-    .label-row .unit {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--text-sub);
-    }
-
-    input[type="number"],
-    select {
-      width: 100%;
-      padding: 14px 16px;
-      font-size: 15px;
-      font-family: inherit;
-      color: #111827;
-      background-color: #ffffff;
-      border: 1px solid #d1d5db;
-      border-radius: 2px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    input[type="number"]:focus,
-    select:focus {
-      border-color: #0f1c2e;
-    }
-
-    .help-text {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-top: 8px;
-      line-height: 1.4;
-    }
-
-    .divider {
-      height: 1px;
-      background-color: var(--border-color);
-      margin: 32px 0 24px;
-    }
-
-    .gas-section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
-
-    .gas-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .btn-reset {
-      margin-top: 12px;
-      width: 100%;
-      padding: 12px;
-      background-color: #f9fafb;
-      border: 1px solid #d1d5db;
-      border-radius: 2px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #374151;
-      cursor: pointer;
-      transition: background-color 0.2s;
-    }
-
-    .btn-reset:hover {
-      background-color: #f3f4f6;
-    }
-
-    .card-right {
-      background: var(--bg-card-right);
-      color: #ffffff;
-      padding: 44px 40px;
-      border-radius: 4px;
-      position: sticky;
-      top: 84px;
-    }
-
-    .estimate-tag {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: #9ca3af;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-
-    .estimate-label {
-      font-size: 15px;
-      color: #d1d5db;
-      margin-bottom: 6px;
-    }
-
-    .estimate-price {
-      font-size: 46px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 24px;
-    }
-
-    .savings-box {
-      background-color: var(--bg-badge);
-      padding: 16px 20px;
-      border-radius: 2px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #e5e7eb;
-      margin-bottom: 32px;
-    }
-
-    .detail-list {
-      list-style: none;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      margin-bottom: 32px;
-    }
-
-    .detail-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 14px;
-    }
-
-    .detail-list .d-label {
-      color: #9ca3af;
-    }
-
-    .detail-list .d-value {
-      font-weight: 700;
-      font-size: 15px;
-      color: #ffffff;
-    }
-
-    .applied-info-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #d1d5db;
-      margin-bottom: 8px;
-    }
-
-    .applied-info-desc {
-      font-size: 13px;
-      color: #9ca3af;
-      line-height: 1.6;
-    }
-
-    .notice-section {
-      margin-top: 56px;
-      padding-top: 32px;
-      border-top: 1px solid #d1d5db;
-    }
-
-    .notice-section h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: #1f2937;
-    }
-
-    .notice-section p {
-      font-size: 13px;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-      line-height: 1.6;
+      margin-top: 20px;
     }
 
     @media (max-width: 860px) {
-      .calc-grid {
+      body.page-hub .calc-grid {
         grid-template-columns: 1fr;
-      }
-      .container {
-        padding: 40px 20px 60px;
       }
     }
 
-    /* 최상단 공통 네비게이션 바 (index.html 기준 통일) */
-    .top-nav-bar {
+    body.page-hub .card-left,
+    body.page-hub .card-right {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    body.page-hub .card-right {
       position: sticky;
-      top: 0;
-      z-index: 110;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid #e2e8f0;
+      top: 78px;
     }
-    .top-nav-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .top-nav-brand {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #111827;
-      text-decoration: none;
-    }
-    .top-nav-brand span {
-      font-weight: 500;
-      font-size: 0.85rem;
-      color: #5b6472;
-      letter-spacing: 0;
-      margin-left: 8px;
-    }
-    .top-nav-links {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .top-nav-links a {
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: #5b6472;
-      text-decoration: none;
-      transition: 0.18s;
-    }
-    .top-nav-links a:hover,
-    .top-nav-links a.active {
-      background: #eaf3ff;
-      color: #0066cc;
-    }
-    @media print {
-      .top-nav-bar {
-        display: none !important;
+
+    @media (max-width: 860px) {
+      body.page-hub .card-right {
+        position: static;
       }
+      body.page-hub .card-left,
+      body.page-hub .card-right {
+        padding: 18px;
+      }
+    }
+
+    body.page-hub .card-left h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.page-hub .form-group {
+      margin-bottom: 16px;
+    }
+
+    body.page-hub .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    body.page-hub .label-row .unit {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    body.page-hub .calc-grid input[type="number"],
+    body.page-hub .calc-grid select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.18s, background-color 0.18s;
+    }
+
+    body.page-hub .calc-grid input[type="number"]:focus,
+    body.page-hub .calc-grid select:focus {
+      border-color: var(--accent);
+      background-color: var(--surface);
+    }
+
+    body.page-hub .help-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    body.page-hub .divider {
+      height: 1px;
+      background-color: var(--border);
+      margin: 22px 0 18px;
+    }
+
+    body.page-hub .gas-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    body.page-hub .gas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 420px) {
+      body.page-hub .gas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    body.page-hub .btn-reset {
+      margin-top: 8px;
+      width: 100%;
+      padding: 12px 14px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.18s, background-color 0.18s;
+    }
+
+    body.page-hub .btn-reset:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* 우측 요약 카드 (밝은 화이트 허브 통일 디자인 + 블루 포인트 박스) */
+    body.page-hub .estimate-hero {
+      background: linear-gradient(135deg, #0066cc 0%, #004c99 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 20px 20px 18px;
+      margin-bottom: 18px;
+    }
+
+    body.page-hub .estimate-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.78);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    body.page-hub .estimate-label {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 4px;
+    }
+
+    body.page-hub .estimate-price {
+      font-size: clamp(1.9rem, 4.6vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    body.page-hub .savings-box {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    body.page-hub .detail-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    body.page-hub .detail-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    body.page-hub .detail-list .d-label {
+      color: var(--muted);
+    }
+
+    body.page-hub .detail-list .d-value {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text);
+      text-align: right;
+    }
+
+    body.page-hub .applied-info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    body.page-hub .applied-info-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    body.page-hub .applied-info-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    body.page-hub .notice-section {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    body.page-hub .notice-section h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    body.page-hub .notice-section p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      line-height: 1.55;
+    }
+
+    body.page-hub .notice-section p:last-child {
+      margin-bottom: 0;
     }
   </style>
 </head>
-<body>
-
-  <nav class="top-nav-bar" aria-label="주 메뉴">
-    <div class="top-nav-inner">
-      <a class="top-nav-brand" href="index.html">BYD <span>차량 안내 · 계산기 허브</span></a>
-      <div class="top-nav-links">
+<body class="page-hub">
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">BYD <span>차량 안내 · 계산기 허브</span></a>
+      <nav aria-label="주 메뉴">
         <a href="index.html">홈</a>
-        <a href="models/index.html">모델안내</a>
+        <a href="models/index.html">모델 안내</a>
         <a href="quote.html">견적서</a>
-        <a href="installment.html">삼성카드할부</a>
-      </div>
+        <a href="installment.html">삼성카드</a>
+        <a href="hana-installment.html">하나캐피탈</a>
+        <a href="charging.html" class="active">충전비 계산</a>
+        <a href="settings.html">내 명함 설정</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="container">
-    <div class="page-header">
-      <div class="en-sub">CHARGING COST CALCULATOR</div>
-      <h1>일상의 주행, 충전비는 얼마나 들까요?</h1>
-      <p>나의 주행거리와 충전 환경으로 예상 비용을 비교해 보세요.</p>
-    </div>
+  <main>
+    <a class="back-link" href="index.html">← 메인 허브로 돌아가기</a>
+
+    <p class="eyebrow">CHARGING COST CALCULATOR</p>
+    <h1>일상의 주행, 충전비는 얼마나 들까요?</h1>
+    <p class="sub">나의 주행거리와 충전 환경으로 EV 충전비 및 DM-i 복합 유지비를 비교해 보세요.</p>
+
+    <!-- 견적서 조건 자동 반영 배지 -->
+    <div id="bridgeAppliedBanner" class="byd-bridge-banner-wrap no-print" style="display: none;"></div>
 
     <div class="calc-grid">
       <section class="card-left">
@@ -364,7 +311,15 @@
             <span>월 예상 주행거리</span>
             <span class="unit">km</span>
           </div>
-          <input type="number" id="monthlyKm" value="1000" min="0" step="100">
+          <div class="input-with-clear">
+            <input type="number" id="monthlyKm" value="1000" min="0" step="100" inputmode="numeric">
+            <button type="button" class="input-clear-btn" aria-label="주행거리 지우기" onclick="setMonthlyKm(0)">×</button>
+          </div>
+          <div class="quick-chip-bar">
+            <button type="button" class="quick-chip-btn" onclick="addMonthlyKm(100)">+100km</button>
+            <button type="button" class="quick-chip-btn" onclick="addMonthlyKm(500)">+500km</button>
+            <button type="button" class="quick-chip-btn" onclick="setMonthlyKm(1000)">초기화</button>
+          </div>
         </div>
 
         <div class="form-group">
@@ -382,6 +337,26 @@
             <option value="SEALION 6 FWD">SEALION 6 FWD</option>
             <option value="SEALION 6 AWD">SEALION 6 AWD</option>
           </select>
+        </div>
+
+        <!-- PHEV(DM-i) 전용 전기 주행 비율 슬라이더 & 하이브리드 복합 연비 -->
+        <div class="phev-slider-box" id="phevSliderBox">
+          <div class="phev-slider-head">
+            <span>DM-i 전기 주행 비율</span>
+            <span class="phev-ratio-value" id="evRatioLabel">전기 60% / 가솔린 40%</span>
+          </div>
+          <input type="range" id="evRatioSlider" min="0" max="100" step="5" value="60">
+          <div class="phev-split-labels">
+            <span id="phevEvKmText">전기 주행: 600 km</span>
+            <span id="phevGasKmText">가솔린 주행: 400 km</span>
+          </div>
+          <div class="form-group" style="margin-top: 12px; margin-bottom: 0;">
+            <div class="label-row">
+              <span>하이브리드 주행 연비</span>
+              <span class="unit">km/L · 직접 수정 가능</span>
+            </div>
+            <input type="number" id="hybridEff" value="15.2" min="1" step="0.1" inputmode="decimal">
+          </div>
         </div>
 
         <div class="form-group">
@@ -414,12 +389,12 @@
             <span>1회 충전 목표</span>
           </div>
           <select id="chargeTarget">
-            <option value="0.8_slow">20% ➔ 100% (완속)</option>
-            <option value="0.6_fast">20% ➔ 80% (급속)</option>
-            <option value="0.4_fast">40% ➔ 80% (급속)</option>
-            <option value="0.6_slow">40% ➔ 100% (완속)</option>
-            <option value="0.5_slow">50% ➔ 100% (완속)</option>
-            <option value="0.3_slow">70% ➔ 100% (완속)</option>
+            <option value="0.8_slow">20% → 100% (완속)</option>
+            <option value="0.6_fast">20% → 80% (급속)</option>
+            <option value="0.4_fast">40% → 80% (급속)</option>
+            <option value="0.6_slow">40% → 100% (완속)</option>
+            <option value="0.5_slow">50% → 100% (완속)</option>
+            <option value="0.3_slow">70% → 100% (완속)</option>
           </select>
         </div>
 
@@ -428,7 +403,10 @@
             <span>적용 충전 단가</span>
             <span class="unit">원/kWh · 직접 수정 가능</span>
           </div>
-          <input type="number" id="unitPrice" value="168" min="0" step="1">
+          <div class="input-with-clear">
+            <input type="number" id="unitPrice" value="168" min="0" step="1" inputmode="numeric">
+            <button type="button" class="input-clear-btn" aria-label="충전 단가 지우기" onclick="clearNumericField('unitPrice')">×</button>
+          </div>
           <p class="help-text">업체·충전 방식을 바꾸면 기준 단가로 초기화됩니다. 실제 이용 요금에 맞춰 수정해 주세요.</p>
         </div>
 
@@ -436,7 +414,6 @@
 
         <div class="gas-section-header">
           <span>가솔린 비교 조건</span>
-          <span>−</span>
         </div>
 
         <div class="gas-grid">
@@ -445,7 +422,7 @@
               <span>휘발유 단가</span>
               <span class="unit">원/L</span>
             </div>
-            <input type="number" id="gasPrice" value="1885" min="0" step="10">
+            <input type="number" id="gasPrice" value="1885" min="0" step="10" inputmode="numeric">
           </div>
 
           <div class="form-group">
@@ -453,7 +430,7 @@
               <span>가솔린 차량 연비</span>
               <span class="unit">km/L</span>
             </div>
-            <input type="number" id="gasEff" value="12" min="1" step="0.5">
+            <input type="number" id="gasEff" value="12" min="1" step="0.5" inputmode="decimal">
           </div>
         </div>
 
@@ -461,17 +438,36 @@
       </section>
 
       <section class="card-right">
-        <div class="estimate-tag">YOUR MONTHLY ESTIMATE</div>
-        <div class="estimate-label">월 예상 충전 요금</div>
-        <div class="estimate-price" id="resMonthlyCost">30,545원</div>
+        <div class="estimate-hero">
+          <div class="estimate-tag" id="estimateTag">YOUR MONTHLY ESTIMATE</div>
+          <div class="estimate-label" id="estimateMainLabel">월 예상 충전 요금</div>
+          <div class="estimate-price" id="resMonthlyCost">30,545원</div>
 
-        <div class="savings-box" id="resSavings">
-          가솔린 대비 월 126,538원 절감 예상
+          <div class="phev-cost-bar" id="phevCostBar" style="display: none; margin-bottom: 12px;">
+            <div class="seg-ev" id="phevSegEv" style="width: 50%;"></div>
+            <div class="seg-gas" id="phevSegGas" style="width: 50%;"></div>
+          </div>
+
+          <div class="savings-box" id="resSavings">
+            가솔린 대비 월 126,538원 절감 예상
+          </div>
         </div>
 
         <ul class="detail-list">
           <li>
-            <span class="d-label">가솔린 월 예상 유류비</span>
+            <span class="d-label">연간 예상 유지비</span>
+            <span class="d-value" id="resYearlyCost">366,540원</span>
+          </li>
+          <li id="phevEvCostRow" style="display: none;">
+            <span class="d-label">전기 충전비 (월)</span>
+            <span class="d-value" id="resPhevEvCost">0원</span>
+          </li>
+          <li id="phevGasCostRow" style="display: none;">
+            <span class="d-label">가솔린 주유비 (월)</span>
+            <span class="d-value" id="resPhevGasCost">0원</span>
+          </li>
+          <li>
+            <span class="d-label">가솔린 월 예상 유류비 (비교)</span>
             <span class="d-value" id="resGasCost">157,083원</span>
           </li>
           <li>
@@ -488,32 +484,39 @@
           </li>
         </ul>
 
-        <div class="applied-info-title">적용된 차량 정보</div>
-        <div class="applied-info-desc" id="resCarSpec">
-          DOLPHIN STANDARD · 배터리 49.92 kWh · 복합 전비 5.5 km/kWh · 완속 7 kW · 1회 39.94 kWh
+        <div class="applied-info-box">
+          <div class="applied-info-title">적용된 차량 정보</div>
+          <div class="applied-info-desc" id="resCarSpec">
+            DOLPHIN STANDARD · 배터리 49.92 kWh · 복합 전비 5.5 km/kWh · 완속 7 kW · 1회 39.94 kWh
+          </div>
         </div>
       </section>
     </div>
 
     <div class="notice-section">
-      <h3>계산 기준을 확인해 주세요.</h3>
+      <h3>계산 기준을 확인해 주세요</h3>
       <p>차량 정보와 업체별 단가는 기본 설정된 기준값이며 실시간 요금이 아닙니다. 회원·로밍·충전소별 요금 및 할인에 따라 실제 비용이 달라집니다.</p>
       <p>월 충전비 = 월 주행거리 ÷ 복합 전비 × 충전 단가. 월 충전 횟수는 계산상 평균이며, 충전 시간은 배터리 충전량 ÷ 차량 수용 출력으로 계산한 이론값입니다. 실제 충전 속도는 잔량, 온도와 충전기 출력에 따라 달라집니다.</p>
       <p>전비에는 공인 측정 조건이 반영되어 있으며 별도 손실률은 추가하지 않았습니다. 계절·주행 습관에 따른 실사용 차이는 반영하지 않습니다.</p>
     </div>
   </main>
 
+  <footer>
+    BYD 차량 안내 및 스마트 계산기 허브 · 표시 가격 및 기준 정보는 최신 공식 조건에 따라 변동될 수 있습니다.
+  </footer>
+
+  <script src="js/state-bridge.js"></script>
   <script>
     const carSpecs = {
-      "DOLPHIN STANDARD": { battery: 49.92, eff: 5.5, slowKw: 7, fastKw: 60 },
-      "DOLPHIN ACTIVE":   { battery: 60.48, eff: 5.0, slowKw: 7, fastKw: 88 },
-      "ATTO 3":           { battery: 60.48, eff: 4.7, slowKw: 7, fastKw: 88 },
-      "SEAL RWD":         { battery: 82.56, eff: 5.0, slowKw: 11, fastKw: 150 },
-      "SEAL AWD":         { battery: 82.56, eff: 4.2, slowKw: 11, fastKw: 150 },
-      "SEALION 7 RWD":    { battery: 82.56, eff: 4.5, slowKw: 11, fastKw: 150 },
-      "SEALION 7 AWD":    { battery: 82.56, eff: 4.3, slowKw: 11, fastKw: 150 },
-      "SEALION 6 FWD":    { battery: 18.30, eff: 4.8, slowKw: 7, fastKw: 18 },
-      "SEALION 6 AWD":    { battery: 18.30, eff: 4.4, slowKw: 7, fastKw: 18 }
+      "DOLPHIN STANDARD": { battery: 49.92, eff: 5.5, slowKw: 7, fastKw: 60, isPhev: false },
+      "DOLPHIN ACTIVE":   { battery: 60.48, eff: 5.0, slowKw: 7, fastKw: 88, isPhev: false },
+      "ATTO 3":           { battery: 60.48, eff: 4.7, slowKw: 7, fastKw: 88, isPhev: false },
+      "SEAL RWD":         { battery: 82.56, eff: 5.0, slowKw: 11, fastKw: 150, isPhev: false },
+      "SEAL AWD":         { battery: 82.56, eff: 4.2, slowKw: 11, fastKw: 150, isPhev: false },
+      "SEALION 7 RWD":    { battery: 82.56, eff: 4.5, slowKw: 11, fastKw: 150, isPhev: false },
+      "SEALION 7 AWD":    { battery: 82.56, eff: 4.3, slowKw: 11, fastKw: 150, isPhev: false },
+      "SEALION 6 FWD":    { battery: 18.30, eff: 4.8, slowKw: 7, fastKw: 18, isPhev: true },
+      "SEALION 6 AWD":    { battery: 18.30, eff: 4.4, slowKw: 7, fastKw: 18, isPhev: true }
     };
 
     const companyRates = {
@@ -544,6 +547,34 @@
     const elGasPrice = document.getElementById('gasPrice');
     const elGasEff = document.getElementById('gasEff');
     const elResetBtn = document.getElementById('resetBtn');
+    const elEvRatioSlider = document.getElementById('evRatioSlider');
+    const elHybridEff = document.getElementById('hybridEff');
+
+    function setMonthlyKm(val) {
+      elMonthlyKm.value = Math.max(0, Number(val) || 0);
+      calculate();
+    }
+
+    function addMonthlyKm(delta) {
+      const cur = Math.max(0, parseFloat(elMonthlyKm.value) || 0);
+      setMonthlyKm(cur + delta);
+    }
+
+    function clearNumericField(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.value = 0;
+        calculate();
+      }
+    }
+
+    function attachSafeNumericGuards() {
+      document.querySelectorAll('input[type="number"]').forEach((inp) => {
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === '-' || e.key === 'e' || e.key === 'E') e.preventDefault();
+        });
+      });
+    }
 
     function updateDefaultUnitPrice() {
       const company = elCompany.value;
@@ -556,21 +587,73 @@
     }
 
     function calculate() {
-      const km = parseFloat(elMonthlyKm.value) || 0;
+      const km = Math.max(0, parseFloat(elMonthlyKm.value) || 0);
       const modelName = elCarModel.value;
       const spec = carSpecs[modelName];
+      const isPhev = Boolean(spec.isPhev);
       const [ratioStr, speedType] = elTarget.value.split('_');
       const chargeRatio = parseFloat(ratioStr);
       const isFast = speedType === 'fast';
-      const unitPrice = parseFloat(elUnitPrice.value) || 0;
-      const gasPrice = parseFloat(elGasPrice.value) || 0;
-      const gasEff = parseFloat(elGasEff.value) || 1;
+      const unitPrice = Math.max(0, parseFloat(elUnitPrice.value) || 0);
+      const gasPrice = Math.max(0, parseFloat(elGasPrice.value) || 0);
+      const gasEff = Math.max(0.1, parseFloat(elGasEff.value) || 1);
+      const hybridEff = Math.max(0.1, parseFloat(elHybridEff.value) || 15.2);
+      const evRatioPct = Math.max(0, Math.min(100, parseFloat(elEvRatioSlider.value) || 0));
 
-      const monthlyKwh = km / spec.eff;
-      const monthlyChargeCost = Math.round(monthlyKwh * unitPrice);
+      // 음수 입력 보정
+      if (parseFloat(elMonthlyKm.value) < 0) elMonthlyKm.value = 0;
+      if (parseFloat(elUnitPrice.value) < 0) elUnitPrice.value = 0;
+      if (parseFloat(elGasPrice.value) < 0) elGasPrice.value = 0;
 
+      // PHEV 전용 UI 전환
+      const sliderBox = document.getElementById('phevSliderBox');
+      const costBar = document.getElementById('phevCostBar');
+      const evCostRow = document.getElementById('phevEvCostRow');
+      const gasCostRow = document.getElementById('phevGasCostRow');
+      const estTag = document.getElementById('estimateTag');
+      const estLabel = document.getElementById('estimateMainLabel');
+
+      sliderBox.classList.toggle('visible', isPhev);
+      costBar.style.display = isPhev ? 'flex' : 'none';
+      evCostRow.style.display = isPhev ? 'flex' : 'none';
+      gasCostRow.style.display = isPhev ? 'flex' : 'none';
+
+      let evKm = km;
+      let gasKm = 0;
+      let evChargeCost = 0;
+      let phevGasCost = 0;
+      let totalMonthlyCost = 0;
+
+      if (isPhev) {
+        evKm = km * (evRatioPct / 100);
+        gasKm = km - evKm;
+        evChargeCost = Math.round((evKm / spec.eff) * unitPrice);
+        phevGasCost = Math.round((gasKm / hybridEff) * gasPrice);
+        totalMonthlyCost = evChargeCost + phevGasCost;
+
+        document.getElementById('evRatioLabel').textContent = `전기 ${evRatioPct}% / 가솔린 ${100 - evRatioPct}%`;
+        document.getElementById('phevEvKmText').textContent = `전기 주행: ${Math.round(evKm).toLocaleString()} km`;
+        document.getElementById('phevGasKmText').textContent = `가솔린 주행: ${Math.round(gasKm).toLocaleString()} km`;
+        document.getElementById('resPhevEvCost').textContent = `${evChargeCost.toLocaleString()}원`;
+        document.getElementById('resPhevGasCost').textContent = `${phevGasCost.toLocaleString()}원`;
+
+        const evShare = totalMonthlyCost > 0 ? Math.round((evChargeCost / totalMonthlyCost) * 100) : evRatioPct;
+        document.getElementById('phevSegEv').style.width = `${evShare}%`;
+        document.getElementById('phevSegGas').style.width = `${100 - evShare}%`;
+
+        estTag.textContent = 'DM-i COMBINED ESTIMATE';
+        estLabel.textContent = '월 예상 복합 유지비 (전기 + 가솔린)';
+      } else {
+        evChargeCost = Math.round((km / spec.eff) * unitPrice);
+        totalMonthlyCost = evChargeCost;
+        estTag.textContent = 'YOUR MONTHLY ESTIMATE';
+        estLabel.textContent = '월 예상 충전 요금';
+      }
+
+      const monthlyKwh = evKm / spec.eff;
       const monthlyGasCost = Math.round((km / gasEff) * gasPrice);
-      const savings = monthlyGasCost - monthlyChargeCost;
+      const savings = monthlyGasCost - totalMonthlyCost;
+      const yearlyTotalCost = totalMonthlyCost * 12;
 
       const singleChargeKwh = spec.battery * chargeRatio;
       const chargeCount = singleChargeKwh > 0 ? (monthlyKwh / singleChargeKwh) : 0;
@@ -584,8 +667,9 @@
       const singleChargeKwhRounded = Math.round(singleChargeKwh * 100) / 100;
       const singleCost = Math.round(singleChargeKwhRounded * unitPrice);
 
-      document.getElementById('resMonthlyCost').textContent = monthlyChargeCost.toLocaleString() + '원';
-      
+      document.getElementById('resMonthlyCost').textContent = totalMonthlyCost.toLocaleString() + '원';
+      document.getElementById('resYearlyCost').textContent = yearlyTotalCost.toLocaleString() + '원';
+
       if (savings >= 0) {
         document.getElementById('resSavings').textContent = `가솔린 대비 월 ${savings.toLocaleString()}원 절감 예상`;
       } else {
@@ -594,14 +678,16 @@
 
       document.getElementById('resGasCost').textContent = monthlyGasCost.toLocaleString() + '원';
       document.getElementById('resChargeCount').textContent = `약 ${chargeCount.toFixed(1)}회`;
-      
+
       const timeText = hours > 0 ? `약 ${hours}시간 ${minutes}분` : `약 ${minutes}분`;
       document.getElementById('resChargeTime').textContent = timeText;
       document.getElementById('resSingleCost').textContent = singleCost.toLocaleString() + '원';
 
       const speedLabel = isFast ? `급속 ${spec.fastKw} kW` : `완속 ${spec.slowKw} kW`;
-      document.getElementById('resCarSpec').textContent = 
-        `${modelName} · 배터리 ${spec.battery} kWh · 복합 전비 ${spec.eff} km/kWh · ${speedLabel} · 1회 ${singleChargeKwhRounded.toFixed(2)} kWh`;
+      document.getElementById('resCarSpec').textContent =
+        isPhev
+          ? `${modelName} (DM-i) · 배터리 ${spec.battery} kWh · 전기 전비 ${spec.eff} km/kWh · 하이브리드 연비 ${hybridEff} km/L · ${speedLabel}`
+          : `${modelName} · 배터리 ${spec.battery} kWh · 복합 전비 ${spec.eff} km/kWh · ${speedLabel} · 1회 ${singleChargeKwhRounded.toFixed(2)} kWh`;
     }
 
     elMonthlyKm.addEventListener('input', calculate);
@@ -611,8 +697,10 @@
     elUnitPrice.addEventListener('input', calculate);
     elGasPrice.addEventListener('input', calculate);
     elGasEff.addEventListener('input', calculate);
+    elEvRatioSlider.addEventListener('input', calculate);
+    elHybridEff.addEventListener('input', calculate);
 
-    elResetBtn.addEventListener('click', () => {
+    function resetAllChargingDefaults() {
       elMonthlyKm.value = 1000;
       elCarModel.value = "DOLPHIN STANDARD";
       elCompany.value = "파워큐브코리아";
@@ -620,9 +708,28 @@
       elUnitPrice.value = 168;
       elGasPrice.value = 1885;
       elGasEff.value = 12;
+      elEvRatioSlider.value = 60;
+      elHybridEff.value = 15.2;
       calculate();
-    });
+    }
 
+    elResetBtn.addEventListener('click', resetAllChargingDefaults);
+
+    function applyBridgeIfPresent() {
+      if (!window.BydStateBridge) return;
+      const data = window.BydStateBridge.load();
+      window.BydStateBridge.renderAppliedBanner(
+        document.getElementById('bridgeAppliedBanner'),
+        data,
+        () => resetAllChargingDefaults()
+      );
+      if (data && data.chargingModelKey && carSpecs[data.chargingModelKey]) {
+        elCarModel.value = data.chargingModelKey;
+      }
+    }
+
+    attachSafeNumericGuards();
+    applyBridgeIfPresent();
     calculate();
   </script>
 </body>

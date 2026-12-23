@@ -1,0 +1,350 @@
+{
+    "defaults":  {
+                     "evTaxRate":  0.07,
+                     "evTaxReductionLimit":  1400000,
+                     "etcRegCost":  66900,
+                     "deliveryCost":  72600,
+                     "defaultDeposit":  500000,
+                     "evTax":  {
+                                   "taxRate":  0.07,
+                                   "vatDivisor":  1.1,
+                                   "basis":  "netCarPrice",
+                                   "reductionLimit":  1400000,
+                                   "roundUnit":  10
+                               },
+                     "sideCosts":  {
+                                       "regAndStampLabel":  "등록대행료 · 인지대(번호판대 등)",
+                                       "regAndStampCost":  66900,
+                                       "deliveryLabel":  "탁송료",
+                                       "deliveryCost":  72600,
+                                       "defaultBondRate":  0,
+                                       "defaultDeposit":  500000
+                                   }
+                 },
+    "lineup":  [
+                   {
+                       "model":  "SEALION7",
+                       "category":  "ev-suv",
+                       "tag":  "전기 SUV",
+                       "enName":  "BYD SEALION 7",
+                       "koName":  "씨라이언 7",
+                       "desc":  "스포티한 디자인과 실용적인 공간을 함께 살펴보세요.",
+                       "rangeLabel":  "복합 주행거리",
+                       "rangeValue":  "398 km",
+                       "priceLabel":  null,
+                       "detailUrl":  "models/sealion7.html",
+                       "detailLabel":  "컬러 · 제원 보기",
+                       "quoteUrl":  "quote.html?model=SEALION7",
+                       "image":  "assets/sealion7.webp",
+                       "alt":  "BYD 씨라이언 7"
+                   },
+                   {
+                       "model":  "SEALION6",
+                       "category":  "phev",
+                       "tag":  "플러그인 하이브리드 SUV",
+                       "enName":  "BYD SEALION 6 DM-i",
+                       "koName":  "씨라이언 6 DM-i",
+                       "desc":  "EV 주행과 하이브리드 주행을 함께 고려하는 SUV입니다.",
+                       "rangeLabel":  "EV 복합 주행",
+                       "rangeValue":  "70 km",
+                       "priceLabel":  null,
+                       "detailUrl":  "models/sealion6.html",
+                       "detailLabel":  "컬러 · 제원 보기",
+                       "quoteUrl":  "quote.html?model=SEALION6",
+                       "image":  "assets/sealion6.webp",
+                       "alt":  "BYD 씨라이언 6 DM-i"
+                   },
+                   {
+                       "model":  "DOLPHIN",
+                       "category":  "sedan-hatch",
+                       "tag":  "전기 해치백",
+                       "enName":  "BYD DOLPHIN",
+                       "koName":  "돌핀",
+                       "desc":  "작은 차체 안에 실용성을 담은 전기 해치백입니다.",
+                       "rangeLabel":  "복합 주행거리",
+                       "rangeValue":  "307 km",
+                       "priceLabel":  null,
+                       "detailUrl":  "models/dolphin.html",
+                       "detailLabel":  "컬러 · 제원 보기",
+                       "quoteUrl":  "quote.html?model=DOLPHIN",
+                       "image":  "assets/dolphin.webp",
+                       "alt":  "BYD 돌핀"
+                   },
+                   {
+                       "model":  "ATTO3",
+                       "category":  "ev-suv",
+                       "tag":  "전기 SUV",
+                       "enName":  "BYD ATTO 3",
+                       "koName":  "아토 3",
+                       "desc":  "도심과 주말의 이동을 함께 생각하는 전기 SUV입니다.",
+                       "rangeLabel":  "복합 주행거리",
+                       "rangeValue":  "321 km",
+                       "priceLabel":  null,
+                       "detailUrl":  "models/atto3.html",
+                       "detailLabel":  "컬러 · 제원 보기",
+                       "quoteUrl":  "quote.html?model=ATTO3",
+                       "image":  "assets/atto3.webp",
+                       "alt":  "BYD 아토 3"
+                   },
+                   {
+                       "model":  "SEAL",
+                       "category":  "sedan-hatch",
+                       "tag":  "전기 세단",
+                       "enName":  "BYD SEAL",
+                       "koName":  "씰",
+                       "desc":  "후륜구동과 사륜구동을 비교할 수 있는 전기 세단입니다.",
+                       "rangeLabel":  "복합 주행거리",
+                       "rangeValue":  "449 km",
+                       "priceLabel":  null,
+                       "detailUrl":  "models/seal.html",
+                       "detailLabel":  "컬러 · 제원 보기",
+                       "quoteUrl":  "quote.html?model=SEAL",
+                       "image":  "assets/seal.webp",
+                       "alt":  "BYD 씰"
+                   },
+                   {
+                       "model":  "TI7",
+                       "category":  "ev-suv",
+                       "tag":  "출시 예정 · EV",
+                       "enName":  "BYD Ti-7",
+                       "koName":  "Ti-7",
+                       "desc":  "408마력 고출력과 493km 인증 주행거리를 갖춘 출시 예정 EV입니다.",
+                       "rangeLabel":  "상온 복합 주행",
+                       "rangeValue":  "493 km",
+                       "priceLabel":  "출시 시 공개",
+                       "detailUrl":  "models/ti7.html",
+                       "detailLabel":  "인증 제원 보기",
+                       "quoteUrl":  "quote.html",
+                       "image":  "assets/ti7.webp",
+                       "alt":  "BYD Ti-7"
+                   }
+               ],
+    "vehicles":  [
+                     {
+                         "model":  "SEALION7",
+                         "trim":  "SEALION7 RWD",
+                         "price":  44900000,
+                         "powertrain":  "EV",
+                         "subsidyEligible":  true,
+                         "evTaxReductionEligible":  true,
+                         "evTaxReductionLimit":  1400000,
+                         "battery":  "82.56 kWh",
+                         "range":  "398km",
+                         "dim":  "L 4830 - W 1925 - H 1620 / WB 2930",
+                         "colors":  [
+                                        "Shark Grey / Black",
+                                        "Atlantis Gray / Black",
+                                        "Aurora White / Black",
+                                        "Cosmos Black / Black",
+                                        "Shark Grey / Tahiti Blue",
+                                        "Atlantis Gray / Tahiti Blue",
+                                        "Aurora White / Tahiti Blue",
+                                        "Cosmos Black / Tahiti Blue"
+                                    ]
+                     },
+                     {
+                         "model":  "SEALION7",
+                         "trim":  "SEALION7 Plus",
+                         "price":  46900000,
+                         "powertrain":  "EV",
+                         "subsidyEligible":  true,
+                         "evTaxReductionEligible":  true,
+                         "evTaxReductionLimit":  1400000,
+                         "battery":  "82.56 kWh",
+                         "range":  "398km",
+                         "dim":  "L 4830 - W 1925 - H 1620 / WB 2930",
+                         "colors":  [
+                                        "Shark Grey / Black",
+                                        "Atlantis Gray / Black",
+                                        "Aurora White / Black",
+                                        "Cosmos Black / Black",
+                                        "Shark Grey / Tahiti Blue",
+                                        "Atlantis Gray / Tahiti Blue",
+                                        "Aurora White / Tahiti Blue",
+                                        "Cosmos Black / Tahiti Blue"
+                                    ]
+                     },
+                     {
+                         "model":  "SEALION7",
+                         "trim":  "SEALION7 AWD",
+                         "price":  53900000,
+                         "powertrain":  "EV",
+                         "subsidyEligible":  false,
+                         "evTaxReductionEligible":  false,
+                         "evTaxReductionLimit":  0,
+                         "battery":  "82.56 kWh",
+                         "range":  "384km",
+                         "dim":  "L 4830 - W 1925 - H 1620 / WB 2930",
+                         "colors":  [
+                                        "Shark Grey / Black",
+                                        "Atlantis Gray / Black",
+                                        "Aurora White / Black",
+                                        "Cosmos Black / Black",
+                                        "Shark Grey / Tahiti Blue",
+                                        "Atlantis Gray / Tahiti Blue",
+                                        "Aurora White / Tahiti Blue",
+                                        "Cosmos Black / Tahiti Blue"
+                                    ],
+                         "noSubsidy":  true,
+                         "noEvTaxReduction":  true
+                     },
+                     {
+                         "model":  "SEAL",
+                         "trim":  "SEAL RWD 스탠다드",
+                         "price":  39900000,
+                         "powertrain":  "EV",
+                         "subsidyEligible":  true,
+                         "evTaxReductionEligible":  true,
+                         "evTaxReductionLimit":  1400000,
+                         "battery":  "82.56 kWh",
+                         "range":  "449km",
+                         "dim":  "L 4800 - W 1875 - H 1460 / WB 2920",
+                         "colors":  [
+                                        "Shark Grey / Black",
+                                        "Atlantis Gray / Black",
+                                        "Aurora White / Black",
+                                        "Cosmos Black / Black"
+                                    ]
+                     },
+                     {
+                         "model":  "SEAL",
+                         "trim":  "SEAL Plus RWD",
+                         "price":  41900000,
+                         "powertrain":  "EV",
+                         "subsidyEligible":  true,
+                         "evTaxReductionEligible":  true,
+                         "evTaxReductionLimit":  1400000,
+                         "battery":  "82.56 kWh",
+                         "range":  "449km",
+                         "dim":  "L 4800 - W 1875 - H 1460 / WB 2920",
+                         "colors":  [
+                                        "Shark Grey / Black",
+                                        "Atlantis Gray / Black",
+                                        "Aurora White / Black",
+                                        "Cosmos Black / Black"
+                                    ]
+                     },
+                     {
+                         "model":  "SEAL",
+                         "trim":  "SEAL Dynamic AWD",
+                         "price":  46900000,
+                         "powertrain":  "EV",
+                         "subsidyEligible":  true,
+                         "evTaxReductionEligible":  true,
+                         "evTaxReductionLimit":  1400000,
+                         "battery":  "82.56 kWh",
+                         "range":  "407km",
+                         "dim":  "L 4800 - W 1875 - H 1460 / WB 2920",
+                         "colors":  [
+                                        "Shark Grey / Black",
+                                        "Atlantis Gray / Black",
+                                        "Aurora White / Black",
+                                        "Cosmos Black / Black"
+                                    ]
+                     },
+                     {
+                         "model":  "ATTO3",
+                         "trim":  "ATTO3 Plus",
+                         "price":  34900000,
+                         "powertrain":  "EV",
+                         "subsidyEligible":  true,
+                         "evTaxReductionEligible":  true,
+                         "evTaxReductionLimit":  1400000,
+                         "battery":  "60.48 kWh",
+                         "range":  "321km",
+                         "dim":  "L 4455 - W 1875 - H 1615 / WB 2720",
+                         "colors":  [
+                                        "Time Gray / Black",
+                                        "Atlantis Gray / Black",
+                                        "Ski White / Black",
+                                        "Cosmos Black / Black",
+                                        "Parkour Red / Black",
+                                        "Athene Blue / Black",
+                                        "Time Gray / Brown-Beige",
+                                        "Atlantis Gray / Brown-Beige",
+                                        "Ski White / Brown-Beige",
+                                        "Cosmos Black / Brown-Beige",
+                                        "Parkour Red / Brown-Beige",
+                                        "Athene Blue / Brown-Beige"
+                                    ]
+                     },
+                     {
+                         "model":  "DOLPHIN",
+                         "trim":  "DOLPHIN",
+                         "price":  24500000,
+                         "powertrain":  "EV",
+                         "subsidyEligible":  true,
+                         "evTaxReductionEligible":  true,
+                         "evTaxReductionLimit":  1400000,
+                         "battery":  "49.92 kWh",
+                         "range":  "307km",
+                         "dim":  "L 4290 - W 1770 - H 1570 / WB 2700",
+                         "colors":  [
+                                        "Ski White / Black",
+                                        "Sand White / Black"
+                                    ]
+                     },
+                     {
+                         "model":  "DOLPHIN",
+                         "trim":  "DOLPHIN Active",
+                         "price":  29200000,
+                         "powertrain":  "EV",
+                         "subsidyEligible":  true,
+                         "evTaxReductionEligible":  true,
+                         "evTaxReductionLimit":  1400000,
+                         "battery":  "60.48 kWh",
+                         "range":  "354km",
+                         "dim":  "L 4290 - W 1770 - H 1570 / WB 2700",
+                         "colors":  [
+                                        "Ski White / Black",
+                                        "Sand White / Black",
+                                        "Time Grey \u0026 Ski White / Black",
+                                        "Cosmos Black \u0026 Atlantis Grey / Black"
+                                    ]
+                     },
+                     {
+                         "model":  "SEALION6",
+                         "trim":  "SEALION6 FWD",
+                         "price":  37500000,
+                         "powertrain":  "PHEV",
+                         "subsidyEligible":  false,
+                         "evTaxReductionEligible":  false,
+                         "evTaxReductionLimit":  0,
+                         "battery":  "18.3 kWh",
+                         "range":  "1000km",
+                         "dim":  "L 4775 - W 1890 - H 1670 / WB 2765",
+                         "colors":  [
+                                        "Aurora White / Black",
+                                        "Cosmos Black / Black",
+                                        "Time Gray / Black",
+                                        "Stone Gray / Black",
+                                        "Aurora White / Black \u0026 Brown",
+                                        "Cosmos Black / Black \u0026 Brown",
+                                        "Time Gray / Black \u0026 Brown",
+                                        "Stone Gray / Black \u0026 Brown"
+                                    ]
+                     },
+                     {
+                         "model":  "SEALION6",
+                         "trim":  "SEALION6 AWD",
+                         "price":  41900000,
+                         "powertrain":  "PHEV",
+                         "subsidyEligible":  false,
+                         "evTaxReductionEligible":  false,
+                         "evTaxReductionLimit":  0,
+                         "battery":  "26.6 kWh",
+                         "range":  "900km",
+                         "dim":  "L 4775 - W 1890 - H 1670 / WB 2765",
+                         "colors":  [
+                                        "Aurora White / Black",
+                                        "Cosmos Black / Black",
+                                        "Time Gray / Black",
+                                        "Stone Gray / Black",
+                                        "Aurora White / Black \u0026 Brown",
+                                        "Cosmos Black / Black \u0026 Brown",
+                                        "Time Gray / Black \u0026 Brown",
+                                        "Stone Gray / Black \u0026 Brown"
+                                    ]
+                     }
+                 ]
+}

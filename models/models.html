@@ -2,86 +2,12 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
   <title>BYD 모델 상세 안내</title>
+  <link rel="stylesheet" href="../css/common.css" />
   <style>
-    :root {
-      --bg: #0f1115;
-      --surface: #181c23;
-      --surface-hover: #212733;
-      --border: #2a3140;
-      --text: #f3f5f8;
-      --muted: #9aa4b2;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.14);
-      --radius: 16px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-
-    /* 상단 네비게이션 */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(15, 17, 21, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      font-size: 1.1rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-    }
-    .brand span {
-      font-weight: 400;
-      font-size: 0.85rem;
-      color: var(--muted);
-      letter-spacing: 0;
-      margin-left: 6px;
-    }
-    nav {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    nav a {
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      transition: 0.18s;
-    }
-    nav a:hover {
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    main {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 28px 20px 80px;
-    }
-
-    /* 모델 전환 탭 */
+    /* models/models.html 전용 스타일 (공통 화이트 톤은 ../css/common.css에서 로드) */
     .tab-bar {
       display: flex;
       gap: 8px;
@@ -108,60 +34,6 @@
       border-color: var(--accent);
       color: #fff;
     }
-
-    /* 상단 히어로 */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 28px;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-    @media (max-width: 780px) {
-      .hero { grid-template-columns: 1fr; }
-    }
-    .hero-img {
-      aspect-ratio: 16 / 10;
-      background: #12151b;
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .hero-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .en-name {
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    h1 {
-      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
     .summary {
       color: var(--muted);
       font-size: 0.95rem;
@@ -169,7 +41,7 @@
     }
     .price-box {
       padding: 14px 16px;
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
       margin-bottom: 18px;
@@ -183,56 +55,6 @@
       font-size: 1.35rem;
       color: var(--text);
     }
-    .cta-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      flex: 1;
-      min-width: 130px;
-      text-align: center;
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: 0.18s;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover { opacity: 0.9; }
-    .btn-sub {
-      background: var(--surface-hover);
-      border: 1px solid var(--border);
-    }
-    .btn-sub:hover { border-color: var(--text); }
-
-    /* 핵심 수치 카드 */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .kpi-card span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .kpi-card strong {
-      font-size: 1.15rem;
-    }
-
-    /* 제원 및 특징 섹션 */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -246,6 +68,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
+      box-shadow: var(--shadow);
     }
     .panel h2 {
       font-size: 1.12rem;
@@ -261,13 +84,12 @@
       justify-content: space-between;
       gap: 16px;
       padding: 10px 0;
-      border-bottom: 1px solid rgba(42, 49, 64, 0.55);
+      border-bottom: 1px solid var(--border);
       font-size: 0.92rem;
     }
     .spec-list li:last-child { border-bottom: none; }
     .spec-list span { color: var(--muted); }
-    .spec-list strong { text-align: right; }
-
+    .spec-list strong { text-align: right; color: var(--text); }
     .feature-list {
       list-style: none;
       display: flex;
@@ -287,24 +109,18 @@
       color: var(--accent);
       font-weight: 800;
     }
-
-    .notice {
-      margin-top: 24px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
   </style>
 </head>
-<body>
+<body class="page-hub">
   <header>
     <div class="nav-wrap">
-      <a class="brand" href="index.html">BYD <span>모델 상세 안내</span></a>
+      <a class="brand" href="../index.html">BYD <span>모델 상세 안내</span></a>
       <nav aria-label="주 메뉴">
-        <a href="index.html">홈</a>
-        <a href="quote.html">견적서</a>
-        <a href="installment.html">삼성카드 할부</a>
-        <a href="charging.html">충전비 계산</a>
+        <a href="../index.html">홈</a>
+        <a href="../quote.html">견적서</a>
+        <a href="../installment.html">삼성카드</a>
+        <a href="../hana-installment.html">하나캐피탈</a>
+        <a href="../charging.html">충전비 계산</a>
       </nav>
     </div>
   </header>
@@ -328,6 +144,9 @@
     </p>
   </main>
 
+  <script src="../js/data-fallback.js"></script>
+  <script src="../js/data-loader.js"></script>
+  <script src="../js/models-sync.js"></script>
   <script>
     const MODELS = {
       sealion7: {
@@ -336,7 +155,7 @@
         name: "씨라이언 7",
         summary: "스포티한 쿠페형 실루엣과 넉넉한 실내 공간을 겸비한 중형 전기 SUV입니다.",
         price: "4,490만원부터",
-        img: "assets/sealion7.webp",
+        img: "../assets/sealion7.webp",
         kpis: [
           { label: "복합 주행거리", value: "398 km" },
           { label: "파워트레인", value: "순수 전기차 (BEV)" },
@@ -363,7 +182,7 @@
         name: "씨라이언 6 DM-i",
         summary: "평소에는 전기차처럼, 장거리에는 하이브리드로 주행할 수 있는 DM-i 플러그인 하이브리드 SUV입니다.",
         price: "3,750만원부터",
-        img: "assets/sealion6.webp",
+        img: "../assets/sealion6.webp",
         kpis: [
           { label: "EV 복합 주행", value: "70 km" },
           { label: "파워트레인", value: "DM-i 플러그인 하이브리드" },
@@ -390,7 +209,7 @@
         name: "돌핀",
         summary: "합리적인 가격과 컴팩트한 차체 안에 실용적인 공간을 담은 도심형 전기 해치백입니다.",
         price: "2,450만원부터",
-        img: "assets/dolphin.webp",
+        img: "../assets/dolphin.webp",
         kpis: [
           { label: "복합 주행거리", value: "307 km" },
           { label: "파워트레인", value: "순수 전기차 (BEV)" },
@@ -417,7 +236,7 @@
         name: "아토 3",
         summary: "도심 주행의 기동성과 주말 레저의 실용성을 균형 있게 갖춘 콤팩트 전기 SUV입니다.",
         price: "3,490만원부터",
-        img: "assets/atto3.webp",
+        img: "../assets/atto3.webp",
         kpis: [
           { label: "복합 주행거리", value: "321 km" },
           { label: "파워트레인", value: "순수 전기차 (BEV)" },
@@ -444,7 +263,7 @@
         name: "씰",
         summary: "낮고 날렵한 디자인과 역동적인 주행 성능을 갖춘 중형 전기 세단입니다.",
         price: "3,990만원부터",
-        img: "assets/seal.webp",
+        img: "../assets/seal.webp",
         kpis: [
           { label: "복합 주행거리", value: "449 km" },
           { label: "구동 방식", value: "후륜(RWD) / 사륜(AWD)" },
@@ -501,7 +320,7 @@
       contentEl.innerHTML = `
         <section class="hero">
           <div class="hero-img">
-            <img src="${car.img}" alt="${car.name}" onerror="this.parentElement.innerText='차량 이미지 (assets 폴더에 ${car.img.split('/').pop()} 추가)'" />
+            <img src="${car.img}" alt="${car.name}" onerror="if(window.BydModelsSync) BydModelsSync.showThumbFallback(this, '${car.name}')" />
           </div>
           <div>
             <span class="badge">${car.tag}</span>
@@ -513,8 +332,9 @@
               <strong>${car.price}</strong>
             </div>
             <div class="cta-row">
-              <a class="btn btn-primary" href="quote.html">견적서 계산하기</a>
-              <a class="btn btn-sub" href="installment.html">삼성카드 할부 계산</a>
+              <a class="btn btn-primary" href="../quote.html?model=${key.toUpperCase()}">견적서 계산하기</a>
+              <a class="btn btn-sub" href="../installment.html">삼성카드 할부 계산</a>
+              <a class="btn btn-sub" href="../hana-installment.html?model=${key.toUpperCase()}" style="border-color:#009476; color:#007058;">하나캐피탈 할부 계산</a>
             </div>
           </div>
         </section>
@@ -544,7 +364,35 @@
 
     const params = new URLSearchParams(window.location.search);
     const initialCar = params.get("car");
-    renderModel(MODELS[initialCar] ? initialCar : "sealion7");
+    const startKey = MODELS[initialCar] ? initialCar : "sealion7";
+    renderModel(startKey);
+
+    if (window.BydModelsSync) {
+      window.BydModelsSync.loadModelData().then((res) => {
+        if (!res) return;
+        window.BydModelsSync.updateNoticeDate(res.version && res.version.displayDate);
+        const list = (res.vehicles && res.vehicles.vehicles) || [];
+        const minMap = {};
+        list.forEach((v) => {
+          const p = Number(v.price) || 0;
+          if (p <= 0) return;
+          const k = String(v.model || "").toLowerCase();
+          if (!minMap[k] || p < minMap[k]) minMap[k] = p;
+        });
+        Object.keys(MODELS).forEach((k) => {
+          if (minMap[k]) {
+            const label = window.BydModelsSync.formatManwon(minMap[k]);
+            MODELS[k].price = label + "부터";
+            MODELS[k].specs = MODELS[k].specs.map(([lbl, val]) =>
+              lbl === "공식 시작가" ? [lbl, label] : [lbl, val]
+            );
+          }
+        });
+        const curParams = new URLSearchParams(window.location.search);
+        const curKey = curParams.get("car");
+        renderModel(MODELS[curKey] ? curKey : startKey);
+      });
+    }
   </script>
 </body>
 </html>

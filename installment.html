@@ -2,9 +2,12 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
   <title>다이렉트 오토 금융계산기 & 전체 견적서</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="css/common.css" />
+  <!-- 오프라인 동작용 로컬 html2canvas 라이브러리 -->
+  <script src="lib/html2canvas.min.js"></script>
   <style>
     :root {
       --primary: #1a4b8c;
@@ -42,11 +45,11 @@
       background-color: var(--bg);
       color: var(--text-main);
       line-height: 1.5;
-      padding-bottom: 48px;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
     }
 
 
-    /* 최상단 공통 네비게이션 바 */
+    /* 최상단 공통 네비게이션 바 (할부 계산기 680px 폭 유지 + 안전영역 적용) */
     .top-nav-bar {
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
@@ -54,11 +57,12 @@
       position: sticky;
       top: 0;
       z-index: 110;
+      padding-top: env(safe-area-inset-top);
     }
     .top-nav-inner {
       max-width: 680px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -242,11 +246,30 @@
       background: #e5e8eb;
     }
 
-    .mode-switch {
+        .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 12px;
+    }
+    .quote-table.compare-2col thead th {
+      text-align: right;
+      background: #f8fafc;
+      color: var(--primary-dark);
+      font-weight: 800;
+      width: 28%;
+    }
+    .quote-table.compare-2col thead th:first-child {
+      text-align: left;
+      width: 44%;
+      color: var(--text-sub);
+    }
+    .quote-table.compare-2col tbody td {
+      text-align: right;
+      width: 28%;
+    }
+    .quote-table.compare-2col tbody th {
+      width: 44%;
     }
 
     .mode-btn {
@@ -910,7 +933,7 @@
         box-shadow: none !important;
         border: 1.5px solid #94a3b8 !important;
         border-radius: 12px !important;
-        padding: 22px 24px !important;
+        padding: 15px 18px !important;
         margin: 0 !important;
         width: 100% !important;
         break-inside: avoid;
@@ -918,17 +941,17 @@
       }
 
       .quote-sheet-title {
-        font-size: 20px !important;
+        font-size: 18px !important;
       }
 
       .quote-table th,
       .quote-table td {
-        padding: 10px 12px !important;
-        font-size: 13.5px !important;
+        padding: 7px 10px !important;
+        font-size: 12.5px !important;
       }
 
       .quote-table tr.row-burgundy td {
-        font-size: 14.5px !important;
+        font-size: 13.5px !important;
       }
 
       select.quote-meta-input {
@@ -962,13 +985,23 @@
   <div class="header-inner">
     <div class="header-top">
       <h1>다이렉트 오토 금융계산기</h1>
-      <span class="badge">카드할부 · 돌핀 프로모션 · 캐시백 · 견적서</span>
+      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+        <span class="badge">카드할부 · 돌핀 프로모션 · 캐시백 · 견적서</span>
+        <button type="button" class="customer-mode-btn" id="customerModeBtn" onclick="toggleCustomerViewMode()">고객 보기 모드</button>
+      </div>
     </div>
     <p>할부 및 선납금 캐시백 계산 후 하단 전체 견적서에서 결과를 바로 확인할 수 있습니다.</p>
   </div>
 </header>
 
 <div class="container">
+  <!-- 데이터 기준일 · 공지 배너 · 새로고침 바 (인쇄/캡처 제외) -->
+  <div id="dataStatusBar" class="byd-data-status-wrap no-export" aria-live="polite"></div>
+  <!-- 프로필 미등록 안내 배너 (인쇄/캡처/고객 보기 자동 숨김) -->
+  <div id="profilePromptBanner" class="byd-profile-prompt-wrap no-export hide-in-customer" style="display: none;"></div>
+  <!-- 견적서 조건 자동 반영 배지 (인쇄/캡처/고객 보기 자동 숨김) -->
+  <div id="bridgeAppliedBanner" class="byd-bridge-banner-wrap no-export hide-in-customer" style="display: none;"></div>
+
   <!-- 1. 카드할부 계산기 영역 -->
   <div class="card calc-only">
     <div class="section-title">
@@ -1001,24 +1034,46 @@
       </div>
       <div class="input-box">
         <input type="text" id="principalInput" inputmode="numeric" value="10,000,000" oninput="onPrincipalInput(this)" />
+        <button type="button" class="input-clear-btn" aria-label="할부원금 지우기" onclick="setPrincipal(0)">×</button>
         <span class="input-unit">원</span>
       </div>
+      <div class="input-warn-msg" id="principalWarnMsg" role="alert"></div>
+      <div id="autoBalanceHint" style="display:none; margin-top:6px; font-size:11.5px; font-weight:700; color:#0a7b4c; background:#e6f7f0; border:1px solid #a3e4c7; border-radius:8px; padding:6px 10px;"></div>
       <div class="quick-amounts">
         <button type="button" class="quick-btn" onclick="addPrincipal(1000000)">+100만</button>
         <button type="button" class="quick-btn" onclick="addPrincipal(5000000)">+500만</button>
         <button type="button" class="quick-btn" onclick="addPrincipal(10000000)">+1,000만</button>
-        <button type="button" class="quick-btn" onclick="setPrincipal(0)">0원</button>
+        <button type="button" class="quick-btn" onclick="setPrincipal(10000000)">초기화</button>
+      </div>
+    </div>
+
+    <div class="repay-options-row" style="margin-top: 12px;">
+      <div class="repay-field">
+        <label for="repayTypeSelect">상환 방식</label>
+        <select id="repayTypeSelect" onchange="onRepayOptionChange()">
+          <option value="equal-payment" selected>원리금균등상환</option>
+          <option value="equal-principal">원금균등상환</option>
+          <option value="deferred">유예할부 (만기 일시상환)</option>
+        </select>
+      </div>
+      <div class="repay-field" id="residualWrap" style="display: none;">
+        <label for="residualRateInput">유예 잔가율 (%)</label>
+        <input type="number" id="residualRateInput" value="40" min="0" max="70" step="1" oninput="onRepayOptionChange()" />
+      </div>
+      <div class="repay-field" id="vehicleCapWrap">
+        <label for="vehicleCapInput">차량가 상한 (선택 · 원)</label>
+        <input type="text" id="vehicleCapInput" inputmode="numeric" placeholder="견적 연동 시 자동 입력" oninput="onVehicleCapInput(this)" />
       </div>
     </div>
 
     <div style="margin-top: 12px;">
       <div class="input-label">
-        <span>할부기간 선택</span>
+        <span>할부기간 선택</span><span style="font-size:11.5px; color:var(--text-muted); font-weight:600;">최대 2개 토글 선택</span>
       </div>
       <div class="term-tabs" id="termTabs"></div>
     </div>
 
-    <div class="summary-highlight" id="summaryHighlight">
+    <div class="summary-highlight" id="summaryHighlight"><div id="compareSummaryRow" style="display:none; font-size:12px; font-weight:700; color:var(--primary-dark); margin-bottom:6px; padding-bottom:6px; border-bottom:1px dashed #cbd5e1;"></div>
       <div class="main-pay-row">
         <span class="main-pay-label" id="selectedTermTitle">36개월 월납입금</span>
         <div class="main-pay-val"><span id="selMonthly" style="font-size: 23px; font-weight: 800;">596,728</span> <span>원</span></div>
@@ -1040,6 +1095,14 @@
       <div class="detail-row">
         <span class="d-label">총 할부이자</span>
         <span class="d-val" id="selInterest">1,482,208 원</span>
+      </div>
+      <div class="detail-row">
+        <span class="d-label" id="selDeferredLabel" style="display:none;">유예원금 (만기 일시상환)</span>
+        <span class="d-val" id="selDeferredVal" style="display:none; color: var(--burgundy);">0 원</span>
+      </div>
+      <div class="detail-row" id="selExtraRepayRow" style="display:none;">
+        <span class="d-label" id="selExtraRepayLabel">상환 참고</span>
+        <span class="d-val" id="selExtraRepayVal">-</span>
       </div>
       <div class="detail-row">
         <span class="d-label">총납부금액 (원금 + 이자)</span>
@@ -1084,6 +1147,7 @@
       </div>
       <div class="input-box">
         <input type="text" id="downPayInput" inputmode="numeric" value="10,000,000" oninput="onDownPayInput(this)" />
+        <button type="button" class="input-clear-btn" aria-label="선납금 지우기" onclick="setDownPay(0)">×</button>
         <span class="input-unit">원</span>
       </div>
       <div class="quick-amounts">
@@ -1130,8 +1194,8 @@
       </div>
       <div class="quote-sheet-meta">
         <div>견적일: <strong id="quoteSheetDate">-</strong></div>
-        <div>딜러사: <strong id="qsDealer">DT Networks</strong> · 전시장: <strong id="qsShowroom">BYD 분당전시장</strong></div>
-        <div class="qs-manager-highlight">담당자: <strong id="qsManagerName">정찬우 과장</strong> <span class="mgr-tel" id="qsManagerPhone">010-9647-5709</span></div>
+        <div>딜러사: <strong id="qsDealer">BYD 공식 딜러</strong> · 전시장: <strong id="qsShowroom">OO전시장</strong></div>
+        <div class="qs-manager-highlight">담당자: <strong id="qsManagerName">홍길동</strong> <span class="mgr-tel" id="qsManagerPhone">010-1234-5678</span></div>
       </div>
     </div>
 
@@ -1156,7 +1220,7 @@
       <span>할부 조건 및 상환 내역</span>
       <span id="qRateModeText" style="font-size: 11.5px; color: var(--text-sub);">기본 금리</span>
     </div>
-    <table class="quote-table">
+    <table class="quote-table" id="qInstallmentTable">
       <tbody>
         <tr class="row-burgundy">
           <th>할부사용금액</th>
@@ -1173,6 +1237,14 @@
         <tr>
           <th>총 할부이자</th>
           <td id="qInterest">1,482,208 원</td>
+        </tr>
+        <tr>
+          <th>상환 방식</th>
+          <td id="qRepayTypeText">원리금균등상환</td>
+        </tr>
+        <tr id="qDeferredRow" style="display:none;">
+          <th>유예원금 (만기 상환 / 잔가율)</th>
+          <td id="qDeferredText">0 원</td>
         </tr>
         <tr>
           <th>할부 총납부금액 (원금 + 이자)</th>
@@ -1213,13 +1285,24 @@
     <div class="quote-footer-note">
       ※ 카드할부(원리금균등상환)와 일시불 선납금 캐시백은 별도로 산출되며, 실제 계약 시점의 금융 조건에 따라 소폭 차이가 발생할 수 있습니다.
     </div>
+
+    <!-- 하단 담당자 명함 블록 (localStorage 저장 시 자동 표시) -->
+    <div id="qsBizCardSlot" class="byd-biz-card-slot"></div>
+
+    <!-- 삭제·편집 불가 고정 면책 조항 -->
+    <div id="qsDisclaimerSlot" class="byd-disclaimer-slot"></div>
   </section>
 
-  <p class="footer-note">
+  <p class="footer-note" id="financeFooterNote">
     ※ 카드할부(원리금균등상환)와 일시불 선납금 캐시백은 별도로 산출됩니다.<br/>
     BYD DOLPHIN 프로모션 금리 및 캐시백은 행사 기간(2026.11.16~2026.12.31) 및 상품 조건에 따라 달라질 수 있습니다.
   </p>
 </div>
+
+<!-- 고객 보기 모드 전용 복귀 버튼 -->
+<button type="button" class="customer-exit-fab no-print" onclick="setCustomerViewMode(false)">
+  ← 편집 모드로 돌아가기
+</button>
 
 <div class="export-toolbar">
   <button type="button" class="export-btn btn-print" onclick="printOrPdf()">
@@ -1230,59 +1313,145 @@
   </button>
 </div>
 
+<script src="js/storage.js"></script>
+<script src="js/state-bridge.js"></script>
+<script src="js/export-share.js"></script>
+<script src="js/data-fallback.js"></script>
+<script src="js/data-loader.js"></script>
 <script>
-  const defaultTerms = [
-    { months: 12, rate: 4.5 },
-    { months: 24, rate: 4.6 },
-    { months: 36, rate: 4.7 },
-    { months: 48, rate: 4.7 },
-    { months: 60, rate: 4.8 }
-  ];
+  let currentDataDisplayDate = "";
 
-  function getDolphinPromoRate(months, principal) {
-    if (months === 12) return 0.0;
-    if (months === 24) {
-      if (principal <= 20000000) return 0.0;
-      if (principal <= 26000000) return 0.7;
-      return 1.2;
+  function setCustomerViewMode(enable) {
+    document.body.classList.toggle("customer-view-mode", Boolean(enable));
+    const btn = document.getElementById("customerModeBtn");
+    if (btn) btn.textContent = enable ? "편집 모드" : "고객 보기 모드";
+    if (enable) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    if (months === 36) {
-      if (principal <= 14500000) return 0.0;
-      if (principal <= 20000000) return 1.4;
-      if (principal <= 26000000) return 2.2;
-      return 2.4;
-    }
-    if (months === 48) {
-      if (principal <= 14500000) return 1.3;
-      if (principal <= 20000000) return 2.2;
-      if (principal <= 26000000) return 2.8;
-      return 3.0;
-    }
-    if (months === 60) {
-      if (principal <= 14500000) return 2.1;
-      if (principal <= 20000000) return 2.9;
-      if (principal <= 26000000) return 3.3;
-      return 3.5;
-    }
-    return 0.0;
   }
 
+  function toggleCustomerViewMode() {
+    setCustomerViewMode(!document.body.classList.contains("customer-view-mode"));
+  }
+
+  function renderProfileAndDisclaimer() {
+    if (!window.BydStorage) return;
+    const saved = window.BydStorage.loadProfile();
+    const headerP = window.BydStorage.getHeaderDisplayProfile(saved);
+
+    const dealerEl = document.getElementById("qsDealer");
+    const showroomEl = document.getElementById("qsShowroom");
+    const nameEl = document.getElementById("qsManagerName");
+    const phoneEl = document.getElementById("qsManagerPhone");
+
+    if (dealerEl) dealerEl.textContent = headerP.dealer;
+    if (showroomEl) showroomEl.textContent = headerP.showroom;
+    if (nameEl) nameEl.textContent = headerP.name;
+    if (phoneEl) phoneEl.textContent = headerP.phone;
+
+    // 프로필 미등록 유도 배너
+    window.BydStorage.renderProfilePromptBanner(
+      document.getElementById("profilePromptBanner"),
+      saved,
+      "settings.html"
+    );
+
+    // 하단 담당자 명함 블록
+    const bizSlot = document.getElementById("qsBizCardSlot");
+    if (bizSlot) {
+      bizSlot.innerHTML = window.BydStorage.renderBusinessCardHtml(saved);
+    }
+
+    // 하단 고정 면책 조항
+    const discSlot = document.getElementById("qsDisclaimerSlot");
+    if (discSlot) {
+      discSlot.innerHTML = window.BydStorage.renderDisclaimerHtml(currentDataDisplayDate);
+    }
+  }
+  let FINANCE_DATA = null;
+  let defaultTerms = [];
   let rateMode = "basic";
   let isDolphinCbSelected = false;
-  let terms = JSON.parse(JSON.stringify(defaultTerms));
+  let terms = [];
   let selectedIndex = 2;
+  let selectedIndices = [2]; // 최대 2개 토글 선택 (개월수 오름차순 유지)
+  let termPickOrder = [2];   // 3번째 클릭 시 가장 먼저 고른 기간을 교체하기 위한 순서 기록
+  let bridgeTotalTarget = 0; // 견적서 연동 시 총 결제금액 기준 (할부 + 일시불 = bridgeTotalTarget)
 
   let latestQuoteData = {
     principal: 10000000,
     months: 36,
     rate: 4.7,
-    monthly: 596728,
-    interest: 1482208,
-    installmentTotal: 21482208,
+    monthly: 298364,
+    interest: 741104,
+    installmentTotal: 10741104,
     downPay: 10000000,
     cbRate: 1.0,
     cbAmount: 100000
   };
+
+  function getDolphinPromoRate(months, principal) {
+    if (!FINANCE_DATA || !FINANCE_DATA.dolphinPromo || !FINANCE_DATA.dolphinPromo.tiersByMonth) {
+      return 0.0;
+    }
+    const tiers = FINANCE_DATA.dolphinPromo.tiersByMonth[String(months)];
+    if (!Array.isArray(tiers) || tiers.length === 0) return 0.0;
+    for (let i = 0; i < tiers.length; i++) {
+      const t = tiers[i];
+      if (t.maxPrincipal === null || t.maxPrincipal === undefined || principal <= t.maxPrincipal) {
+        return Number(t.rate);
+      }
+    }
+    return Number(tiers[tiers.length - 1].rate);
+  }
+
+  function applyFinanceDataUi(finance) {
+    FINANCE_DATA = finance;
+    defaultTerms = JSON.parse(JSON.stringify(finance.basicTerms || []));
+    if (terms.length === 0) {
+      terms = JSON.parse(JSON.stringify(defaultTerms));
+      selectedIndex = (finance.defaults && typeof finance.defaults.termIndex === "number")
+        ? finance.defaults.termIndex
+        : 2;
+    }
+
+    // 돌핀 프로모션 문구 동기화
+    if (finance.dolphinPromo) {
+      const promoBtnSub = document.querySelector("#modeDolphinBtn .m-sub");
+      if (promoBtnSub && finance.dolphinPromo.subText) promoBtnSub.textContent = finance.dolphinPromo.subText;
+      const promoNotice = document.getElementById("promoNotice");
+      if (promoNotice && finance.dolphinPromo.noticeText) promoNotice.textContent = finance.dolphinPromo.noticeText;
+    }
+
+    // 캐시백 문구 동기화
+    if (finance.cashback && finance.cashback.dolphinEvent) {
+      const ev = finance.cashback.dolphinEvent;
+      const cbNotice = document.getElementById("cbDolphinNotice");
+      if (cbNotice && ev.noticeText) cbNotice.textContent = ev.noticeText;
+      const cbBtn = document.getElementById("cbBtnDolphin50");
+      if (cbBtn && ev.label) cbBtn.textContent = ev.label;
+    }
+
+    // 견적서 차종 선택 목록 동기화
+    if (Array.isArray(finance.models) && finance.models.length > 0) {
+      const sel = document.getElementById("quoteModelSelect");
+      if (sel) {
+        const prevVal = sel.value || (finance.defaults && finance.defaults.selectedModel) || finance.models[0];
+        sel.innerHTML = finance.models.map((m) => `<option value="${m}">${m}</option>`).join("");
+        sel.value = finance.models.includes(prevVal) ? prevVal : finance.models[0];
+      }
+    }
+
+    // 하단 유의사항 문구 동기화
+    if (finance.footerNote) {
+      const fn = document.getElementById("financeFooterNote");
+      if (fn) {
+        fn.innerHTML = `※ 카드할부(원리금균등상환)와 일시불 선납금 캐시백은 별도로 산출됩니다.<br/>${finance.footerNote}`;
+      }
+    }
+
+    applyRateModeToTerms(getPrincipal());
+  }
 
   function updateDocDate() {
     const now = new Date();
@@ -1295,110 +1464,49 @@
 
 
 
-  function printOrPdf() {
-    const PROFILE_KEY = "byd_sales_profile";
-  const DEFAULT_PROFILE = {
-    dealer: "DT Networks",
-    showroom: "BYD 분당전시장",
-    name: "정찬우 과장",
-    phone: "010-9647-5709"
-  };
-
   function loadSalesProfile() {
-    let p = Object.assign({}, DEFAULT_PROFILE);
-    try {
-      const raw = localStorage.getItem(PROFILE_KEY);
-      if (raw) p = Object.assign(p, JSON.parse(raw));
-    } catch (e) {}
-
-    const dealerEl = document.getElementById("qsDealer");
-    const showroomEl = document.getElementById("qsShowroom");
-    const nameEl = document.getElementById("qsManagerName");
-    const phoneEl = document.getElementById("qsManagerPhone");
-
-    if (dealerEl) dealerEl.textContent = p.dealer || DEFAULT_PROFILE.dealer;
-    if (showroomEl) showroomEl.textContent = p.showroom || DEFAULT_PROFILE.showroom;
-    if (nameEl) nameEl.textContent = p.name || DEFAULT_PROFILE.name;
-    if (phoneEl) phoneEl.textContent = p.phone || DEFAULT_PROFILE.phone;
+    renderProfileAndDisclaimer();
   }
 
-  loadSalesProfile();
-  updateDocDate();
-    const prevTitle = document.title;
+  function printOrPdf() {
+    loadSalesProfile();
+    updateDocDate();
     const now = new Date();
     const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
-    document.title = `삼성카드_다이렉트오토_견적서_${dateStr}`;
-    window.print();
-    setTimeout(() => {
-      document.title = prevTitle;
-    }, 500);
+    const titleStr = `삼성카드_다이렉트오토_견적서_${dateStr}`;
+    if (window.BydExportShare) {
+      window.BydExportShare.printDocument(titleStr);
+    } else {
+      window.print();
+    }
   }
 
   async function saveAsImage() {
     const btn = document.getElementById("saveImgBtn");
     const origHtml = btn.innerHTML;
-    if (typeof html2canvas === "undefined") {
-      alert("이미지 저장 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하거나 프린트 / PDF 저장을 이용해 주세요.");
-      return;
-    }
-
     loadSalesProfile();
     updateDocDate();
     btn.innerHTML = "<span>생성 중...</span>";
     btn.disabled = true;
 
-    const prevScrollY = window.scrollY;
-    window.scrollTo(0, 0);
-    document.body.classList.add("capture-mode");
-
     try {
-      await new Promise((r) => setTimeout(r, 120));
       const target = document.getElementById("fullQuoteSheet");
-      const canvas = await html2canvas(target, {
-        scale: 2,
-        backgroundColor: "#ffffff",
-        useCORS: true,
-        logging: false
-      });
-
       const now = new Date();
       const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
       const fileName = `삼성카드_다이렉트오토_견적서_${dateStr}.png`;
-
-      canvas.toBlob(async (blob) => {
-        if (!blob) return;
-        const file = new File([blob], fileName, { type: "image/png" });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({
-              files: [file],
-              title: "삼성카드 다이렉트 오토 금융 견적서"
-            });
-            return;
-          } catch (err) {
-            if (err.name === "AbortError") return;
-          }
-        }
-
-        const link = document.createElement("a");
-        link.download = fileName;
-        link.href = URL.createObjectURL(blob);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-      }, "image/png");
+      await window.BydExportShare.captureAndShare(target, {
+        filename: fileName,
+        title: "삼성카드 다이렉트 오토 금융 견적서",
+        scale: 2,
+        width: 794
+      });
     } catch (e) {
       alert("이미지 생성 중 오류가 발생했습니다. 프린트 / PDF 저장을 이용해 주세요.");
     } finally {
-      document.body.classList.remove("capture-mode");
-      window.scrollTo(0, prevScrollY);
       btn.innerHTML = origHtml;
       btn.disabled = false;
     }
   }
-
   function formatNumber(num) {
     return Math.round(num).toLocaleString("ko-KR");
   }
@@ -1418,25 +1526,123 @@
   function syncQuoteSheet() {
     const {
       principal,
-      months,
-      rate,
-      monthly,
-      interest,
-      installmentTotal,
       downPay,
       cbRate,
       cbAmount
     } = latestQuoteData;
 
     const modeLabel = rateMode === "dolphin" ? "BYD 돌핀 프로모션 금리" : "기본 금리";
-    const rateDisplay = rate === 0 ? "무이자 (0.0%)" : `${rate.toFixed(1)}%`;
-
     document.getElementById("qRateModeText").textContent = modeLabel;
-    document.getElementById("qPrincipal").textContent = `${formatNumber(principal)} 원`;
-    document.getElementById("qTermAndRate").textContent = `${months}개월 / ${rateDisplay}`;
-    document.getElementById("qMonthly").textContent = `${formatNumber(monthly)} 원`;
-    document.getElementById("qInterest").textContent = `${formatNumber(interest)} 원`;
-    document.getElementById("qInstallmentTotal").textContent = `${formatNumber(installmentTotal)} 원`;
+
+    const activeTerms = selectedIndices
+      .filter((i) => terms[i])
+      .map((i) => {
+        const t = terms[i];
+        const r = calcScheduleSummary(principal, t.rate, t.months);
+        return {
+          months: t.months,
+          rate: t.rate,
+          rateDisplay: t.rate === 0 ? "무이자 (0.0%)" : `${t.rate.toFixed(1)}%`,
+          monthly: r.monthly,
+          interest: r.interest,
+          total: r.total,
+          deferredPrincipal: r.deferredPrincipal
+        };
+      });
+
+    const tableEl = document.getElementById("qInstallmentTable");
+    if (tableEl && activeTerms.length === 2) {
+      const a = activeTerms[0];
+      const b = activeTerms[1];
+      tableEl.classList.add("compare-2col");
+      const deferredRowHtml = repayType === "deferred"
+        ? `<tr>
+            <th>유예원금 (만기 상환 / 잔가율)</th>
+            <td>${formatNumber(a.deferredPrincipal)} 원 (${residualRate}%)</td>
+            <td>${formatNumber(b.deferredPrincipal)} 원 (${residualRate}%)</td>
+          </tr>`
+        : "";
+      tableEl.innerHTML = `
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th>${a.months}개월</th>
+            <th>${b.months}개월</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-burgundy">
+            <th>할부사용금액</th>
+            <td>${formatNumber(principal)} 원</td>
+            <td>${formatNumber(principal)} 원</td>
+          </tr>
+          <tr class="row-burgundy">
+            <th>선택 할부개월수 / 연이율</th>
+            <td>${a.months}개월 / ${a.rateDisplay}</td>
+            <td>${b.months}개월 / ${b.rateDisplay}</td>
+          </tr>
+          <tr class="row-burgundy">
+            <th>월납입금</th>
+            <td>${formatNumber(a.monthly)} 원</td>
+            <td>${formatNumber(b.monthly)} 원</td>
+          </tr>
+          <tr>
+            <th>총 할부이자</th>
+            <td>${formatNumber(a.interest)} 원</td>
+            <td>${formatNumber(b.interest)} 원</td>
+          </tr>
+          <tr>
+            <th>상환 방식</th>
+            <td>${repayLabel(repayType)}</td>
+            <td>${repayLabel(repayType)}</td>
+          </tr>
+          ${deferredRowHtml}
+          <tr>
+            <th>할부 총납부금액 (원금 + 이자)</th>
+            <td>${formatNumber(a.total)} 원</td>
+            <td>${formatNumber(b.total)} 원</td>
+          </tr>
+        </tbody>
+      `;
+    } else if (tableEl && activeTerms.length >= 1) {
+      const a = activeTerms[0];
+      tableEl.classList.remove("compare-2col");
+      const deferredRowHtml = repayType === "deferred"
+        ? `<tr>
+            <th>유예원금 (만기 상환 / 잔가율)</th>
+            <td id="qDeferredText">${formatNumber(a.deferredPrincipal)} 원 (${residualRate}%)</td>
+          </tr>`
+        : "";
+      tableEl.innerHTML = `
+        <tbody>
+          <tr class="row-burgundy">
+            <th>할부사용금액</th>
+            <td id="qPrincipal">${formatNumber(principal)} 원</td>
+          </tr>
+          <tr class="row-burgundy">
+            <th>선택 할부개월수 / 연이율</th>
+            <td id="qTermAndRate">${a.months}개월 / ${a.rateDisplay}</td>
+          </tr>
+          <tr class="row-burgundy">
+            <th>월납입금</th>
+            <td id="qMonthly">${formatNumber(a.monthly)} 원</td>
+          </tr>
+          <tr>
+            <th>총 할부이자</th>
+            <td id="qInterest">${formatNumber(a.interest)} 원</td>
+          </tr>
+          <tr>
+            <th>상환 방식</th>
+            <td id="qRepayTypeText">${repayLabel(repayType)}</td>
+          </tr>
+          ${deferredRowHtml}
+          <tr>
+            <th>할부 총납부금액 (원금 + 이자)</th>
+            <td id="qInstallmentTotal">${formatNumber(a.total)} 원</td>
+          </tr>
+        </tbody>
+      `;
+    }
 
     document.getElementById("qDownPay").textContent = `${formatNumber(downPay)} 원`;
     document.getElementById("qCbRate").textContent = isDolphinCbSelected
@@ -1447,7 +1653,6 @@
     const cardPrincipalSum = principal + downPay;
     document.getElementById("qCardPrincipalSum").textContent = `${formatNumber(cardPrincipalSum)} 원`;
   }
-
   function applyRateModeToTerms(principal) {
     if (rateMode === "dolphin") {
       terms = terms.map((t) => ({
@@ -1460,8 +1665,8 @@
   }
 
   function setRateMode(mode) {
-    rateMode = mode;
-    const isDolphin = mode === "dolphin";
+    rateMode = mode === "dolphin" ? "dolphin" : "basic";
+    const isDolphin = rateMode === "dolphin";
 
     document.getElementById("modeBasicBtn").className = "mode-btn" + (!isDolphin ? " active-basic" : "");
     document.getElementById("modeDolphinBtn").className = "mode-btn" + (isDolphin ? " active-dolphin" : "");
@@ -1477,24 +1682,43 @@
     if (isDolphin) {
       document.getElementById("quoteModelSelect").value = "DOLPHIN";
     }
-
     applyRateModeToTerms(getPrincipal());
     recalculateInstallment();
   }
-
   function getPrincipal() {
     const raw = document.getElementById("principalInput").value.replace(/[^0-9]/g, "");
     return parseInt(raw, 10) || 0;
   }
 
+  function syncAutoBalanceDownPay(principalVal) {
+    const hintEl = document.getElementById("autoBalanceHint");
+    if (bridgeTotalTarget > 0) {
+      const remainDown = Math.max(0, bridgeTotalTarget - principalVal);
+      const downEl = document.getElementById("downPayInput");
+      if (downEl) {
+        downEl.value = remainDown > 0 ? remainDown.toLocaleString("ko-KR") : "0";
+      }
+      const krEl = document.getElementById("downPayKorean");
+      if (krEl) krEl.textContent = formatKoreanCurrency(remainDown);
+      if (hintEl) {
+        hintEl.style.display = "block";
+        hintEl.textContent = `총 결제금액 ${formatNumber(bridgeTotalTarget)}원 기준 · 할부 잔액(${formatNumber(remainDown)}원)이 일시불 선납금으로 자동 반영되었습니다.`;
+      }
+      recalculateCashback();
+    } else if (hintEl) {
+      hintEl.style.display = "none";
+      hintEl.textContent = "";
+    }
+  }
   function onPrincipalInput(el) {
     const raw = el.value.replace(/[^0-9]/g, "");
-    const val = parseInt(raw, 10) || 0;
+    const val = enforcePrincipalCap(parseInt(raw, 10) || 0);
     el.value = val > 0 ? val.toLocaleString("ko-KR") : "";
     document.getElementById("amountKorean").textContent = formatKoreanCurrency(val);
     if (rateMode === "dolphin") {
       applyRateModeToTerms(val);
     }
+    syncAutoBalanceDownPay(val);
     recalculateInstallment();
   }
 
@@ -1503,15 +1727,282 @@
   }
 
   function setPrincipal(amount) {
-    const safeAmount = Math.max(0, amount);
+    const safeAmount = enforcePrincipalCap(Math.max(0, amount));
     const input = document.getElementById("principalInput");
     input.value = safeAmount.toLocaleString("ko-KR");
     document.getElementById("amountKorean").textContent = formatKoreanCurrency(safeAmount);
     if (rateMode === "dolphin") {
       applyRateModeToTerms(safeAmount);
     }
+    syncAutoBalanceDownPay(safeAmount);
     recalculateInstallment();
   }
+
+  let repayType = "equal-payment";
+  let residualRate = 40;
+  let activePresetId = null;
+  let appliedBridgeData = null;
+
+  function getVehicleCapValue() {
+    const el = document.getElementById("vehicleCapInput");
+    if (!el) return 0;
+    return parseInt(String(el.value || "").replace(/[^0-9]/g, ""), 10) || 0;
+  }
+
+  function showPrincipalWarn(msg) {
+    const el = document.getElementById("principalWarnMsg");
+    if (!el) return;
+    if (msg) {
+      el.textContent = msg;
+      el.classList.add("visible");
+    } else {
+      el.textContent = "";
+      el.classList.remove("visible");
+    }
+  }
+
+  function enforcePrincipalCap(val) {
+    const safe = Math.max(0, parseInt(val, 10) || 0);
+    const cap = bridgeTotalTarget > 0 ? bridgeTotalTarget : getVehicleCapValue();
+    if (cap > 0 && safe > cap) {
+      showPrincipalWarn(`할부원금은 차량가(${formatNumber(cap)}원)를 초과할 수 없어 자동 보정되었습니다.`);
+      return cap;
+    }
+    showPrincipalWarn("");
+    return safe;
+  }
+
+  function onVehicleCapInput(el) {
+    const raw = el.value.replace(/[^0-9]/g, "");
+    const val = parseInt(raw, 10) || 0;
+    el.value = val > 0 ? val.toLocaleString("ko-KR") : "";
+    const curP = getPrincipal();
+    if (val > 0 && curP > val) {
+      setPrincipal(val);
+    } else {
+      showPrincipalWarn("");
+    }
+  }
+
+  function onRepayOptionChange() {
+    repayType = document.getElementById("repayTypeSelect").value;
+    const resWrap = document.getElementById("residualWrap");
+    const capWrap = document.getElementById("vehicleCapWrap");
+    if (resWrap) resWrap.style.display = repayType === "deferred" ? "block" : "none";
+    if (capWrap) capWrap.style.display = repayType === "deferred" ? "none" : "block";
+    const rVal = parseFloat(document.getElementById("residualRateInput").value);
+    residualRate = isNaN(rVal) ? 0 : Math.max(0, Math.min(70, rVal));
+    recalculateInstallment();
+  }
+
+  function calcScheduleSummary(principal, annualRatePercent, months) {
+    const r = (annualRatePercent / 100) / 12;
+    if (principal <= 0 || months <= 0) {
+      return { monthly: 0, total: 0, interest: 0, deferredPrincipal: 0, firstMonth: 0, lastMonth: 0 };
+    }
+    if (repayType === "equal-principal") {
+      const monthlyPrincipal = principal / months;
+      const firstMonth = Math.round(monthlyPrincipal + principal * r);
+      const lastMonth = Math.round(monthlyPrincipal + monthlyPrincipal * r);
+      const interest = Math.round(principal * r * ((months + 1) / 2));
+      const total = principal + interest;
+      const monthlyAvg = Math.round(total / months);
+      return { monthly: monthlyAvg, total, interest, deferredPrincipal: 0, firstMonth, lastMonth };
+    }
+    if (repayType === "deferred") {
+      const pct = Math.max(0, Math.min(70, residualRate)) / 100;
+      const deferredPrincipal = Math.round(principal * pct);
+      const amortized = Math.max(0, principal - deferredPrincipal);
+      const amortPmt = amortized > 0 ? calcPMT(amortized, annualRatePercent, months) : 0;
+      const deferredMonthlyInterest = Math.round(deferredPrincipal * r);
+      const monthly = amortPmt + deferredMonthlyInterest;
+      const total = monthly * months + deferredPrincipal;
+      const interest = Math.max(0, total - principal);
+      return { monthly, total, interest, deferredPrincipal, firstMonth: monthly, lastMonth: monthly };
+    }
+    // 기본값: 기존 원리금균등상환 공식 100% 동일 유지
+    const monthly = calcPMT(principal, annualRatePercent, months);
+    const total = monthly * months;
+    const interest = Math.max(0, total - principal);
+    return { monthly, total, interest, deferredPrincipal: 0, firstMonth: monthly, lastMonth: monthly };
+  }
+
+  function repayLabel(t) {
+    if (t === "equal-principal") return "원금균등상환";
+    if (t === "deferred") return `유예할부 (잔가율 ${residualRate}%)`;
+    return "원리금균등상환";
+  }
+
+  // ===== 커스텀 금융 프리셋 CRUD =====
+  function renderPresetList() {
+    const el = document.getElementById("presetListEl");
+    if (!el || !window.BydStorage) return;
+    const list = window.BydStorage.loadPresets();
+    if (list.length === 0) {
+      el.innerHTML = `<div style="font-size:12px; color:#64748b; padding:6px 2px;">저장된 커스텀 금융 프리셋이 없습니다. 아래 버튼으로 타사·캐피탈 조건을 추가해 보세요.</div>`;
+      return;
+    }
+    el.innerHTML = list.map((p) => {
+      const rLabel = p.repayType === "deferred" ? `유예 ${p.residualRate}%` : (p.repayType === "equal-principal" ? "원금균등" : "원리금균등");
+      const active = p.id === activePresetId ? " active" : "";
+      return `
+        <div class="preset-item${active}" onclick="applyPresetById('${p.id}')">
+          <div class="preset-item-info">
+            <strong>${p.name}</strong>
+            <span>${p.provider} · ${p.months}개월 · 연 ${p.annualRate}% · ${rLabel}${p.cashbackRate > 0 ? ` · 캐시백 ${p.cashbackRate}%` : ""}</span>
+          </div>
+          <div class="preset-item-actions" onclick="event.stopPropagation()">
+            <button type="button" class="preset-mini-btn" onclick="editPresetById('${p.id}')">수정</button>
+            <button type="button" class="preset-mini-btn del" onclick="deletePresetById('${p.id}')">삭제</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function togglePresetResidualField() {
+    const t = document.getElementById("pfRepayType").value;
+    document.getElementById("pfResidualField").style.display = t === "deferred" ? "block" : "none";
+  }
+
+  function openPresetForm(presetObj) {
+    document.getElementById("presetFormBox").style.display = "block";
+    document.getElementById("presetEditId").value = presetObj ? presetObj.id : "";
+    document.getElementById("pfName").value = presetObj ? presetObj.name : "";
+    document.getElementById("pfProvider").value = presetObj ? presetObj.provider : "";
+    document.getElementById("pfRepayType").value = presetObj ? presetObj.repayType : "equal-payment";
+    document.getElementById("pfMonths").value = presetObj ? presetObj.months : 60;
+    document.getElementById("pfRate").value = presetObj ? presetObj.annualRate : 5.2;
+    document.getElementById("pfResidual").value = presetObj ? presetObj.residualRate : 40;
+    document.getElementById("pfCashback").value = presetObj ? presetObj.cashbackRate : 0;
+    document.getElementById("pfMemo").value = presetObj ? presetObj.memo : "";
+    togglePresetResidualField();
+  }
+
+  function closePresetForm() {
+    document.getElementById("presetFormBox").style.display = "none";
+    document.getElementById("presetEditId").value = "";
+  }
+
+  function saveCustomPreset() {
+    if (!window.BydStorage) return;
+    const name = document.getElementById("pfName").value.trim();
+    if (!name) {
+      alert("프리셋 이름을 입력해 주세요.");
+      return;
+    }
+    const payload = {
+      id: document.getElementById("presetEditId").value || undefined,
+      name: name,
+      provider: document.getElementById("pfProvider").value.trim() || "타 금융사",
+      repayType: document.getElementById("pfRepayType").value,
+      months: parseInt(document.getElementById("pfMonths").value, 10) || 60,
+      annualRate: parseFloat(document.getElementById("pfRate").value) || 0,
+      residualRate: parseFloat(document.getElementById("pfResidual").value) || 0,
+      cashbackRate: parseFloat(document.getElementById("pfCashback").value) || 0,
+      memo: document.getElementById("pfMemo").value.trim()
+    };
+    const res = window.BydStorage.savePreset(payload);
+    if (!res.ok) {
+      alert(res.error || "프리셋 저장에 실패했습니다.");
+      return;
+    }
+    activePresetId = res.preset.id;
+    closePresetForm();
+    renderPresetList();
+    applyPresetById(res.preset.id);
+  }
+
+  function editPresetById(id) {
+    const p = window.BydStorage.loadPresets().find((item) => item.id === id);
+    if (p) openPresetForm(p);
+  }
+
+  function deletePresetById(id) {
+    if (!confirm("이 금융 프리셋을 삭제할까요?")) return;
+    window.BydStorage.deletePreset(id);
+    if (activePresetId === id) activePresetId = null;
+    renderPresetList();
+  }
+
+  function applyPresetById(id) {
+    const p = window.BydStorage.loadPresets().find((item) => item.id === id);
+    if (!p) return;
+    activePresetId = p.id;
+    repayType = p.repayType;
+    residualRate = p.residualRate || 0;
+    document.getElementById("repayTypeSelect").value = repayType;
+    document.getElementById("residualRateInput").value = residualRate;
+    document.getElementById("residualWrap").style.display = repayType === "deferred" ? "block" : "none";
+
+    // 해당 개월수가 탭에 없으면 마지막/선택 탭에 직접 반영
+    let matchIdx = terms.findIndex((t) => t.months === p.months);
+    if (matchIdx < 0) {
+      matchIdx = terms.length - 1;
+      terms[matchIdx] = { months: p.months, rate: p.annualRate };
+    } else {
+      terms[matchIdx].rate = p.annualRate;
+    }
+    selectedIndex = matchIdx;
+    if (p.cashbackRate >= 0) {
+      document.getElementById("cbRateInput").value = p.cashbackRate.toFixed(1);
+      onCbRateManualInput();
+    }
+    renderPresetList();
+    recalculateInstallment();
+  }
+
+  function attachSafeNumericGuards() {
+    document.querySelectorAll('input[inputmode="numeric"], input[inputmode="decimal"], input[type="number"]').forEach((inp) => {
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "-" || e.key === "e" || e.key === "E") {
+          e.preventDefault();
+        }
+      });
+    });
+  }
+
+  function applyBridgeIfPresent() {
+    if (!window.BydStateBridge) return;
+    const data = window.BydStateBridge.load();
+    appliedBridgeData = data;
+    window.BydStateBridge.renderAppliedBanner(
+      document.getElementById("bridgeAppliedBanner"),
+      data,
+      () => {
+        appliedBridgeData = null;
+        bridgeTotalTarget = 0;
+        document.getElementById("vehicleCapInput").value = "";
+        showPrincipalWarn("");
+        syncAutoBalanceDownPay(10000000);
+        resetInstallment();
+        resetDownPayment();
+      }
+    );
+    if (!data) {
+      bridgeTotalTarget = 0;
+      syncAutoBalanceDownPay(getPrincipal());
+      return;
+    }
+
+    bridgeTotalTarget = data.netPrice > 0 ? data.netPrice : (data.basePrice > 0 ? data.basePrice : 0);
+
+    const capEl = document.getElementById("vehicleCapInput");
+    if (capEl && bridgeTotalTarget > 0) {
+      capEl.value = formatNumber(bridgeTotalTarget);
+    }
+    const modelSel = document.getElementById("quoteModelSelect");
+    if (modelSel && data.modelId) {
+      const hasOpt = Array.from(modelSel.options).some((o) => o.value === data.modelId);
+      if (hasOpt) modelSel.value = data.modelId;
+    }
+    if (data.estimatedPrincipal >= 0) {
+      setPrincipal(data.estimatedPrincipal);
+    } else if (data.downPayment >= 0) {
+      setDownPay(data.downPayment);
+    }
+  }
+
 
   function calcPMT(principal, annualRatePercent, months) {
     if (principal <= 0 || months <= 0) return 0;
@@ -1523,7 +2014,27 @@
   }
 
   function selectTerm(idx) {
-    selectedIndex = idx;
+    const pos = selectedIndices.indexOf(idx);
+    if (pos >= 0) {
+      // 이미 선택된 기간이면 2개 이상 선택된 경우에만 해제(최소 1개 유지)
+      if (selectedIndices.length > 1) {
+        selectedIndices = selectedIndices.filter((i) => i !== idx);
+        termPickOrder = termPickOrder.filter((i) => i !== idx);
+      }
+    } else {
+      if (selectedIndices.length < 2) {
+        selectedIndices.push(idx);
+        termPickOrder.push(idx);
+      } else {
+        // 이미 2개 선택된 상태에서 3번째를 누르면 가장 먼저 선택한 기간을 교체
+        const oldest = termPickOrder.shift();
+        selectedIndices = selectedIndices.filter((i) => i !== oldest);
+        selectedIndices.push(idx);
+        termPickOrder.push(idx);
+      }
+    }
+    selectedIndices.sort((a, b) => a - b);
+    selectedIndex = selectedIndices[selectedIndices.length - 1];
     recalculateInstallment();
   }
 
@@ -1545,6 +2056,8 @@
 
   function resetInstallment() {
     selectedIndex = 2;
+    selectedIndices = [2];
+    termPickOrder = [2];
     setRateMode("basic");
     setPrincipal(10000000);
   }
@@ -1558,7 +2071,7 @@
     terms.forEach((t, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      const isSelected = idx === selectedIndex;
+      const isSelected = selectedIndices.includes(idx);
       btn.className = "term-tab" + (isSelected ? " active" : "") + (isSelected && isDolphin ? " dolphin-active" : "");
       btn.onclick = () => selectTerm(idx);
       const rateLabel = t.rate === 0 ? "무이자" : `${t.rate.toFixed(1)}%`;
@@ -1567,11 +2080,59 @@
     });
 
     const cur = terms[selectedIndex];
-    const monthly = calcPMT(principal, cur.rate, cur.months);
-    const total = monthly * cur.months;
-    const interest = Math.max(0, total - principal);
+    const curRes = calcScheduleSummary(principal, cur.rate, cur.months);
+    const monthly = curRes.monthly;
+    const total = curRes.total;
+    const interest = curRes.interest;
+    const defLabelEl = document.getElementById("selDeferredLabel");
+    const defValEl = document.getElementById("selDeferredVal");
+    const extraRow = document.getElementById("selExtraRepayRow");
+    if (repayType === "deferred") {
+      if (defLabelEl) defLabelEl.style.display = "inline";
+      if (defValEl) {
+        defValEl.style.display = "inline";
+        defValEl.textContent = `${formatNumber(curRes.deferredPrincipal)} 원 (잔가율 ${residualRate}%)`;
+      }
+      if (extraRow) extraRow.style.display = "none";
+    } else if (repayType === "equal-principal") {
+      if (defLabelEl) defLabelEl.style.display = "none";
+      if (defValEl) defValEl.style.display = "none";
+      if (extraRow) {
+        extraRow.style.display = "flex";
+        document.getElementById("selExtraRepayLabel").textContent = "1회차 ~ 마지막 회차 납입금";
+        document.getElementById("selExtraRepayVal").textContent = `${formatNumber(curRes.firstMonth)} ~ ${formatNumber(curRes.lastMonth)} 원`;
+      }
+    } else {
+      if (defLabelEl) defLabelEl.style.display = "none";
+      if (defValEl) defValEl.style.display = "none";
+      if (extraRow) extraRow.style.display = "none";
+    }
+    const qRepayEl = document.getElementById("qRepayTypeText");
+    if (qRepayEl) qRepayEl.textContent = repayLabel(repayType);
+    const qDefRow = document.getElementById("qDeferredRow");
+    if (qDefRow) {
+      qDefRow.style.display = repayType === "deferred" ? "" : "none";
+      const qDefText = document.getElementById("qDeferredText");
+      if (qDefText) qDefText.textContent = `${formatNumber(curRes.deferredPrincipal)} 원 (${residualRate}%)`;
+    }
 
-    document.getElementById("selectedTermTitle").textContent = `${cur.months}개월 월납입금`;
+    document.getElementById("selectedTermTitle").textContent = repayType === "equal-principal"
+      ? `${cur.months}개월 월 평균 납입금`
+      : (repayType === "deferred" ? `${cur.months}개월 월납입금 (유예)` : `${cur.months}개월 월납입금`);
+    const cmpRow = document.getElementById("compareSummaryRow");
+    if (cmpRow) {
+      if (selectedIndices.length === 2) {
+        const tA = terms[selectedIndices[0]];
+        const tB = terms[selectedIndices[1]];
+        const rA = calcScheduleSummary(principal, tA.rate, tA.months);
+        const rB = calcScheduleSummary(principal, tB.rate, tB.months);
+        cmpRow.style.display = "block";
+        cmpRow.textContent = `비교 중: ${tA.months}개월 월 ${formatNumber(rA.monthly)}원  vs  ${tB.months}개월 월 ${formatNumber(rB.monthly)}원`;
+      } else {
+        cmpRow.style.display = "none";
+        cmpRow.textContent = "";
+      }
+    }
     document.getElementById("selMonthly").textContent = formatNumber(monthly);
 
     if (!skipSelRateInput) {
@@ -1593,7 +2154,7 @@
     terms.forEach((t, idx) => {
       const th = document.createElement("th");
       th.textContent = `${t.months}개월`;
-      if (idx === selectedIndex) {
+      if (selectedIndices.includes(idx)) {
         th.className = "col-highlight" + (isDolphin ? " dolphin-col" : "");
       }
       th.style.cursor = "pointer";
@@ -1602,9 +2163,10 @@
     });
 
     const results = terms.map((t) => {
-      const m = calcPMT(principal, t.rate, t.months);
-      const tot = m * t.months;
-      const intr = Math.max(0, tot - principal);
+      const rr = calcScheduleSummary(principal, t.rate, t.months);
+      const m = rr.monthly;
+      const tot = rr.total;
+      const intr = rr.interest;
       return { m, tot, intr };
     });
 
@@ -1615,7 +2177,7 @@
     trRate.innerHTML = "<td>연이율 (%)</td>";
     terms.forEach((t, idx) => {
       const td = document.createElement("td");
-      if (idx === selectedIndex) {
+      if (selectedIndices.includes(idx)) {
         td.className = "col-highlight" + (isDolphin ? " dolphin-col" : "");
       }
       const inp = document.createElement("input");
@@ -1638,7 +2200,7 @@
 
       results.forEach((r, idx) => {
         const td = document.createElement("td");
-        if (idx === selectedIndex) {
+        if (selectedIndices.includes(idx)) {
           td.className = "col-highlight" + (isDolphin ? " dolphin-col" : "");
         }
         td.textContent = `${formatNumber(getter(r))}원`;
@@ -1737,9 +2299,41 @@
     syncQuoteSheet();
   }
 
+  async function initFinancePage(forceRefresh, triggerBtn) {
+    const statusBar = document.getElementById("dataStatusBar");
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = "불러오는 중...";
+    }
+    const res = await window.BydDataLoader.loadAll({ forceRefresh: !!forceRefresh });
+    window.BydDataLoader.renderStatusBar(statusBar, res, {
+      onRefresh: (b) => initFinancePage(true, b)
+    });
+    if (res.ok && res.finance) {
+      currentDataDisplayDate = (res.version && res.version.displayDate) || "";
+      applyFinanceDataUi(res.finance);
+      updateDocDate();
+      renderProfileAndDisclaimer();
+      recalculateInstallment();
+      recalculateCashback();
+
+      if (!forceRefresh) applyBridgeIfPresent();
+      if (forceRefresh) {
+        window.BydDataLoader.showToast(
+          statusBar,
+          res.source === "network"
+            ? "최신 금융 데이터를 불러와 캐시에 저장했습니다."
+            : res.message || "저장된 데이터를 유지합니다.",
+          false
+        );
+      }
+    }
+  }
+
   updateDocDate();
-  recalculateInstallment();
-  recalculateCashback();
+  renderProfileAndDisclaimer();
+  attachSafeNumericGuards();
+  initFinancePage(false);
 </script>
 </body>
 </html>
