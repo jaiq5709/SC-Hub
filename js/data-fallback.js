@@ -8,7 +8,7 @@ window.BYD_FALLBACK_DATA = {
   version: {
     "version":  "2026.11.03",
     "displayDate":  "2026.11.03 기준",
-    "updatedAt":  "2026-12-23T12:58:00+09:00",
+    "updatedAt":  "2026-12-28T16:35:00+09:00",
     "notice":  {
                    "enabled":  true,
                    "type":  "info",
@@ -6774,9 +6774,9 @@ window.BYD_FALLBACK_DATA = {
                    ],
     "dolphinPromo":  {
                          "label":  "BYD 돌핀 프로모션",
-                         "periodText":  "26.11.16~12.31",
-                         "noticeText":  "BYD DOLPHIN 전용 금리 적용 중 · 현재 할부원금 기준 구간이 자동 반영되었습니다.",
-                         "subText":  "26.11.16~12.31 원금구간별 금리",
+                         "periodText":  "26.12.01~12.31",
+                         "noticeText":  "BYD DOLPHIN 전용 금리 적용 중 (26.12.01~12.31, 카드 승인일 기준) · 현재 할부원금 기준 구간이 자동 반영되었습니다.",
+                         "subText":  "26.12.01~12.31 원금구간별 금리",
                          "tiersByMonth":  {
                                               "12":  [
                                                          {
@@ -6865,11 +6865,102 @@ window.BYD_FALLBACK_DATA = {
                                           "label":  "돌핀 5.0% 이벤트",
                                           "badgeText":  "돌핀 5.0% 이벤트 적용",
                                           "resultLabel":  "돌핀 5.0% 이벤트 캐시백",
-                                          "periodText":  "~26.12.31",
+                                          "periodText":  "26.12.01~12.31",
                                           "minAmount":  10000000,
-                                          "noticeText":  "BYD DOLPHIN 5.0% 캐시백 이벤트 적용 (기본 1.0% + 이벤트 추가 4.0%, ~26.12.31) · 다이렉트 오토 카드일시불 1,000만원 이상 결제 기준이며, 할부/무이자 혜택과 중복 시 이벤트 추가 캐시백(4.0%)은 제외됩니다."
-                                      }
+                                          "noticeText":  "BYD DOLPHIN 5.0% 캐시백 이벤트 적용 (기본 1.0% + 이벤트 추가 4.0%, 26.12.01~12.31) · 다이렉트 오토 카드일시불 1,000만원 이상 결제 기준이며, 할부/무이자 혜택과 중복 시 이벤트 추가 캐시백(4.0%)은 제외됩니다."
+                                      },
+                     "sealion6Event":  {
+                                           "rate":  4,
+                                           "targetModel":  "SEALION6",
+                                           "targetTrimLabel":  "BYD SEALION 6 DM-i FWD",
+                                           "label":  "씨라이언 6 DM-i FWD +4.0% 추가 캐시백 (할부+일시불)",
+                                           "badgeText":  "씨라이언6 +4.0% 추가 캐시백",
+                                           "resultLabel":  "총 캐시백 혜택 (선납금 + 씨라이언6 4.0%)",
+                                           "periodText":  "26.12.07~12.31",
+                                           "applyToTotalPayment":  true,
+                                           "payoutText":  "카드 승인일 익월 세 번째 목요일 결제계좌 입금 (1인 1회)",
+                                           "noticeText":  "BYD SEALION 6 DM-i FWD 구매 찬스 적용 (26.12.07~12.31, 카드 승인일 기준) · 다이렉트 오토(카드할부/오토할부/카드일시불) 총 결제금액의 4.0% 추가 캐시백이 제공됩니다 (1인 1회, 익월 세 번째 목요일 입금 · AWD 트림 및 타 제휴금융사 혜택 중복 제외)."
+                                       }
                  },
-    "footerNote":  "BYD DOLPHIN 프로모션 금리 및 캐시백은 행사 기간(2026.11.16~2026.12.31) 및 상품 조건에 따라 달라질 수 있습니다."
-}
+    "footerNote":  "BYD DOLPHIN 프로모션(2026.12.01~2026.12.31) 및 BYD SEALION 6 DM-i FWD 추가 캐시백(2026.12.07~2026.12.31)은 카드 승인일 기준 행사 기간 및 상품 조건에 따라 달라질 수 있습니다."
+  },
+  hanaLease: {
+    "version": "2026.12.28",
+    "displayDate": "2026.12 기준",
+    "productName": "운용리스",
+    "providerName": "하나캐피탈",
+    "rates": {
+      "irrAnnual": 0.0534,
+      "depositDiscAnnual": 0.0534,
+      "defaultCommissionPct": 5.0,
+      "maxCommissionPct": 9.4,
+      "commissionStepPct": 1.0,
+      "maxDepositPrepaySumPct": 50
+    },
+    "limits": {
+      "terms": [36, 48, 60],
+      "defaultSelectedTerms": [48, 60],
+      "mileageOptions": [20000, 30000],
+      "defaultMileage": 20000,
+      "rvPenalty30k": 7,
+      "rvMinPct": 10,
+      "rvMaxPct": 80
+    },
+    "defaults": {
+      "includeSideCost": true,
+      "deliveryCost": 72600,
+      "regCost": 66900,
+      "stampDutySeparate": 5000,
+      "evTax": {
+        "regTaxRate": 0.05,
+        "acqTaxRate": 0.02,
+        "vatDivisor": 1.1,
+        "reductionLimit": 1400000,
+        "roundUnit": 10
+      }
+    },
+    "interestSubsidyRules": {
+      "SEALION 6": {
+        "label": "SEALION 6 DM-i FWD",
+        "maxAmount": 1520000,
+        "fwdOnly": true,
+        "note": "씨라이언 6 DM-i FWD 이자지원금 최대 1,520,000원 (월별 프로모션 변동 가능)"
+      },
+      "Dolphin": {
+        "label": "Dolphin 및 Dolphin Active",
+        "maxAmount": 1260000,
+        "fwdOnly": false,
+        "note": "돌핀 · 돌핀 액티브 이자지원금 최대 1,260,000원 (월별 프로모션 변동 가능)"
+      }
+    },
+    "trims": [
+      { "id": "atto3_plus", "code": "ATTO3", "vehicleTrimKey": "ATTO3 Plus", "baseModel": "ATTO 3", "trim": "ATTO 3 Plus", "fullName": "BYD ATTO 3 전기 ATTO 3 Plus", "price": 34900000, "isPhev": false, "noEvTaxReduction": false, "ecoDiscount": 1650000, "interestSupport": 0, "baseFeePct": 1.715, "rv20": { "36": 56, "48": 50, "60": 44 }, "extColors": ["선택없음", "Ski White", "Parkour Red", "Cosmos Black", "Time Grey", "Atlantis Gray", "Athene Blue"], "intColors": ["선택없음", "Beige+Brown", "Grey", "Black"], "promoNote": "" },
+      { "id": "atto3_std", "code": "ATTO3", "vehicleTrimKey": "ATTO3", "baseModel": "ATTO 3", "trim": "ATTO 3 (26MY)", "fullName": "BYD ATTO 3 전기 ATTO 3", "price": 33500000, "isPhev": false, "noEvTaxReduction": false, "ecoDiscount": 1650000, "interestSupport": 0, "baseFeePct": 1.715, "rv20": { "36": 56, "48": 50, "60": 44 }, "extColors": ["선택없음", "Ski White", "Cosmos Black", "Time Grey", "Atlantis Gray"], "intColors": ["선택없음", "Black"], "promoNote": "" },
+      { "id": "seal_rwd", "code": "SEAL", "vehicleTrimKey": "SEAL RWD 스탠다드", "baseModel": "SEAL", "trim": "SEAL RWD", "fullName": "BYD SEAL 전기 RWD", "price": 39900000, "isPhev": false, "noEvTaxReduction": false, "ecoDiscount": 2210000, "interestSupport": 0, "baseFeePct": 1.498, "rv20": { "36": 57, "48": 51, "60": 45 }, "extColors": ["선택없음", "Aurora White", "Cosmos Black", "Atlantis Gray", "Shark Gray"], "intColors": ["선택없음", "Thaumas Black"], "promoNote": "SEAL RWD · Plus RWD 동일 잔존가치율(57/51/45%) 및 환경공단 지원금 적용" },
+      { "id": "seal_plus", "code": "SEAL", "vehicleTrimKey": "SEAL Plus RWD", "baseModel": "SEAL", "trim": "SEAL Plus RWD", "fullName": "BYD SEAL 전기 Plus RWD", "price": 41900000, "isPhev": false, "noEvTaxReduction": false, "ecoDiscount": 2210000, "interestSupport": 0, "baseFeePct": 1.498, "rv20": { "36": 57, "48": 51, "60": 45 }, "extColors": ["선택없음", "Aurora White", "Cosmos Black", "Atlantis Gray", "Shark Gray"], "intColors": ["선택없음", "Thaumas Black"], "promoNote": "SEAL RWD · Plus RWD 동일 잔존가치율(57/51/45%) 및 환경공단 지원금 적용" },
+      { "id": "seal_awd", "code": "SEAL", "vehicleTrimKey": "SEAL Dynamic AWD", "baseModel": "SEAL", "trim": "SEAL Dynamic AWD", "fullName": "BYD SEAL 전기 Dynamic AWD", "price": 46900000, "isPhev": false, "noEvTaxReduction": false, "ecoDiscount": 1960000, "interestSupport": 0, "baseFeePct": 1.498, "rv20": { "36": 55, "48": 49, "60": 43 }, "extColors": ["선택없음", "Aurora White", "Cosmos Black", "Atlantis Gray", "Shark Gray"], "intColors": ["선택없음", "Thaumas Black"], "promoNote": "" },
+      { "id": "sealion7_rwd", "code": "SEALION7", "vehicleTrimKey": "SEALION7 RWD", "baseModel": "SEALION 7", "trim": "SEALION 7", "fullName": "BYD SEALION 7 전기 SEALION 7", "price": 44900000, "isPhev": false, "noEvTaxReduction": false, "ecoDiscount": 1970000, "interestSupport": 0, "baseFeePct": 1.494, "rv20": { "36": 59, "48": 53, "60": 47 }, "extColors": ["선택없음", "Aurora White", "Cosmos Black", "Atlantis Gray", "Shark Gray"], "intColors": ["선택없음", "Tahiti Blue", "Thaumas Black", "Black"], "promoNote": "" },
+      { "id": "sealion7_plus", "code": "SEALION7", "vehicleTrimKey": "SEALION7 Plus", "baseModel": "SEALION 7", "trim": "SEALION 7 Plus", "fullName": "BYD SEALION 7 전기 SEALION 7 Plus", "price": 46900000, "isPhev": false, "noEvTaxReduction": false, "ecoDiscount": 1970000, "interestSupport": 0, "baseFeePct": 1.494, "rv20": { "36": 59, "48": 53, "60": 47 }, "extColors": ["선택없음", "Aurora White", "Cosmos Black", "Atlantis Gray", "Shark Gray"], "intColors": ["선택없음", "Tahiti Blue", "Thaumas Black", "Black"], "promoNote": "" },
+      { "id": "sealion7_awd", "code": "SEALION7", "vehicleTrimKey": "SEALION7 AWD", "baseModel": "SEALION 7", "trim": "SEALION 7 Dynamic AWD", "fullName": "BYD SEALION 7 전기 Dynamic AWD", "price": 53900000, "isPhev": false, "noEvTaxReduction": true, "ecoDiscount": 0, "interestSupport": 0, "baseFeePct": 1.494, "rv20": { "36": 57, "48": 51, "60": 45 }, "extColors": ["선택없음", "Aurora White", "Cosmos Black", "Atlantis Gray", "Shark Gray"], "intColors": ["선택없음", "Tahiti Blue", "Thaumas Black", "Black"], "promoNote": "SEALION 7 Dynamic AWD는 전기차 보조금 및 취득세 감면 미대상 트림입니다." },
+      { "id": "dolphin_std", "code": "DOLPHIN", "vehicleTrimKey": "DOLPHIN", "baseModel": "Dolphin", "trim": "DOLPHIN", "fullName": "BYD Dolphin 전기 Dolphin", "price": 24500000, "isPhev": false, "noEvTaxReduction": false, "ecoDiscount": 1420000, "interestSupport": 1260000, "baseFeePct": 1.730, "rv20": { "36": 56, "48": 50, "60": 44 }, "extColors": ["선택없음", "Ski White", "Sand White"], "intColors": ["선택없음", "Grey & Black"], "promoNote": "돌핀 이자지원금 최대 126만원 기본 반영 중 (월별 변동 시 직접 수정 가능)" },
+      { "id": "dolphin_act", "code": "DOLPHIN", "vehicleTrimKey": "DOLPHIN Active", "baseModel": "Dolphin", "trim": "DOLPHIN Active", "fullName": "BYD Dolphin 전기 Dolphin Active", "price": 29200000, "isPhev": false, "noEvTaxReduction": false, "ecoDiscount": 1720000, "interestSupport": 1260000, "baseFeePct": 1.726, "rv20": { "36": 56, "48": 50, "60": 44 }, "extColors": ["선택없음", "Ski White", "Sand White", "Time Grey & Ski White", "Cosmos Black & Atlantis Gray"], "intColors": ["선택없음", "Grey & Black"], "promoNote": "돌핀 액티브 이자지원금 최대 126만원 기본 반영 중 (월별 변동 시 직접 수정 가능)" },
+      { "id": "sealion6_fwd", "code": "SEALION6", "vehicleTrimKey": "SEALION6 FWD", "baseModel": "SEALION 6", "trim": "SEALION 6 DM-i", "fullName": "BYD SEALION 6 DM-i 가솔린 1.5 PHEV DM-i", "price": 37500000, "isPhev": true, "noEvTaxReduction": true, "ecoDiscount": 0, "interestSupport": 1520000, "baseFeePct": 1.775, "rv20": { "36": 58, "48": 52, "60": 46 }, "extColors": ["선택없음", "Aurora White", "Cosmos Black", "Stone Grey", "Time Grey"], "intColors": ["선택없음", "Black / Brown", "Black"], "promoNote": "씨라이언 6 DM-i FWD 이자지원금 최대 152만원 기본 반영 중 (월별 변동 시 직접 수정 가능)" },
+      { "id": "sealion6_awd", "code": "SEALION6", "vehicleTrimKey": "SEALION6 AWD", "baseModel": "SEALION 6", "trim": "SEALION 6 AWD", "fullName": "BYD SEALION 6 DM-i 가솔린 1.5 PHEV AWD", "price": 41900000, "isPhev": true, "noEvTaxReduction": true, "ecoDiscount": 0, "interestSupport": 0, "baseFeePct": 1.775, "rv20": { "36": 58, "48": 52, "60": 46 }, "extColors": ["선택없음", "Aurora White", "Cosmos Black", "Stone Grey", "Time Grey"], "intColors": ["선택없음", "Black / Brown", "Black"], "promoNote": "씨라이언 6 DM-i AWD (4,190만원 · PHEV 취득세 7% 적용)" }
+    ],
+    "documents": {
+      "individual": "운전면허증 사본 / 재직증명서 / 원천징수영수증 / 자동이체통장 사본 / 소득금액증명원 / 재산세과세표준증명원 / 자격증 사본 (전문직 한정)",
+      "soleProprietor": "운전면허증 사본 / 사업자등록증 사본 / 부가가치과세표준증명원",
+      "corporate": "사업자등록증 사본 / 법인등기부등본 1부 / 법인인감증명서 1통 / 최근 2개년도 재무제표 / 주주명부 / 자동이체통장 사본 / 대표이사 신분증 사본 / 대표이사 인감증명서 1통 / 대표이사 재산세과세표준증명원",
+      "notes": [
+        "※ (개인/법인) 인감증명서, 주민등록등본, 법인등기부등본은 계약체결시점 3개월 이내 발급분만 인정합니다.",
+        "※ 연대보증인 필요서류도 동일합니다."
+      ]
+    },
+    "leaseNotices": [
+      "상기 견적은 차량가격의 변동 및 리스조건에 따라 변경될 수 있으며, 리스계약 체결 시 확정됩니다.",
+      "차량 반납 시 주행거리 및 차량상태에 따라 감가 금액이 발생할 수 있습니다.",
+      "중도해지 및 승계시 수수료와 부대비용이 발생합니다.",
+      "자동차세는 고객 별도 부담이며, 대출 진행시 인지대 비용 5,000원이 별도 발생합니다."
+    ]
+  }
 };

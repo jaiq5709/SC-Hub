@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>하나캐피탈 운용리스 금융계산기 &amp; 견적서</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#008485" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="css/common.css" />
+  <!-- 오프라인 동작용 로컬 html2canvas 라이브러리 -->
+  <script src="lib/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --primary: #008485;
+      --primary-dark: #006667;
+      --primary-light: #e0f2f2;
+      --primary-soft: #eef8f8;
+      --primary-border: #9ad4d5;
+      --burgundy: #b91c1c;
+      --warn-bg: #fff8e6;
+      --warn-text: #92400e;
+      --warn-border: #fcd34d;
+      --err-bg: #fef2f2;
+      --err-text: #991b1b;
+      --err-border: #fecaca;
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --text-main: #191f28;
+      --text-sub: #4e5968;
+      --text-muted: #8b95a1;
+      --border: #e5e8eb;
+      --input-bg: #f9fafb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+    }
+
+    /* 상단 네비게이션 */
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 110;
+      padding-top: env(safe-area-inset-top);
+    }
+    .top-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .top-nav-brand {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+    .top-nav-links {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .top-nav-links a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .top-nav-links a:hover,
+    .top-nav-links a.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 16px 18px 18px;
+      box-shadow: 0 2px 10px rgba(0, 102, 103, 0.16);
+    }
+    .header-inner { max-width: 680px; margin: 0 auto; }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    header h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; }
+    header p { font-size: 12.5px; color: rgba(255, 255, 255, 0.88); }
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .export-toolbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .export-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: all 0.15s;
+    }
+    .export-btn.btn-print {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+    .export-btn.btn-img {
+      border-color: var(--primary-dark);
+      color: #ffffff;
+      background: var(--primary-dark);
+    }
+    .export-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 10px 12px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .title-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+    }
+    .reset-btn {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 440px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field { margin-bottom: 8px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+    .field-label .hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 0 10px;
+      height: 38px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .input-box:focus-within {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+    .input-box input,
+    .input-box select {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      outline: none;
+      font-family: inherit;
+    }
+    .input-box input.num { text-align: right; }
+    .input-unit {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-left: 5px;
+      flex-shrink: 0;
+    }
+
+    /* 등록비용 묶음 박스 */
+    .reg-cost-group {
+      margin-top: 8px;
+      background: #f6fbfb;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .reg-cost-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      background: var(--primary-soft);
+      border-bottom: 1px solid var(--primary-border);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .reg-cost-body {
+      padding: 8px 10px;
+      display: grid;
+      gap: 5px;
+    }
+    .reg-cost-row {
+      display: grid;
+      grid-template-columns: 1fr 145px;
+      align-items: center;
+      gap: 8px;
+    }
+    @media (max-width: 420px) {
+      .reg-cost-row {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+    }
+    .reg-cost-row .input-box {
+      height: 34px !important;
+      background: #ffffff;
+    }
+    .reg-cost-row .rc-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .reg-cost-row .rc-sub {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+    .reg-cost-total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+    }
+    .reg-cost-total-bar span {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.94;
+    }
+    .reg-cost-total-bar strong {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+    }
+
+    /* 작고 깔끔한 부대비용 · 약정거리 컴팩트 선택 바 */
+    .compact-opt-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 480px) {
+      .compact-opt-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+    .compact-opt-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 8px;
+    }
+    .compact-opt-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+    .seg-row {
+      display: inline-flex;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s;
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .mini-action-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .mini-action-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* 이자지원금 가이드라인 박스 */
+    .subvention-guide-box {
+      margin-top: 2px;
+      margin-bottom: 5px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      line-height: 1.38;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-sub);
+    }
+    .subvention-guide-box.is-eligible {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary-dark);
+    }
+    .subvention-guide-box strong {
+      font-weight: 800;
+    }
+
+    .quick-amounts {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+    .quick-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .quick-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+
+    /* 영업사원 전용 커미션율 숫자 입력 + -1p / +1p 조정 */
+    .comm-control-box {
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .comm-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .comm-step-btn {
+      height: 36px;
+      min-width: 52px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--primary-border);
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s;
+      flex-shrink: 0;
+    }
+    .comm-step-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .comm-step-btn:active {
+      transform: scale(0.97);
+    }
+    .comm-input-row .input-box {
+      height: 36px !important;
+      background: #ffffff;
+      flex: 1;
+    }
+    .comm-status-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #e0f2f2;
+      color: #006667;
+    }
+    .comm-status-badge.is-max {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .comm-clamp-note {
+      display: none;
+      margin-top: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #92400e;
+    }
+    .comm-clamp-note.visible {
+      display: block;
+    }
+
+    /* 리스기간 토글 (36 · 48 · 60개월 중 2개 선택 비교) */
+    .term-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .term-tab {
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .term-tab.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 132, 133, 0.22);
+    }
+
+    .alert-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .alert-banner.visible { display: block; }
+    .alert-banner.is-error {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border: 1px solid var(--err-border);
+    }
+    .alert-banner.is-info {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+    }
+
+    /* 3개 기간 미리보기 테이블 (calc-only) */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .compare-table {
+      width: 100%;
+      min-width: 420px;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .compare-table th:first-child,
+    .compare-table td:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text-sub);
+      z-index: 1;
+    }
+    .compare-table thead th {
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .compare-table .col-selected {
+      background: var(--primary-soft) !important;
+      color: var(--primary-dark) !important;
+      font-weight: 800;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+
+    /* 하단 전체 견적서 (하나캐피탈 운용리스 견적서 — A4 1페이지 & 사진 저장 영역) */
+    .quote-sheet-card {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1.5px solid var(--primary-border);
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(0, 102, 103, 0.08);
+      line-height: 1.35;
+    }
+    .quote-sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-dark);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .quote-sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.3px;
+    }
+    .quote-sheet-subtitle {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 1px;
+    }
+    .quote-sheet-meta {
+      text-align: right;
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+    .qs-manager-highlight {
+      display: inline-block;
+      margin-top: 2px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .quote-meta-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 420px) {
+      .quote-meta-grid { grid-template-columns: 1fr; }
+    }
+    .quote-meta-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+    }
+    .quote-meta-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 1px;
+    }
+    .quote-meta-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .quote-block-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 8px 0 4px;
+    }
+    .quote-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.8px;
+      border: 1px solid #cce3e3;
+      margin-bottom: 5px;
+    }
+    .quote-table th,
+    .quote-table td {
+      border: 1px solid #dfeeee;
+      padding: 5px 8px;
+      vertical-align: middle;
+    }
+    .quote-table th {
+      background: #f1f8f8;
+      color: var(--primary-dark);
+      font-weight: 700;
+      text-align: left;
+      width: 40%;
+    }
+    .quote-table td {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .quote-table.four-col th {
+      width: 22%;
+      background: #f1f8f8;
+    }
+    .quote-table.four-col td {
+      width: 28%;
+    }
+    .quote-table.compare-2col th {
+      width: 36%;
+    }
+    .quote-table.compare-2col thead th {
+      text-align: right;
+      background: var(--primary-dark);
+      color: #ffffff;
+    }
+    .quote-table.compare-2col thead th:first-child {
+      text-align: left;
+    }
+    .quote-table.compare-2col td {
+      width: 32%;
+    }
+    .quote-table tr.row-total th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .quote-table tr.row-total td {
+      background: var(--primary-light);
+      color: var(--burgundy);
+      font-weight: 800;
+    }
+    .quote-table tr.row-highlight th {
+      background: var(--primary-dark);
+      color: #ffffff;
+      font-weight: 900;
+    }
+    .quote-table tr.row-highlight td {
+      background: var(--primary-light);
+      color: var(--burgundy);
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .quote-table tr.row-init th,
+    .quote-table tr.row-init td {
+      background: #e6f4f4;
+      color: #004d4e;
+      font-weight: 800;
+    }
+    .rv-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+    .sub-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .quote-memo-box {
+      margin-top: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+    }
+    .quote-memo-box textarea {
+      width: 100%;
+      border: none;
+      background: transparent;
+      resize: vertical;
+      min-height: 26px;
+      font-size: 11px;
+      color: var(--text-main);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .doc-section {
+      margin-top: 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .doc-head {
+      background: var(--primary-dark);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+      line-height: 1.3;
+    }
+    .doc-table th,
+    .doc-table td {
+      border-top: 1px solid var(--border);
+      padding: 3.5px 7px;
+      vertical-align: top;
+      text-align: left;
+    }
+    .doc-table th {
+      width: 19%;
+      background: #f1f8f8;
+      color: var(--primary-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .doc-table td {
+      color: #334155;
+      font-weight: 500;
+    }
+    .doc-notes {
+      font-size: 9.5px;
+      color: #64748b;
+      padding: 4px 7px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      line-height: 1.3;
+    }
+
+    .lease-notice-list {
+      margin-top: 6px;
+      font-size: 9.8px;
+      color: #475569;
+      line-height: 1.38;
+      padding: 5px 8px;
+      background: #f8fafc;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+
+    .bottom-export-bar {
+      margin-top: 10px;
+    }
+
+    /* 캡처 시 4열 취득원가 테이블 비율 고정 */
+    .capture-a4-lock .quote-table.four-col th,
+    .capture-a4-lock .quote-table.four-col th:first-child {
+      width: 22% !important;
+      text-align: left !important;
+    }
+    .capture-a4-lock .quote-table.four-col td {
+      width: 28% !important;
+      text-align: right !important;
+    }
+    .capture-a4-lock .quote-table.compare-2col thead th:first-child,
+    .capture-a4-lock .quote-table.compare-2col tbody th {
+      width: 36% !important;
+      text-align: left !important;
+    }
+    .capture-a4-lock .quote-table.compare-2col thead th:not(:first-child),
+    .capture-a4-lock .quote-table.compare-2col tbody td {
+      width: 32% !important;
+      text-align: right !important;
+    }
+    .capture-a4-lock .quote-table th,
+    .capture-a4-lock .quote-table td {
+      padding: 5px 8px !important;
+      font-size: 11.5px !important;
+    }
+
+    /* 인쇄 전용 A4 1페이지 최적화 */
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .top-nav-bar, header, .export-toolbar, .calc-only, .byd-data-status-wrap, .byd-profile-prompt-wrap, .byd-bridge-banner-wrap, .customer-exit-fab {
+        display: none !important;
+      }
+      html, body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .container {
+        max-width: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .quote-sheet-card {
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        padding: 10px 14px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .quote-sheet-header {
+        padding-bottom: 6px !important;
+        margin-bottom: 6px !important;
+      }
+      .quote-meta-grid {
+        margin-bottom: 6px !important;
+        gap: 5px !important;
+      }
+      .quote-block-title {
+        margin: 6px 0 3px !important;
+      }
+      .quote-table th,
+      .quote-table td {
+        padding: 4px 7px !important;
+        font-size: 11px !important;
+      }
+      .doc-table {
+        font-size: 9.2px !important;
+        line-height: 1.28 !important;
+      }
+      .doc-table th,
+      .doc-table td {
+        padding: 3px 6px !important;
+      }
+      .quote-memo-box {
+        padding: 4px 7px !important;
+        margin-top: 5px !important;
+      }
+      .quote-memo-box textarea {
+        min-height: 22px !important;
+      }
+      .byd-biz-card {
+        margin-top: 5px !important;
+        padding: 5px 9px !important;
+      }
+      .byd-disclaimer-box {
+        margin-top: 4px !important;
+        padding: 4px 8px !important;
+        font-size: 8.8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav-bar no-print" aria-label="주 메뉴">
+    <div class="top-nav-inner">
+      <a class="top-nav-brand" href="index.html">BYD</a>
+      <div class="top-nav-links">
+        <a href="index.html">홈</a>
+        <a href="models/index.html">모델안내</a>
+        <a href="quote.html">견적서</a>
+        <a href="hana-installment.html">오토할부</a>
+        <a href="hana-lease.html" class="active">운용리스</a>
+        <a href="charging.html">충전비 계산</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="no-print">
+    <div class="header-inner">
+      <div class="header-top">
+        <h1>하나캐피탈 운용리스 금융계산기</h1>
+        <span class="badge">지원금 반영 취득세 · 2개 기간 비교</span>
+        <button type="button" class="customer-mode-btn" id="customerModeBtn" onclick="toggleCustomerViewMode()">고객 보기 모드</button>
+      </div>
+      <p>차량·환경공단 지원금·취득원가 자동 산출 및 선택한 2개 기간 나란히 비교 견적서</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- 데이터 기준일 · 새로고침 바 -->
+    <div id="dataStatusBar" class="byd-data-status-wrap no-print" aria-live="polite"></div>
+    <!-- 프로필 미등록 안내 배너 -->
+    <div id="profilePromptBanner" class="byd-profile-prompt-wrap no-print no-export hide-in-customer" style="display:none;"></div>
+    <!-- 견적서 / 모델 페이지 연동 안내 배지 -->
+    <div id="bridgeAppliedBanner" class="byd-bridge-banner-wrap no-print" style="display:none;"></div>
+
+    <!-- 상단 출력 툴바 -->
+    <div class="export-toolbar no-print" style="margin: 0 0 12px;">
+      <button type="button" class="export-btn btn-print" onclick="printQuoteSheet()">프린트 / PDF</button>
+      <button type="button" class="export-btn btn-img" id="saveImgBtnTop" onclick="saveQuoteAsImage()">사진 저장</button>
+    </div>
+
+    <!-- ① 차량 · 지원금 · 취득원가 설정 -->
+    <div class="card calc-only">
+      <div class="section-title">
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span>① 차량 · 지원금 · 취득원가</span>
+          <span class="title-tag" id="taxRuleBadge">EV 취득세 감면 (최대 140만원)</span>
+        </div>
+        <button type="button" class="reset-btn" onclick="resetAll()">전체 초기화</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <div class="field-label"><span>기본 모델</span></div>
+          <div class="input-box">
+            <select id="baseModelSelect" onchange="onBaseModelChange()"></select>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label"><span>세부 트림</span></div>
+          <div class="input-box">
+            <select id="trimSelect" onchange="onTrimChange()"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <div class="field-label"><span>외장 색상</span></div>
+          <div class="input-box">
+            <select id="extColorSelect" onchange="renderAll()"></select>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label"><span>내장 색상</span></div>
+          <div class="input-box">
+            <select id="intColorSelect" onchange="renderAll()"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <div class="field-label">
+            <span>기본 차량가격</span>
+            <button type="button" class="mini-action-btn" onclick="restoreDefaultPrice()">기본가 복원</button>
+          </div>
+          <div class="input-box">
+            <input type="text" class="num" id="basePriceInput" inputmode="numeric" value="34,900,000" oninput="onMoneyInput(this, () => { manualBasePrice = true; })" />
+            <span class="input-unit">원</span>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">
+            <span>환경공단 지원금 · 할인가격</span>
+            <button type="button" class="mini-action-btn" onclick="restoreDefaultEcoDiscount()">지원금 복원</button>
+          </div>
+          <div class="input-box">
+            <input type="text" class="num" id="ecoDiscountInput" inputmode="numeric" value="1,650,000" oninput="onMoneyInput(this, () => { manualEcoDiscount = true; })" />
+            <button type="button" class="input-clear-btn" aria-label="지원금 지우기" onclick="setManualEcoDiscount(0)">×</button>
+            <span class="input-unit">원</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 등록비용 및 취득원가 요약 -->
+      <div class="reg-cost-group">
+        <div class="reg-cost-head">
+          <span>등록비용 (취득세 필수 포함 · 부대/탁송 선택 포함)</span>
+          <button type="button" class="mini-action-btn" onclick="restoreAutoTax()">취득세 자동 복원</button>
+        </div>
+        <div class="reg-cost-body">
+          <div class="reg-cost-row">
+            <div>
+              <span class="rc-label">취득세 (취득원가 필수 포함)</span>
+              <span class="rc-sub" id="taxCalcSub">지원금 할인 차감 후 최종 차량가 기준 산출</span>
+            </div>
+            <div class="input-box">
+              <input type="text" class="num" id="taxInput" inputmode="numeric" value="715,900" style="font-size:13.5px;" oninput="onMoneyInput(this, () => { manualTax = true; })" />
+              <span class="input-unit">원</span>
+            </div>
+          </div>
+          <div class="reg-cost-row">
+            <div>
+              <span class="rc-label">부대비용 <span id="etcModeTag" style="color:var(--primary-dark); font-size:10.5px;">(포함)</span></span>
+              <span class="rc-sub">등록대행·번호판 등 기본 66,900원</span>
+            </div>
+            <div class="input-box">
+              <input type="text" class="num" id="regCostInput" inputmode="numeric" value="66,900" style="font-size:13.5px;" oninput="onMoneyInput(this)" />
+              <span class="input-unit">원</span>
+            </div>
+          </div>
+          <div class="reg-cost-row">
+            <div>
+              <span class="rc-label">탁송료 <span id="delivModeTag" style="color:var(--primary-dark); font-size:10.5px;">(포함)</span></span>
+              <span class="rc-sub">기본 72,600원 (직접 수정 가능)</span>
+            </div>
+            <div class="input-box">
+              <input type="text" class="num" id="deliveryInput" inputmode="numeric" value="72,600" style="font-size:13.5px;" oninput="onMoneyInput(this)" />
+              <span class="input-unit">원</span>
+            </div>
+          </div>
+        </div>
+        <div class="reg-cost-total-bar">
+          <span id="acqTotalBarLabel">취득원가 (① 최종 차량가 + ② 포함 등록비용)</span>
+          <strong id="stripAcqTotal">34,105,400 원</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② 운용리스 조건 설정 -->
+    <div class="card calc-only">
+      <div class="section-title">
+        <span>② 운용리스 조건 설정</span>
+        <span style="font-size:11px; color:var(--text-muted); font-weight:600;">보증금+선납금 합산 최대 50%</span>
+      </div>
+
+      <!-- 작게 정리한 부대비용 & 약정거리 선택 -->
+      <div class="compact-opt-row">
+        <div class="compact-opt-item">
+          <span class="compact-opt-label">부대·탁송</span>
+          <div class="seg-row" role="group" aria-label="부대비용 포함 여부">
+            <button type="button" class="seg-btn active" id="btnCostInc" onclick="setIncludeSideCost(true)">포함</button>
+            <button type="button" class="seg-btn" id="btnCostExc" onclick="setIncludeSideCost(false)">고객별도</button>
+          </div>
+        </div>
+        <div class="compact-opt-item">
+          <span class="compact-opt-label">약정거리</span>
+          <div class="seg-row" role="group" aria-label="연 약정 주행거리">
+            <button type="button" class="seg-btn active" id="btnKm20" onclick="setMileage(20000)">2만km</button>
+            <button type="button" class="seg-btn" id="btnKm30" onclick="setMileage(30000)">3만km(-7%)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 보증금 / 선납금: 비율(%) 또는 금액(원) 선택 후 숫자만 입력 -->
+      <div class="grid-2" style="margin-bottom: 8px;">
+        <div class="field" style="margin-bottom:0;">
+          <div class="field-label">
+            <span>보증금 <span class="hint" id="depConvertedHint">(0 원)</span></span>
+            <div class="seg-row">
+              <button type="button" class="seg-btn active" id="depUnitPctBtn" onclick="setDepositUnit('percent')">비율(%)</button>
+              <button type="button" class="seg-btn" id="depUnitAmtBtn" onclick="setDepositUnit('amount')">금액</button>
+            </div>
+          </div>
+          <div class="input-box" id="depPctBox">
+            <input type="number" class="num" id="depPctInput" min="0" max="50" step="1" inputmode="decimal" value="0" placeholder="0" oninput="renderAll()" />
+            <button type="button" class="input-clear-btn" aria-label="보증금 비율 지우기" onclick="clearDepositInput()">×</button>
+            <span class="input-unit">%</span>
+          </div>
+          <div class="input-box" id="depAmtBox" style="display:none;">
+            <input type="text" class="num" id="depAmtInput" inputmode="numeric" value="0" placeholder="0" oninput="onMoneyInput(this)" />
+            <button type="button" class="input-clear-btn" aria-label="보증금 금액 지우기" onclick="clearDepositInput()">×</button>
+            <span class="input-unit">원</span>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0;">
+          <div class="field-label">
+            <span>선납금 <span class="hint" id="preConvertedHint">(0 원)</span></span>
+            <div class="seg-row">
+              <button type="button" class="seg-btn active" id="preUnitPctBtn" onclick="setPrepayUnit('percent')">비율(%)</button>
+              <button type="button" class="seg-btn" id="preUnitAmtBtn" onclick="setPrepayUnit('amount')">금액</button>
+            </div>
+          </div>
+          <div class="input-box" id="prePctBox">
+            <input type="number" class="num" id="prePctInput" min="0" max="50" step="1" inputmode="decimal" value="0" placeholder="0" oninput="renderAll()" />
+            <button type="button" class="input-clear-btn" aria-label="선납금 비율 지우기" onclick="clearPrepayInput()">×</button>
+            <span class="input-unit">%</span>
+          </div>
+          <div class="input-box" id="preAmtBox" style="display:none;">
+            <input type="text" class="num" id="preAmtInput" inputmode="numeric" value="0" placeholder="0" oninput="onMoneyInput(this)" />
+            <button type="button" class="input-clear-btn" aria-label="선납금 금액 지우기" onclick="clearPrepayInput()">×</button>
+            <span class="input-unit">원</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 잔존가치율 (2만km 기준 · 직접 수정 가능) -->
+      <div class="field" style="padding-top: 6px; border-top: 1px dashed var(--border);">
+        <div class="field-label">
+          <span>기준 잔존가치율 (2만km 기준) <span class="hint" id="rvAppliedHint"></span></span>
+          <button type="button" class="mini-action-btn" onclick="restoreDefaultRv()">잔가율 복원</button>
+        </div>
+        <div class="grid-3">
+          <div class="input-box" style="height:34px;">
+            <span style="font-size:11px; color:var(--text-sub); font-weight:700;">36M</span>
+            <input type="number" class="num" id="rv36Input" step="1" min="10" max="80" inputmode="numeric" value="56" oninput="onManualRvInput()" />
+            <span class="input-unit">%</span>
+          </div>
+          <div class="input-box" style="height:34px;">
+            <span style="font-size:11px; color:var(--text-sub); font-weight:700;">48M</span>
+            <input type="number" class="num" id="rv48Input" step="1" min="10" max="80" inputmode="numeric" value="50" oninput="onManualRvInput()" />
+            <span class="input-unit">%</span>
+          </div>
+          <div class="input-box" style="height:34px;">
+            <span style="font-size:11px; color:var(--text-sub); font-weight:700;">60M</span>
+            <input type="number" class="num" id="rv60Input" step="1" min="10" max="80" inputmode="numeric" value="44" oninput="onManualRvInput()" />
+            <span class="input-unit">%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 프로모션 이자지원금 (이손금 · 영업사원 설정용 · 견적서 미노출) -->
+      <div class="field">
+        <div class="field-label">
+          <span>프로모션 이자지원금 (월 변동 · 내부 반영)</span>
+          <span class="hint" id="subventionCapText">기본 0원</span>
+        </div>
+        <div class="subvention-guide-box" id="subventionGuideBox"></div>
+        <div class="input-box" style="height:36px;">
+          <input type="text" class="num" id="interestSupportInput" inputmode="numeric" value="0" oninput="onMoneyInput(this, () => { manualInterestSupport = true; })" />
+          <button type="button" class="input-clear-btn" aria-label="이자지원금 지우기" onclick="setManualInterestSupport(0)">×</button>
+          <span class="input-unit">원</span>
+        </div>
+        <div class="quick-amounts" id="subventionQuickBtns"></div>
+      </div>
+
+      <!-- 직원 커미션율: 숫자 직접 입력 + -1p / +1p 버튼 (견적서/고객보기/사진 절대 미노출) -->
+      <div class="comm-control-box" id="commControlBox">
+        <div class="field-label" style="margin-bottom:2px;">
+          <span style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span>직원 커미션율 (영업사원 전용)</span>
+            <span class="comm-status-badge" id="commStatusBadge">한도 내</span>
+          </span>
+          <span class="hint" id="commMaxHint">최대 9.4% · 기본 5.0%</span>
+        </div>
+        <div class="comm-input-row">
+          <button type="button" class="comm-step-btn" onclick="adjustCommission(-1)">-1p</button>
+          <div class="input-box">
+            <input type="number" class="num" id="commInput" step="0.1" min="0" max="9.4" inputmode="decimal" value="5.0" oninput="onCommissionManualInput()" />
+            <span class="input-unit">%</span>
+          </div>
+          <button type="button" class="comm-step-btn" onclick="adjustCommission(1)">+1p</button>
+          <button type="button" class="reset-btn" style="height:36px;" onclick="resetCommission()">초기화</button>
+        </div>
+        <div class="comm-clamp-note" id="commClampNote"></div>
+      </div>
+
+      <!-- 리스 기간 토글 (36 · 48 · 60개월 중 최대 2개 선택 비교 — 사진 저장 반영) -->
+      <div class="field">
+        <div class="field-label">
+          <span>리스 기간 선택 (견적서 · 사진 저장에 최대 2개 표시)</span>
+          <span class="hint" id="selectedTermsText">48개월 vs 60개월</span>
+        </div>
+        <div class="term-tabs" id="termTabs"></div>
+      </div>
+
+      <div class="alert-banner" id="validationBanner" role="alert"></div>
+    </div>
+
+    <!-- ③ 36 · 48 · 60개월 전체 미리보기 (영업사원 화면 전용 · 인쇄/사진 미포함) -->
+    <div class="card calc-only">
+      <div class="section-title">
+        <span>③ 전 기간(36 · 48 · 60개월) 빠른 비교</span>
+        <span style="font-size:11px; color:var(--text-muted); font-weight:500;">열 클릭 시 견적서 기간 전환</span>
+      </div>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr id="compareHeadRow"><th>구분</th></tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ④ 하단 하나캐피탈 운용리스 견적서 (인쇄 / PDF / 사진 저장 전용 — 선택한 최대 2개 기간만 출력) -->
+    <section class="quote-sheet-card" id="fullQuoteSheet">
+      <div class="quote-sheet-header">
+        <div>
+          <div class="quote-sheet-title">하나캐피탈 운용리스 견적서</div>
+          <div class="quote-sheet-subtitle" id="qsSubtitle">운용리스 월 납입료 및 초기비용 비교 (만기 재리스/구매/반납)</div>
+        </div>
+        <div class="quote-sheet-meta">
+          <div>견적일: <strong id="quoteSheetDate">-</strong></div>
+          <div>딜러사: <strong id="qsDealer">BYD 공식 딜러</strong> · 전시장: <strong id="qsShowroom">OO전시장</strong></div>
+          <div class="qs-manager-highlight">담당자: <strong id="qsManagerName">홍길동</strong> <span id="qsManagerPhone">010-1234-5678</span></div>
+        </div>
+      </div>
+
+      <div class="quote-meta-grid">
+        <div class="quote-meta-item">
+          <span class="quote-meta-label">모델명</span>
+          <div style="font-size:12.8px; font-weight:800; color:var(--text-main);" id="qsModelDisplay">BYD ATTO 3 전기 ATTO 3 Plus</div>
+        </div>
+        <div class="quote-meta-item">
+          <label class="quote-meta-label" for="quoteCustomerInput">고객명</label>
+          <input type="text" class="quote-meta-input" id="quoteCustomerInput" value="VIP 고객님" placeholder="고객명 입력" />
+        </div>
+      </div>
+
+      <div class="quote-block-title">
+        <span>■ 취득원가</span>
+        <span style="font-size:10.8px; color:var(--text-muted);" id="qsColorsText">외장 선택없음 / 내장 선택없음</span>
+      </div>
+      <table class="quote-table four-col">
+        <tbody>
+          <tr>
+            <th>기본가격</th>
+            <td id="qsBasePrice">34,900,000 원</td>
+            <th>취득세</th>
+            <td><span class="sub-tag">포함</span><span id="qsTax">715,900 원</span></td>
+          </tr>
+          <tr>
+            <th>할인가격</th>
+            <td id="qsEcoDiscount">1,650,000 원</td>
+            <th>부대비용</th>
+            <td><span class="sub-tag" id="qsRegTag">포함</span><span id="qsRegCost">66,900 원</span></td>
+          </tr>
+          <tr>
+            <th>① 최종 차량가</th>
+            <td id="qsFinalCar" style="color:var(--burgundy); font-weight:800;">33,250,000 원</td>
+            <th>탁송료</th>
+            <td><span class="sub-tag" id="qsDelivTag">포함</span><span id="qsDelivery">72,600 원</span></td>
+          </tr>
+          <tr class="row-total">
+            <th>② 등록비용 합계</th>
+            <td id="qsRegSum">855,400 원</td>
+            <th>취득원가 (①+②)</th>
+            <td id="qsAcqTotal">34,105,400 원</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="quote-block-title">
+        <span>■ 운용리스 조건 및 월 납입료</span>
+        <span id="qsLeaseCondSummary" style="font-size:11px; color:var(--primary-dark);">약정거리 연 20,000 km · 재리스/구매/반납</span>
+      </div>
+      <table class="quote-table" id="qsLeaseTable"></table>
+
+      <div class="quote-memo-box" id="quoteMemoBox">
+        <label class="quote-meta-label" for="quoteNoteArea">상담 안내 및 특이사항</label>
+        <textarea id="quoteNoteArea" placeholder="프로모션 조건, 잔존가치 안내, 출고 일정 등 메모를 입력하세요."></textarea>
+      </div>
+
+      <div class="doc-section">
+        <div class="doc-head">■ 구비서류</div>
+        <table class="doc-table">
+          <tbody>
+            <tr><th>개인</th><td id="docIndividual">-</td></tr>
+            <tr><th>개인사업자</th><td id="docSole">-</td></tr>
+            <tr><th>법인사업자</th><td id="docCorp">-</td></tr>
+          </tbody>
+        </table>
+        <div class="doc-notes" id="docNotes"></div>
+      </div>
+
+      <div class="lease-notice-list" id="leaseNoticeList"></div>
+
+      <!-- 하단 담당자 명함 블록 -->
+      <div id="qsBizCardSlot" class="byd-biz-card-slot"></div>
+      <!-- 고정 면책 조항 -->
+      <div id="qsDisclaimerSlot" class="byd-disclaimer-slot"></div>
+    </section>
+
+    <!-- 하단 출력 버튼 (고객 보기 모드 · 인쇄 · 캡처 시 자동 숨김) -->
+    <div class="export-toolbar bottom-export-bar no-print no-export hide-in-customer">
+      <button type="button" class="export-btn btn-print" onclick="printQuoteSheet()">프린트 / PDF</button>
+      <button type="button" class="export-btn btn-img" id="saveImgBtnBottom" onclick="saveQuoteAsImage()">사진 저장</button>
+    </div>
+  </div>
+
+  <!-- 고객 보기 모드 복귀 버튼 -->
+  <button type="button" class="customer-exit-fab no-print" onclick="setCustomerViewMode(false)">
+    ← 편집 모드로 돌아가기
+  </button>
+
+  <script src="js/storage.js"></script>
+  <script src="js/state-bridge.js"></script>
+  <script src="js/export-share.js"></script>
+  <script src="js/data-fallback.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script>
+    const HANA_LEASE_DEFAULT_CFG = (window.BYD_FALLBACK_DATA && window.BYD_FALLBACK_DATA.hanaLease) || {
+      version: "2026.12.28",
+      displayDate: "2026.12 기준",
+      rates: {
+        irrAnnual: 0.0534,
+        depositDiscAnnual: 0.0534,
+        defaultCommissionPct: 5.0,
+        maxCommissionPct: 9.4,
+        commissionStepPct: 1.0,
+        maxDepositPrepaySumPct: 50
+      },
+      limits: {
+        terms: [36, 48, 60],
+        defaultSelectedTerms: [48, 60],
+        mileageOptions: [20000, 30000],
+        defaultMileage: 20000,
+        rvPenalty30k: 7
+      },
+      defaults: {
+        includeSideCost: true,
+        deliveryCost: 72600,
+        regCost: 66900,
+        stampDutySeparate: 5000,
+        evTax: { regTaxRate: 0.05, acqTaxRate: 0.02, vatDivisor: 1.1, reductionLimit: 1400000, roundUnit: 10 }
+      },
+      interestSubsidyRules: {},
+      trims: [],
+      documents: { individual: "-", soleProprietor: "-", corporate: "-", notes: [] },
+      leaseNotices: []
+    };
+
+    let LEASE_CFG = JSON.parse(JSON.stringify(HANA_LEASE_DEFAULT_CFG));
+    let currentDataDisplayDate = "2026.12 기준";
+
+    let includeSideCost = true;
+    let mileage = 20000;
+    let depositUnit = "percent"; // "percent" | "amount"
+    let prepayUnit = "percent";  // "percent" | "amount"
+    let commPct = 5.0;
+    let commClampMessage = "";
+    let selectedTerms = [48, 60]; // 최대 2개 기간 선택 비교 (견적서 · 사진 저장 반영)
+    let termPickOrder = [48, 60];
+
+    let manualBasePrice = false;
+    let manualEcoDiscount = false;
+    let manualTax = false;
+    let manualInterestSupport = false;
+    let manualRv = false;
+
+    function parseNum(v) {
+      const cleaned = String(v || "").replace(/[^0-9]/g, "");
+      return cleaned ? parseInt(cleaned, 10) : 0;
+    }
+
+    function fmt(n) {
+      return Math.round(Number(n) || 0).toLocaleString("ko-KR");
+    }
+
+    function roundUp100(x) {
+      return Math.ceil((x - 1e-9) / 100) * 100;
+    }
+
+    function roundNear100(x) {
+      return Math.round(x / 100) * 100;
+    }
+
+    function onMoneyInput(el, beforeHook) {
+      if (typeof beforeHook === "function") beforeHook();
+      const val = parseNum(el.value);
+      el.value = val > 0 ? fmt(val) : "0";
+      renderAll();
+    }
+
+    function getCurrentTrimObj() {
+      const trimId = document.getElementById("trimSelect").value;
+      return (LEASE_CFG.trims || []).find((t) => t.id === trimId) || (LEASE_CFG.trims || [])[0] || null;
+    }
+
+    function populateBaseModels(targetBaseModel) {
+      const sel = document.getElementById("baseModelSelect");
+      const models = [];
+      (LEASE_CFG.trims || []).forEach((t) => {
+        if (!models.includes(t.baseModel)) models.push(t.baseModel);
+      });
+      sel.innerHTML = models.map((m) => `<option value="${m}">${m}</option>`).join("");
+      if (targetBaseModel && models.includes(targetBaseModel)) {
+        sel.value = targetBaseModel;
+      } else if (models.length > 0) {
+        sel.value = models[0];
+      }
+      populateTrims();
+    }
+
+    function populateTrims(targetTrimId) {
+      const baseModel = document.getElementById("baseModelSelect").value;
+      const trimSel = document.getElementById("trimSelect");
+      const list = (LEASE_CFG.trims || []).filter((t) => t.baseModel === baseModel);
+      trimSel.innerHTML = list
+        .map((t) => `<option value="${t.id}">${t.trim} (${Math.round(t.price / 10000).toLocaleString("ko-KR")}만원)</option>`)
+        .join("");
+      if (targetTrimId && list.some((t) => t.id === targetTrimId)) {
+        trimSel.value = targetTrimId;
+      } else if (list.length > 0) {
+        // 기본 선택 우선순위 (Plus 등 주력 트림 우선)
+        const preferred = list.find((t) => t.id === "atto3_plus" || t.id === "seal_plus" || t.id === "sealion7_plus" || t.id === "sealion6_fwd");
+        trimSel.value = preferred ? preferred.id : list[0].id;
+      }
+      applyTrimDefaults();
+    }
+
+    function populateColors(prefExt, prefInt) {
+      const obj = getCurrentTrimObj();
+      const extSel = document.getElementById("extColorSelect");
+      const intSel = document.getElementById("intColorSelect");
+      const exts = (obj && Array.isArray(obj.extColors) && obj.extColors.length) ? obj.extColors : ["선택없음"];
+      const ints = (obj && Array.isArray(obj.intColors) && obj.intColors.length) ? obj.intColors : ["선택없음"];
+
+      extSel.innerHTML = exts.map((c) => `<option value="${c}">${c}</option>`).join("");
+      intSel.innerHTML = ints.map((c) => `<option value="${c}">${c}</option>`).join("");
+
+      if (prefExt) {
+        const matchExt = exts.find((c) => c.toLowerCase() === prefExt.toLowerCase());
+        if (matchExt) extSel.value = matchExt;
+      }
+      if (prefInt) {
+        const matchInt = ints.find((c) => c.toLowerCase() === prefInt.toLowerCase());
+        if (matchInt) intSel.value = matchInt;
+      }
+    }
+
+    function applyTrimDefaults() {
+      const obj = getCurrentTrimObj();
+      if (!obj) return;
+      manualBasePrice = false;
+      manualEcoDiscount = false;
+      manualTax = false;
+      manualInterestSupport = false;
+      manualRv = false;
+
+      document.getElementById("basePriceInput").value = fmt(obj.price);
+      document.getElementById("ecoDiscountInput").value = fmt(obj.ecoDiscount || 0);
+      document.getElementById("interestSupportInput").value = fmt(obj.interestSupport || 0);
+
+      const rv = obj.rv20 || { "36": 56, "48": 50, "60": 44 };
+      document.getElementById("rv36Input").value = rv["36"] || 56;
+      document.getElementById("rv48Input").value = rv["48"] || 50;
+      document.getElementById("rv60Input").value = rv["60"] || 44;
+
+      populateColors();
+    }
+
+    function onBaseModelChange() {
+      populateTrims();
+      renderAll();
+    }
+
+    function onTrimChange() {
+      applyTrimDefaults();
+      renderAll();
+    }
+
+    function restoreDefaultPrice() {
+      const obj = getCurrentTrimObj();
+      if (!obj) return;
+      manualBasePrice = false;
+      document.getElementById("basePriceInput").value = fmt(obj.price);
+      renderAll();
+    }
+
+    function restoreDefaultEcoDiscount() {
+      const obj = getCurrentTrimObj();
+      if (!obj) return;
+      manualEcoDiscount = false;
+      document.getElementById("ecoDiscountInput").value = fmt(obj.ecoDiscount || 0);
+      renderAll();
+    }
+
+    function setManualEcoDiscount(val) {
+      manualEcoDiscount = true;
+      document.getElementById("ecoDiscountInput").value = fmt(val);
+      renderAll();
+    }
+
+    function restoreAutoTax() {
+      manualTax = false;
+      renderAll();
+    }
+
+    function restoreDefaultRv() {
+      const obj = getCurrentTrimObj();
+      if (!obj || !obj.rv20) return;
+      manualRv = false;
+      document.getElementById("rv36Input").value = obj.rv20["36"] || 56;
+      document.getElementById("rv48Input").value = obj.rv20["48"] || 50;
+      document.getElementById("rv60Input").value = obj.rv20["60"] || 44;
+      renderAll();
+    }
+
+    function onManualRvInput() {
+      manualRv = true;
+      renderAll();
+    }
+
+    function setManualInterestSupport(val) {
+      manualInterestSupport = true;
+      document.getElementById("interestSupportInput").value = fmt(val);
+      renderAll();
+    }
+
+    function setIncludeSideCost(inc) {
+      includeSideCost = Boolean(inc);
+      document.getElementById("btnCostInc").classList.toggle("active", includeSideCost);
+      document.getElementById("btnCostExc").classList.toggle("active", !includeSideCost);
+      renderAll();
+    }
+
+    function setMileage(km) {
+      mileage = Number(km) === 30000 ? 30000 : 20000;
+      document.getElementById("btnKm20").classList.toggle("active", mileage === 20000);
+      document.getElementById("btnKm30").classList.toggle("active", mileage === 30000);
+      renderAll();
+    }
+
+    function getFinalCarPriceNow() {
+      const basePrice = parseNum(document.getElementById("basePriceInput").value);
+      const ecoDisc = parseNum(document.getElementById("ecoDiscountInput").value);
+      return Math.max(0, basePrice - ecoDisc);
+    }
+
+    function setDepositUnit(unit) {
+      const finalCar = getFinalCarPriceNow();
+      if (unit === "amount" && depositUnit === "percent") {
+        const pct = Math.max(0, parseFloat(document.getElementById("depPctInput").value) || 0);
+        const amt = Math.round(finalCar * (pct / 100));
+        document.getElementById("depAmtInput").value = fmt(amt);
+      } else if (unit === "percent" && depositUnit === "amount") {
+        const amt = parseNum(document.getElementById("depAmtInput").value);
+        const pct = finalCar > 0 ? Math.round((amt / finalCar) * 1000) / 10 : 0;
+        document.getElementById("depPctInput").value = pct;
+      }
+      depositUnit = unit;
+      document.getElementById("depUnitPctBtn").classList.toggle("active", unit === "percent");
+      document.getElementById("depUnitAmtBtn").classList.toggle("active", unit === "amount");
+      document.getElementById("depPctBox").style.display = unit === "percent" ? "flex" : "none";
+      document.getElementById("depAmtBox").style.display = unit === "amount" ? "flex" : "none";
+      renderAll();
+    }
+
+    function clearDepositInput() {
+      document.getElementById("depPctInput").value = "0";
+      document.getElementById("depAmtInput").value = "0";
+      renderAll();
+    }
+
+    function setPrepayUnit(unit) {
+      const finalCar = getFinalCarPriceNow();
+      if (unit === "amount" && prepayUnit === "percent") {
+        const pct = Math.max(0, parseFloat(document.getElementById("prePctInput").value) || 0);
+        const amt = Math.round(finalCar * (pct / 100));
+        document.getElementById("preAmtInput").value = fmt(amt);
+      } else if (unit === "percent" && prepayUnit === "amount") {
+        const amt = parseNum(document.getElementById("preAmtInput").value);
+        const pct = finalCar > 0 ? Math.round((amt / finalCar) * 1000) / 10 : 0;
+        document.getElementById("prePctInput").value = pct;
+      }
+      prepayUnit = unit;
+      document.getElementById("preUnitPctBtn").classList.toggle("active", unit === "percent");
+      document.getElementById("preUnitAmtBtn").classList.toggle("active", unit === "amount");
+      document.getElementById("prePctBox").style.display = unit === "percent" ? "flex" : "none";
+      document.getElementById("preAmtBox").style.display = unit === "amount" ? "flex" : "none";
+      renderAll();
+    }
+
+    function clearPrepayInput() {
+      document.getElementById("prePctInput").value = "0";
+      document.getElementById("preAmtInput").value = "0";
+      renderAll();
+    }
+
+    function getDepositInfo(finalCar) {
+      if (depositUnit === "amount") {
+        const amt = parseNum(document.getElementById("depAmtInput").value);
+        const pct = finalCar > 0 ? (amt / finalCar) * 100 : 0;
+        return { amt, pct, pctLabel: pct > 0 ? `${(Math.round(pct * 10) / 10)}%` : "" };
+      }
+      const pct = Math.max(0, parseFloat(document.getElementById("depPctInput").value) || 0);
+      const amt = Math.round(finalCar * (pct / 100));
+      return { amt, pct, pctLabel: pct > 0 ? `${pct}%` : "" };
+    }
+
+    function getPrepayInfo(finalCar) {
+      if (prepayUnit === "amount") {
+        const amt = parseNum(document.getElementById("preAmtInput").value);
+        const pct = finalCar > 0 ? (amt / finalCar) * 100 : 0;
+        return { amt, pct, pctLabel: pct > 0 ? `${(Math.round(pct * 10) / 10)}%` : "" };
+      }
+      const pct = Math.max(0, parseFloat(document.getElementById("prePctInput").value) || 0);
+      const amt = Math.round(finalCar * (pct / 100));
+      return { amt, pct, pctLabel: pct > 0 ? `${pct}%` : "" };
+    }
+
+    // 커미션율 숫자 입력 및 -1p / +1p 버튼
+    function getMaxComm() {
+      return (LEASE_CFG.rates && Number(LEASE_CFG.rates.maxCommissionPct)) || 9.4;
+    }
+    function getDefaultComm() {
+      return (LEASE_CFG.rates && Number(LEASE_CFG.rates.defaultCommissionPct)) || 5.0;
+    }
+
+    function onCommissionManualInput() {
+      const maxC = getMaxComm();
+      const raw = parseFloat(document.getElementById("commInput").value);
+      if (!isFinite(raw) || raw < 0) {
+        commPct = 0;
+        commClampMessage = "";
+      } else if (raw > maxC) {
+        commPct = maxC;
+        document.getElementById("commInput").value = maxC.toFixed(1);
+        commClampMessage = `최대 커미션 한도(${maxC.toFixed(1)}%)에 맞춰 조정되었습니다.`;
+      } else {
+        commPct = Math.round(raw * 100) / 100;
+        commClampMessage = "";
+      }
+      renderAll();
+    }
+
+    function adjustCommission(deltaPctPoint) {
+      const maxC = getMaxComm();
+      const next = Math.round((commPct + deltaPctPoint) * 100) / 100;
+      if (next > maxC) {
+        commPct = maxC;
+        commClampMessage = `최대 커미션 한도(${maxC.toFixed(1)}%)가 적용되었습니다.`;
+      } else if (next < 0) {
+        commPct = 0;
+        commClampMessage = "";
+      } else {
+        commPct = next;
+        commClampMessage = "";
+      }
+      document.getElementById("commInput").value = commPct.toFixed(1);
+      renderAll();
+    }
+
+    function resetCommission() {
+      commPct = getDefaultComm();
+      commClampMessage = "";
+      document.getElementById("commInput").value = commPct.toFixed(1);
+      renderAll();
+    }
+
+    // 리스 기간 토글 (36 · 48 · 60개월 중 최대 2개 비교)
+    function renderTermTabs() {
+      const wrap = document.getElementById("termTabs");
+      const allTerms = (LEASE_CFG.limits && LEASE_CFG.limits.terms) || [36, 48, 60];
+      wrap.innerHTML = allTerms.map((m) => {
+        const active = selectedTerms.includes(m);
+        return `<button type="button" class="term-tab${active ? " active" : ""}" onclick="toggleTerm(${m})">${m}개월</button>`;
+      }).join("");
+    }
+
+    function toggleTerm(months) {
+      if (selectedTerms.includes(months)) {
+        if (selectedTerms.length === 1) return;
+        selectedTerms = selectedTerms.filter((t) => t !== months);
+        termPickOrder = termPickOrder.filter((t) => t !== months);
+      } else {
+        if (selectedTerms.length >= 2) {
+          const oldest = termPickOrder.shift();
+          selectedTerms = selectedTerms.filter((t) => t !== oldest);
+        }
+        selectedTerms.push(months);
+        termPickOrder.push(months);
+      }
+      selectedTerms.sort((a, b) => a - b);
+      renderTermTabs();
+      renderAll();
+    }
+
+    /**
+     * 하나캐피탈 공식 운용리스 취득세 산식 (검증 완료):
+     * - 환경공단 지원금(할인가격) 차감 후 '①최종 차량가'의 공급가액(/ 1.1) 기준
+     * - 등록세(5%, 10원 절사) + 취득세(2%, 10원 절사) 합산 후 EV 감면 대상 시 최대 140만원 차감
+     */
+    function calcAutoLeaseTax(finalCarPrice, trimObj) {
+      const taxCfg = (LEASE_CFG.defaults && LEASE_CFG.defaults.evTax) || {};
+      const vatDiv = Number(taxCfg.vatDivisor) || 1.1;
+      const regRate = Number(taxCfg.regTaxRate) || 0.05;
+      const acqRate = Number(taxCfg.acqTaxRate) || 0.02;
+      const limit = Number(taxCfg.reductionLimit) || 1400000;
+      const supply = finalCarPrice / vatDiv;
+
+      const reg5 = Math.floor((supply * regRate) / 10) * 10;
+      const acq2 = Math.floor((supply * acqRate) / 10) * 10;
+      const rawTax = reg5 + acq2;
+
+      if (!trimObj || trimObj.isPhev || trimObj.noEvTaxReduction) {
+        return Math.max(0, rawTax);
+      }
+      return Math.max(0, rawTax - limit);
+    }
+
+    function excelPmt(rate, nper, pv, fv) {
+      if (rate === 0) return -(pv + fv) / nper;
+      const pvif = Math.pow(1 + rate, nper);
+      return -(rate * (pv * pvif + fv)) / (pvif - 1);
+    }
+
+    function computeLeaseTermResult(months, ctx) {
+      const { finalCar, acqTotal, depositAmt, prepayAmt, interestSupport, sideCostInit, rvPct, baseFeePct } = ctx;
+      const irr = (LEASE_CFG.rates && Number(LEASE_CFG.rates.irrAnnual)) || 0.0534;
+      const depRate = (LEASE_CFG.rates && Number(LEASE_CFG.rates.depositDiscAnnual)) || irr;
+      const r = irr / 12;
+
+      // 잔존가치 (최종 차량가 × 잔가율, 1,000원 미만 절사)
+      const rvAmt = Math.floor((finalCar * (rvPct / 100)) / 1000) * 1000;
+
+      // 유효 원금 = 취득원가 × (1 + (영업사원 커미션% + 차종별 기본/잔가보장 수수료%)) - 이자지원금
+      const totalFeeFactor = 1 + (Math.max(0, commPct) + Math.max(0, baseFeePct)) / 100;
+      const pvEff = Math.max(0, acqTotal * totalFeeFactor - interestSupport);
+
+      // 무보증·무선납 기준 원 리스료
+      const rawZero = excelPmt(r, months, -pvEff, rvAmt);
+      const baseZeroPmt = Math.max(0, roundNear100(rawZero));
+
+      // 보증금 적용 리스료 (보증금은 PV와 FV에서 동일 차감 = depositAmt * r 이자 할인)
+      const rawAfterDep = excelPmt(r, months, -(pvEff - depositAmt), rvAmt - depositAmt);
+      const depDiscDisplay = depositAmt > 0 ? roundUp100(depositAmt * (depRate / 12)) : 0;
+      const depDiscPct = (depositAmt > 0 && baseZeroPmt > 0) ? ((depositAmt * (depRate / 12)) / rawZero) * 100 : 0;
+
+      // 선납금 이자 절감분 반영 → ① 매회 리스료
+      const preIntSave = prepayAmt > 0
+        ? (excelPmt(r, months, -prepayAmt, 0) - (prepayAmt / months))
+        : 0;
+      const pmt1 = Math.max(0, roundNear100(rawAfterDep - preIntSave));
+
+      // ③ 선납 리스료 (월 차감액 = 선납금 / 개월수, 100원 단위 올림)
+      const prepayMonthly = prepayAmt > 0 ? roundUp100(prepayAmt / months) : 0;
+      const prepaySharePct = (prepayMonthly > 0 && pmt1 > 0) ? (prepayMonthly / pmt1) * 100 : 0;
+
+      // 최종 납입 리스료 (① + ② - ③)
+      const finalPmt = Math.max(0, pmt1 - prepayMonthly);
+      const initTotal = sideCostInit + depositAmt + prepayAmt;
+
+      return {
+        months,
+        rvPct,
+        rvAmt,
+        pmt1,
+        prepayMonthly,
+        finalPmt,
+        depDiscDisplay,
+        depDiscPct,
+        prepaySharePct,
+        sideCostInit,
+        initBondDepSum: depositAmt + prepayAmt,
+        initTotal
+      };
+    }
+
+    function renderAll() {
+      const trimObj = getCurrentTrimObj();
+      const basePrice = parseNum(document.getElementById("basePriceInput").value);
+      const ecoDisc = parseNum(document.getElementById("ecoDiscountInput").value);
+      const finalCar = Math.max(0, basePrice - ecoDisc);
+
+      // 취득세 규칙 배지 및 자동 산출
+      const taxBadge = document.getElementById("taxRuleBadge");
+      const taxSub = document.getElementById("taxCalcSub");
+      if (trimObj && (trimObj.isPhev || trimObj.noEvTaxReduction)) {
+        taxBadge.textContent = "취득세 7% 적용 (감면 제외)";
+        taxSub.textContent = "최종 차량가 공급가액 기준 등록세5% + 취득세2%";
+      } else {
+        taxBadge.textContent = "EV 취득세 감면 (최대 140만원)";
+        taxSub.textContent = "지원금 차감 후 최종 차량가 기준 7% - 최대 140만원 감면";
+      }
+
+      if (!manualTax) {
+        document.getElementById("taxInput").value = fmt(calcAutoLeaseTax(finalCar, trimObj));
+      }
+      const acqTax = parseNum(document.getElementById("taxInput").value);
+      const regCost = parseNum(document.getElementById("regCostInput").value);
+      const deliveryCost = parseNum(document.getElementById("deliveryInput").value);
+
+      const sideCostInAcq = includeSideCost ? (regCost + deliveryCost) : 0;
+      const sideCostInit = includeSideCost ? 0 : (regCost + deliveryCost);
+      const includedRegSum = acqTax + sideCostInAcq;
+      const acqTotal = finalCar + includedRegSum;
+
+      document.getElementById("etcModeTag").textContent = includeSideCost ? "(포함)" : "(고객별도)";
+      document.getElementById("delivModeTag").textContent = includeSideCost ? "(포함)" : "(고객별도)";
+      document.getElementById("stripAcqTotal").textContent = `${fmt(acqTotal)} 원`;
+
+      // 보증금 · 선납금 계산 및 변환 힌트
+      const depInfo = getDepositInfo(finalCar);
+      const preInfo = getPrepayInfo(finalCar);
+      document.getElementById("depConvertedHint").textContent = depositUnit === "percent"
+        ? `(${fmt(depInfo.amt)} 원)`
+        : `(${depInfo.pct.toFixed(1)}%)`;
+      document.getElementById("preConvertedHint").textContent = prepayUnit === "percent"
+        ? `(${fmt(preInfo.amt)} 원)`
+        : `(${preInfo.pct.toFixed(1)}%)`;
+
+      // 잔존가치율 및 약정거리 패널티
+      const kmPenalty = mileage === 30000 ? ((LEASE_CFG.limits && Number(LEASE_CFG.limits.rvPenalty30k)) || 7) : 0;
+      const rv20Map = {
+        36: Math.max(10, Math.min(80, parseFloat(document.getElementById("rv36Input").value) || 56)),
+        48: Math.max(10, Math.min(80, parseFloat(document.getElementById("rv48Input").value) || 50)),
+        60: Math.max(10, Math.min(80, parseFloat(document.getElementById("rv60Input").value) || 44))
+      };
+      document.getElementById("rvAppliedHint").textContent = kmPenalty > 0
+        ? `→ 3만km 적용 잔가: ${rv20Map[36] - kmPenalty}% / ${rv20Map[48] - kmPenalty}% / ${rv20Map[60] - kmPenalty}%`
+        : "";
+
+      // 이자지원금 가이드라인 표시
+      const subRules = LEASE_CFG.interestSubsidyRules || {};
+      const subRule = trimObj ? subRules[trimObj.baseModel] : null;
+      const isRuleEligible = Boolean(
+        subRule && (!subRule.fwdOnly || !String(trimObj.trim || "").toUpperCase().includes("AWD"))
+      );
+      const subCapEl = document.getElementById("subventionCapText");
+      const subGuideEl = document.getElementById("subventionGuideBox");
+      const subQuickEl = document.getElementById("subventionQuickBtns");
+
+      if (isRuleEligible) {
+        subCapEl.textContent = `최대 ${fmt(subRule.maxAmount)}원`;
+        subGuideEl.className = "subvention-guide-box is-eligible";
+        subGuideEl.innerHTML = `<strong>[${subRule.label}]</strong> ${subRule.note}`;
+        subQuickEl.innerHTML = `
+          <button type="button" class="quick-btn" onclick="setManualInterestSupport(0)">0원</button>
+          <button type="button" class="quick-btn" onclick="setManualInterestSupport(${Math.round(subRule.maxAmount / 2)})">50% (${fmt(Math.round(subRule.maxAmount / 2))}원)</button>
+          <button type="button" class="quick-btn" onclick="setManualInterestSupport(${subRule.maxAmount})">최대 (${fmt(subRule.maxAmount)}원)</button>
+        `;
+      } else {
+        subCapEl.textContent = "기본 0원";
+        subGuideEl.className = "subvention-guide-box";
+        subGuideEl.innerHTML = `<strong>[${trimObj ? trimObj.trim : "-"}] 기본 이자지원금: 0원</strong> (별도 프로모션 발생 시 직접 입력 가능)`;
+        subQuickEl.innerHTML = "";
+      }
+
+      const interestSupport = parseNum(document.getElementById("interestSupportInput").value);
+
+      // 커미션 한도 상태 UI
+      const maxComm = getMaxComm();
+      const commBadge = document.getElementById("commStatusBadge");
+      const commNote = document.getElementById("commClampNote");
+      document.getElementById("commMaxHint").textContent = `최대 ${maxComm.toFixed(1)}% · 기본 ${getDefaultComm().toFixed(1)}%`;
+      if (commPct >= maxComm) {
+        commBadge.className = "comm-status-badge is-max";
+        commBadge.textContent = `최대 한도 (${maxComm.toFixed(1)}%)`;
+      } else {
+        commBadge.className = "comm-status-badge";
+        commBadge.textContent = "한도 내";
+      }
+      if (commClampMessage) {
+        commNote.className = "comm-clamp-note visible";
+        commNote.textContent = commClampMessage;
+      } else {
+        commNote.className = "comm-clamp-note";
+        commNote.textContent = "";
+      }
+
+      // 검증 배너 (보증금 + 선납금 합계 50% 한도)
+      const maxSumPct = (LEASE_CFG.rates && Number(LEASE_CFG.rates.maxDepositPrepaySumPct)) || 50;
+      const sumAmt = depInfo.amt + preInfo.amt;
+      const maxSumAmt = Math.round(finalCar * (maxSumPct / 100));
+      const issues = [];
+      if (finalCar > 0 && sumAmt > maxSumAmt + 100) {
+        const sumPctNow = ((sumAmt / finalCar) * 100).toFixed(1);
+        issues.push(`보증금+선납금 합계(${fmt(sumAmt)}원, ${sumPctNow}%)가 최종 차량가의 ${maxSumPct}% 한도(${fmt(maxSumAmt)}원)를 초과했습니다.`);
+      }
+      const banner = document.getElementById("validationBanner");
+      if (issues.length > 0) {
+        banner.className = "alert-banner visible is-error";
+        banner.innerHTML = issues.map((m) => `• ${m}`).join("<br/>");
+      } else if (trimObj && trimObj.promoNote) {
+        banner.className = "alert-banner visible is-info";
+        banner.textContent = `※ ${trimObj.promoNote}`;
+      } else {
+        banner.className = "alert-banner";
+        banner.textContent = "";
+      }
+
+      // 36 · 48 · 60개월 산출
+      const allTerms = (LEASE_CFG.limits && LEASE_CFG.limits.terms) || [36, 48, 60];
+      const baseFeePct = (trimObj && typeof trimObj.baseFeePct === "number") ? trimObj.baseFeePct : 1.65;
+      const resultsMap = {};
+      allTerms.forEach((m) => {
+        const rvPct = Math.max(10, rv20Map[m] - kmPenalty);
+        resultsMap[m] = computeLeaseTermResult(m, {
+          finalCar,
+          acqTotal,
+          depositAmt: depInfo.amt,
+          prepayAmt: preInfo.amt,
+          interestSupport,
+          sideCostInit,
+          rvPct,
+          baseFeePct
+        });
+      });
+
+      document.getElementById("selectedTermsText").textContent = selectedTerms.map((m) => `${m}개월`).join(" vs ");
+
+      // ③ 영업사원용 3기간 전체 미리보기 테이블
+      document.getElementById("compareHeadRow").innerHTML =
+        `<th>구분</th>` + allTerms.map((m) =>
+          `<th class="${selectedTerms.includes(m) ? "col-selected" : ""}" onclick="toggleTerm(${m})">${m}개월</th>`
+        ).join("");
+      document.getElementById("compareBody").innerHTML = `
+        <tr>
+          <td>잔존가치</td>
+          ${allTerms.map((m) => `<td class="${selectedTerms.includes(m) ? "col-selected" : ""}">(${resultsMap[m].rvPct}%) ${fmt(resultsMap[m].rvAmt)}원</td>`).join("")}
+        </tr>
+        <tr>
+          <td>① 매회 리스료</td>
+          ${allTerms.map((m) => `<td class="${selectedTerms.includes(m) ? "col-selected" : ""}">${fmt(resultsMap[m].pmt1)}원</td>`).join("")}
+        </tr>
+        <tr>
+          <td><strong>납입 리스료</strong></td>
+          ${allTerms.map((m) => `<td class="${selectedTerms.includes(m) ? "col-selected" : ""}"><strong>${fmt(resultsMap[m].finalPmt)}원</strong></td>`).join("")}
+        </tr>
+        <tr>
+          <td>초기납입금</td>
+          ${allTerms.map((m) => `<td class="${selectedTerms.includes(m) ? "col-selected" : ""}">${fmt(resultsMap[m].initTotal)}원</td>`).join("")}
+        </tr>
+      `;
+
+      // ④ 하단 견적서 (선택한 1개 또는 2개 기간만 출력)
+      const extColor = document.getElementById("extColorSelect").value || "선택없음";
+      const intColor = document.getElementById("intColorSelect").value || "선택없음";
+      document.getElementById("qsModelDisplay").textContent = trimObj ? (trimObj.fullName || `BYD ${trimObj.trim}`) : "-";
+      document.getElementById("qsColorsText").textContent = (extColor === "선택없음" && intColor === "선택없음")
+        ? "색상 선택없음"
+        : `외장 ${extColor} / 내장 ${intColor}`;
+
+      document.getElementById("qsBasePrice").textContent = `${fmt(basePrice)} 원`;
+      document.getElementById("qsEcoDiscount").textContent = `${fmt(ecoDisc)} 원`;
+      document.getElementById("qsFinalCar").textContent = `${fmt(finalCar)} 원`;
+      document.getElementById("qsTax").textContent = `${fmt(acqTax)} 원`;
+      document.getElementById("qsRegTag").textContent = includeSideCost ? "포함" : "고객별도";
+      document.getElementById("qsRegCost").textContent = `${fmt(regCost)} 원`;
+      document.getElementById("qsDelivTag").textContent = includeSideCost ? "포함" : "고객별도";
+      document.getElementById("qsDelivery").textContent = `${fmt(deliveryCost)} 원`;
+      document.getElementById("qsRegSum").textContent = `${fmt(includedRegSum)} 원`;
+      document.getElementById("qsAcqTotal").textContent = `${fmt(acqTotal)} 원`;
+
+      document.getElementById("qsLeaseCondSummary").textContent =
+        `약정거리 연 ${mileage.toLocaleString("ko-KR")} km · 만기 재리스/구매/반납`;
+
+      const depDisplayStr = depInfo.amt > 0
+        ? `${depInfo.pctLabel ? `<span class="sub-tag">${depInfo.pctLabel}</span>` : ""}${fmt(depInfo.amt)} 원`
+        : "0 원";
+      const preDisplayStr = preInfo.amt > 0
+        ? `${preInfo.pctLabel ? `<span class="sub-tag">${preInfo.pctLabel}</span>` : ""}${fmt(preInfo.amt)} 원`
+        : "0 원";
+
+      const leaseTable = document.getElementById("qsLeaseTable");
+      if (selectedTerms.length === 2) {
+        const [m1, m2] = selectedTerms;
+        const r1 = resultsMap[m1];
+        const r2 = resultsMap[m2];
+        leaseTable.className = "quote-table compare-2col";
+        leaseTable.innerHTML = `
+          <thead>
+            <tr><th>리스 기간</th><th>${m1}개월</th><th>${m2}개월</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>만기처리 / 약정거리(年)</th><td>재리스/구매/반납 · ${(mileage / 10000)}만km</td><td>재리스/구매/반납 · ${(mileage / 10000)}만km</td></tr>
+            <tr><th>선납금</th><td>${preDisplayStr}</td><td>${preDisplayStr}</td></tr>
+            <tr><th>보증금 (만기 환급)</th><td>${depDisplayStr}</td><td>${depDisplayStr}</td></tr>
+            <tr><th>잔존가치 (만기인수가)</th><td><span class="rv-tag">${r1.rvPct}%</span>${fmt(r1.rvAmt)} 원</td><td><span class="rv-tag">${r2.rvPct}%</span>${fmt(r2.rvAmt)} 원</td></tr>
+            <tr><th>① 매회 리스료 (자동차세 별도)</th><td>${fmt(r1.pmt1)} 원</td><td>${fmt(r2.pmt1)} 원</td></tr>
+            <tr><th>③ 선납 리스료 (월 차감)</th><td>${r1.prepayMonthly > 0 ? `- ${fmt(r1.prepayMonthly)} 원` : "0 원"}</td><td>${r2.prepayMonthly > 0 ? `- ${fmt(r2.prepayMonthly)} 원` : "0 원"}</td></tr>
+            <tr class="row-highlight"><th>월 납입 리스료 (① - ③)</th><td>${fmt(r1.finalPmt)} 원</td><td>${fmt(r2.finalPmt)} 원</td></tr>
+            ${depInfo.amt > 0 ? `<tr><th>보증금 할인</th><td><span class="sub-tag">${r1.depDiscPct.toFixed(2)}%</span>${fmt(r1.depDiscDisplay)} 원</td><td><span class="sub-tag">${r2.depDiscPct.toFixed(2)}%</span>${fmt(r2.depDiscDisplay)} 원</td></tr>` : ""}
+            <tr><th>ⓐ 등록/부대비용 (고객별도분)</th><td>${fmt(r1.sideCostInit)} 원</td><td>${fmt(r2.sideCostInit)} 원</td></tr>
+            <tr><th>ⓑ 선납금 + 보증금</th><td>${fmt(r1.initBondDepSum)} 원</td><td>${fmt(r2.initBondDepSum)} 원</td></tr>
+            <tr class="row-init"><th>고객초기납입금 (ⓐ + ⓑ)</th><td>${fmt(r1.initTotal)} 원</td><td>${fmt(r2.initTotal)} 원</td></tr>
+          </tbody>
+        `;
+      } else {
+        const m1 = selectedTerms[0] || 60;
+        const r1 = resultsMap[m1];
+        leaseTable.className = "quote-table";
+        leaseTable.innerHTML = `
+          <tbody>
+            <tr><th>리스 기간 / 만기처리</th><td><strong>${m1}개월</strong> · 재리스/구매/반납</td></tr>
+            <tr><th>약정거리(年)</th><td>${mileage.toLocaleString("ko-KR")} km</td></tr>
+            <tr><th>선납금</th><td>${preDisplayStr}</td></tr>
+            <tr><th>보증금 (만기 환급)</th><td>${depDisplayStr}</td></tr>
+            <tr><th>잔존가치 (만기인수가)</th><td><span class="rv-tag">${r1.rvPct}%</span>${fmt(r1.rvAmt)} 원</td></tr>
+            <tr><th>① 매회 리스료 (자동차세 별도)</th><td>${fmt(r1.pmt1)} 원</td></tr>
+            <tr><th>③ 선납 리스료 (월 차감)</th><td>${r1.prepayMonthly > 0 ? `- ${fmt(r1.prepayMonthly)} 원` : "0 원"}</td></tr>
+            <tr class="row-highlight"><th>월 납입 리스료 (① - ③)</th><td>${fmt(r1.finalPmt)} 원</td></tr>
+            ${depInfo.amt > 0 ? `<tr><th>보증금 할인</th><td><span class="sub-tag">${r1.depDiscPct.toFixed(2)}%</span>${fmt(r1.depDiscDisplay)} 원</td></tr>` : ""}
+            <tr><th>ⓐ 등록/부대비용 (고객별도분)</th><td>${fmt(r1.sideCostInit)} 원</td></tr>
+            <tr><th>ⓑ 선납금 + 보증금</th><td>${fmt(r1.initBondDepSum)} 원</td></tr>
+            <tr class="row-init"><th>고객초기납입금 (ⓐ + ⓑ)</th><td>${fmt(r1.initTotal)} 원</td></tr>
+          </tbody>
+        `;
+      }
+    }
+
+    function renderDocumentsAndNotices() {
+      const docs = LEASE_CFG.documents || HANA_LEASE_DEFAULT_CFG.documents;
+      document.getElementById("docIndividual").textContent = docs.individual || "-";
+      document.getElementById("docSole").textContent = docs.soleProprietor || "-";
+      document.getElementById("docCorp").textContent = docs.corporate || "-";
+      document.getElementById("docNotes").innerHTML = (docs.notes || []).join("<br/>");
+
+      const notices = LEASE_CFG.leaseNotices || HANA_LEASE_DEFAULT_CFG.leaseNotices || [];
+      document.getElementById("leaseNoticeList").innerHTML =
+        `<strong>■ 안내 사항</strong><br/>` + notices.map((line) => `○ ${line}`).join("<br/>");
+    }
+
+    function loadSalesProfile() {
+      const saved = window.BydStorage ? window.BydStorage.loadProfile() : null;
+      const p = window.BydStorage
+        ? window.BydStorage.getHeaderDisplayProfile(saved)
+        : { dealer: "BYD 공식 딜러", showroom: "OO전시장", name: "홍길동", phone: "010-1234-5678" };
+      document.getElementById("qsDealer").textContent = p.dealer;
+      document.getElementById("qsShowroom").textContent = p.showroom;
+      document.getElementById("qsManagerName").textContent = p.name;
+      document.getElementById("qsManagerPhone").textContent = p.phone;
+
+      if (window.BydStorage) {
+        window.BydStorage.renderProfilePromptBanner(
+          document.getElementById("profilePromptBanner"),
+          saved,
+          "settings.html"
+        );
+        const cardSlot = document.getElementById("qsBizCardSlot");
+        if (cardSlot) cardSlot.innerHTML = window.BydStorage.renderBusinessCardHtml(saved);
+        const discSlot = document.getElementById("qsDisclaimerSlot");
+        if (discSlot) discSlot.innerHTML = window.BydStorage.renderDisclaimerHtml(currentDataDisplayDate);
+      }
+    }
+
+    function toggleCustomerViewMode() {
+      setCustomerViewMode(!document.body.classList.contains("customer-view-mode"));
+    }
+    function setCustomerViewMode(enable) {
+      document.body.classList.toggle("customer-view-mode", Boolean(enable));
+      const btn = document.getElementById("customerModeBtn");
+      if (btn) btn.textContent = enable ? "편집 모드로" : "고객 보기 모드";
+      if (enable) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function printQuoteSheet() {
+      loadSalesProfile();
+      const d = new Date();
+      const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+      if (window.BydExportShare) {
+        window.BydExportShare.printDocument(`하나캐피탈_운용리스_견적서_${ymd}`);
+      } else {
+        window.print();
+      }
+    }
+
+    async function saveQuoteAsImage() {
+      const target = document.getElementById("fullQuoteSheet");
+      if (!target || !window.BydExportShare) return;
+      loadSalesProfile();
+      const btns = [
+        document.getElementById("saveImgBtnTop"),
+        document.getElementById("saveImgBtnBottom")
+      ].filter(Boolean);
+      btns.forEach((b) => { b.disabled = true; b.textContent = "생성 중..."; });
+      try {
+        const d = new Date();
+        const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+        const trimObj = getCurrentTrimObj();
+        const trimTag = trimObj ? trimObj.trim.replace(/\s+/g, "_") : "BYD";
+        await window.BydExportShare.captureAndShare(target, {
+          filename: `하나캐피탈_운용리스_${trimTag}_${ymd}.png`,
+          title: "하나캐피탈 운용리스 견적서",
+          scale: 2,
+          width: 794
+        });
+      } catch (e) {
+        alert("이미지 저장 중 오류가 발생했습니다. 프린트 / PDF를 이용해 주세요.");
+      } finally {
+        btns.forEach((b) => { b.disabled = false; b.textContent = "사진 저장"; });
+      }
+    }
+
+    function resetAll() {
+      if (window.BydStateBridge) window.BydStateBridge.clearHana();
+      includeSideCost = true;
+      mileage = 20000;
+      depositUnit = "percent";
+      prepayUnit = "percent";
+      commPct = getDefaultComm();
+      commClampMessage = "";
+      const defTerms = (LEASE_CFG.limits && Array.isArray(LEASE_CFG.limits.defaultSelectedTerms))
+        ? LEASE_CFG.limits.defaultSelectedTerms.slice(0, 2)
+        : [48, 60];
+      selectedTerms = defTerms.slice().sort((a, b) => a - b);
+      termPickOrder = defTerms.slice();
+
+      document.getElementById("btnCostInc").classList.add("active");
+      document.getElementById("btnCostExc").classList.remove("active");
+      document.getElementById("btnKm20").classList.add("active");
+      document.getElementById("btnKm30").classList.remove("active");
+      document.getElementById("depUnitPctBtn").classList.add("active");
+      document.getElementById("depUnitAmtBtn").classList.remove("active");
+      document.getElementById("depPctBox").style.display = "flex";
+      document.getElementById("depAmtBox").style.display = "none";
+      document.getElementById("depPctInput").value = "0";
+      document.getElementById("depAmtInput").value = "0";
+      document.getElementById("preUnitPctBtn").classList.add("active");
+      document.getElementById("preUnitAmtBtn").classList.remove("active");
+      document.getElementById("prePctBox").style.display = "flex";
+      document.getElementById("preAmtBox").style.display = "none";
+      document.getElementById("prePctInput").value = "0";
+      document.getElementById("preAmtInput").value = "0";
+      document.getElementById("commInput").value = commPct.toFixed(1);
+      document.getElementById("quoteCustomerInput").value = "VIP 고객님";
+      document.getElementById("regCostInput").value = fmt((LEASE_CFG.defaults && LEASE_CFG.defaults.regCost) || 66900);
+      document.getElementById("deliveryInput").value = fmt((LEASE_CFG.defaults && LEASE_CFG.defaults.deliveryCost) || 72600);
+      document.getElementById("bridgeAppliedBanner").style.display = "none";
+
+      populateBaseModels("ATTO 3");
+      renderTermTabs();
+      renderAll();
+    }
+
+    function findLeaseTrimByBridge(bridgeData) {
+      if (!bridgeData) return null;
+      const trims = LEASE_CFG.trims || [];
+      const code = String(bridgeData.modelId || "").toUpperCase();
+      const rawTrim = String(bridgeData.trimId || "").replace(/\s+/g, "").toLowerCase();
+      if (rawTrim) {
+        const exactKey = trims.find((t) =>
+          String(t.vehicleTrimKey || "").replace(/\s+/g, "").toLowerCase() === rawTrim ||
+          String(t.trim || "").replace(/\s+/g, "").toLowerCase() === rawTrim
+        );
+        if (exactKey) return exactKey;
+        const partial = trims.find((t) =>
+          t.code === code &&
+          (rawTrim.includes("awd") ? t.trim.toLowerCase().includes("awd") :
+           rawTrim.includes("plus") ? t.trim.toLowerCase().includes("plus") :
+           rawTrim.includes("active") ? t.trim.toLowerCase().includes("active") :
+           !t.trim.toLowerCase().includes("awd"))
+        );
+        if (partial) return partial;
+      }
+      if (code) {
+        return trims.find((t) => t.code === code && (t.id.endsWith("_plus") || t.id.endsWith("_fwd"))) ||
+               trims.find((t) => t.code === code) || null;
+      }
+      return null;
+    }
+
+    function applyBridgeDataIfPresent() {
+      if (!window.BydStateBridge) return;
+      const data = window.BydStateBridge.loadHana();
+      if (!data) return;
+
+      const matched = findLeaseTrimByBridge(data);
+      if (matched) {
+        populateBaseModels(matched.baseModel);
+        populateTrims(matched.id);
+        populateColors(data.colorExt, data.colorInt);
+      }
+
+      if (data.source === "quote") {
+        document.getElementById("quoteCustomerInput").value = data.customerName || "VIP 고객님";
+        if (data.basePrice > 0) {
+          manualBasePrice = true;
+          document.getElementById("basePriceInput").value = fmt(data.basePrice);
+        }
+        if (data.deliveryCost !== null && data.deliveryCost > 0) {
+          document.getElementById("deliveryInput").value = fmt(data.deliveryCost);
+        }
+        if (data.regCost !== null && data.regCost > 0) {
+          document.getElementById("regCostInput").value = fmt(data.regCost);
+        }
+        const bannerEl = document.getElementById("bridgeAppliedBanner");
+        bannerEl.style.display = "block";
+        bannerEl.innerHTML = `
+          <div class="byd-bridge-banner no-print no-export hide-in-customer" role="status">
+            <span class="byd-bridge-banner-text">✓ <strong>견적서 차량 정보(${matched ? matched.trim : data.modelId})가 자동 반영되었습니다</strong> (운용리스 기본 환경공단 지원금 기준)</span>
+            <button type="button" class="byd-bridge-reset-btn" onclick="resetAll()">초기화</button>
+          </div>
+        `;
+      } else if (data.source === "model" && matched) {
+        const bannerEl = document.getElementById("bridgeAppliedBanner");
+        bannerEl.style.display = "block";
+        bannerEl.innerHTML = `
+          <div class="byd-bridge-banner no-print no-export hide-in-customer" role="status">
+            <span class="byd-bridge-banner-text">✓ <strong>선택한 모델(${matched.baseModel})이 자동 반영되었습니다</strong></span>
+            <button type="button" class="byd-bridge-reset-btn" onclick="resetAll()">초기화</button>
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * 전체 JSON 연동 (version.json, vehicles.json, hana-finance.json, hana-lease.json 통합 동기화)
+     */
+    async function loadAllLeaseConfigs(forceRefresh) {
+      const statusBar = document.getElementById("dataStatusBar");
+      let coreRes = null;
+
+      if (window.BydDataLoader) {
+        const [vRes, leaseRes, hanaFinRes] = await Promise.all([
+          window.BydDataLoader.loadAll({ basePath: "./data", forceRefresh: !!forceRefresh }),
+          window.BydDataLoader.loadExtraJson
+            ? window.BydDataLoader.loadExtraJson("hana-lease.json", "byd_hana_lease_cache_v1", "hanaLease", { basePath: "./data", forceRefresh: !!forceRefresh })
+            : Promise.resolve({ ok: false }),
+          window.BydDataLoader.loadExtraJson
+            ? window.BydDataLoader.loadExtraJson("hana-finance.json", "byd_hana_fin_cache_v1", "hanaFinance", { basePath: "./data", forceRefresh: !!forceRefresh })
+            : Promise.resolve({ ok: false })
+        ]);
+
+        coreRes = vRes;
+        if (leaseRes && leaseRes.ok && leaseRes.data && Array.isArray(leaseRes.data.trims)) {
+          LEASE_CFG = JSON.parse(JSON.stringify(leaseRes.data));
+        }
+
+        // 1) version.json 기준일 연동
+        if (vRes && vRes.ok && vRes.version) {
+          currentDataDisplayDate = LEASE_CFG.displayDate || vRes.version.displayDate || currentDataDisplayDate;
+        } else if (LEASE_CFG.displayDate) {
+          currentDataDisplayDate = LEASE_CFG.displayDate;
+        }
+
+        // 2) vehicles.json 공식 차량 가격 및 부대비용 기본값 자동 연동
+        if (vRes && vRes.ok && vRes.vehicles) {
+          const sideCfg = vRes.vehicles.defaults && vRes.vehicles.defaults.sideCosts;
+          if (sideCfg) {
+            if (sideCfg.deliveryCost) LEASE_CFG.defaults.deliveryCost = Number(sideCfg.deliveryCost);
+            if (sideCfg.regAndStampCost) LEASE_CFG.defaults.regCost = Number(sideCfg.regAndStampCost);
+          }
+          const vehList = vRes.vehicles.vehicles || [];
+          (LEASE_CFG.trims || []).forEach((lt) => {
+            if (!lt.vehicleTrimKey) return;
+            const matchedVeh = vehList.find((v) => v.trim === lt.vehicleTrimKey);
+            if (matchedVeh && Number(matchedVeh.price) > 0) {
+              lt.price = Number(matchedVeh.price);
+            }
+          });
+        }
+
+        // 3) hana-finance.json 이자지원금 한도 및 구비서류 연동 (월별 엑셀 업데이트 시 자동 반영)
+        if (hanaFinRes && hanaFinRes.ok && hanaFinRes.data) {
+          const hf = hanaFinRes.data;
+          if (hf.interestSubsidyRules) {
+            Object.keys(hf.interestSubsidyRules).forEach((modelKey) => {
+              const hfRule = hf.interestSubsidyRules[modelKey];
+              if (LEASE_CFG.interestSubsidyRules && LEASE_CFG.interestSubsidyRules[modelKey] && typeof hfRule.maxAmount === "number") {
+                LEASE_CFG.interestSubsidyRules[modelKey].maxAmount = hfRule.maxAmount;
+                // 해당 모델의 기본 이자지원금도 한도에 맞춰 동기화
+                (LEASE_CFG.trims || []).forEach((lt) => {
+                  if (lt.baseModel === modelKey && lt.interestSupport > 0) {
+                    lt.interestSupport = hfRule.maxAmount;
+                  }
+                });
+              }
+            });
+          }
+        }
+
+        window.BydDataLoader.renderStatusBar(statusBar, vRes, {
+          showNotice: false,
+          onRefresh: async (btn) => {
+            if (btn) { btn.disabled = true; btn.textContent = "불러오는 중..."; }
+            await loadAllLeaseConfigs(true);
+            const curTrim = getCurrentTrimObj();
+            if (curTrim) {
+              if (!manualBasePrice) document.getElementById("basePriceInput").value = fmt(curTrim.price);
+              if (!manualEcoDiscount) document.getElementById("ecoDiscountInput").value = fmt(curTrim.ecoDiscount || 0);
+              if (!manualInterestSupport) document.getElementById("interestSupportInput").value = fmt(curTrim.interestSupport || 0);
+            }
+            renderDocumentsAndNotices();
+            loadSalesProfile();
+            renderAll();
+            window.BydDataLoader.showToast(statusBar, "최신 운용리스·차량 데이터를 불러왔습니다.", false);
+          }
+        });
+      }
+
+      return coreRes;
+    }
+
+    function attachSafeNumericGuards() {
+      document.querySelectorAll('input[inputmode="numeric"], input[inputmode="decimal"], input[type="number"]').forEach((inp) => {
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "-" || e.key === "e" || e.key === "E") e.preventDefault();
+        });
+      });
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    async function init() {
+      const d = new Date();
+      document.getElementById("quoteSheetDate").textContent =
+        `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+      attachSafeNumericGuards();
+      await loadAllLeaseConfigs(false);
+
+      commPct = getDefaultComm();
+      document.getElementById("commInput").value = commPct.toFixed(1);
+      document.getElementById("regCostInput").value = fmt((LEASE_CFG.defaults && LEASE_CFG.defaults.regCost) || 66900);
+      document.getElementById("deliveryInput").value = fmt((LEASE_CFG.defaults && LEASE_CFG.defaults.deliveryCost) || 72600);
+
+      const defTerms = (LEASE_CFG.limits && Array.isArray(LEASE_CFG.limits.defaultSelectedTerms))
+        ? LEASE_CFG.limits.defaultSelectedTerms.slice(0, 2)
+        : [48, 60];
+      selectedTerms = defTerms.slice().sort((a, b) => a - b);
+      termPickOrder = defTerms.slice();
+
+      populateBaseModels("ATTO 3");
+      renderDocumentsAndNotices();
+      renderTermTabs();
+      applyBridgeDataIfPresent();
+      loadSalesProfile();
+      renderAll();
+    }
+
+    init();
+  </script>
+</body>
+</html>
