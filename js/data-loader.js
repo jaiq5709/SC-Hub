@@ -237,10 +237,43 @@
     }, 2800);
   }
 
+  async function loadExtraJson(fileName, cacheKey, fallbackKey, options) {
+    const opts = Object.assign({ forceRefresh: false, basePath: DEFAULT_BASE_PATH }, options);
+    if (global.location && global.location.protocol === "file:") {
+      if (global.BYD_FALLBACK_DATA && global.BYD_FALLBACK_DATA[fallbackKey]) {
+        return { ok: true, source: "file-fallback", data: global.BYD_FALLBACK_DATA[fallbackKey] };
+      }
+      return { ok: false, source: "error", data: null };
+    }
+    const base = opts.basePath.replace(/\/$/, "");
+    try {
+      const data = await fetchJson(`${base}/${fileName}`, opts.forceRefresh);
+      try {
+        global.localStorage.setItem(cacheKey, JSON.stringify({ data, cachedAt: new Date().toISOString() }));
+      } catch (e) {}
+      return { ok: true, source: "network", data };
+    } catch (err) {
+      try {
+        const raw = global.localStorage.getItem(cacheKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.data) {
+            return { ok: true, source: "cache", data: parsed.data, cachedAt: parsed.cachedAt };
+          }
+        }
+      } catch (e) {}
+      if (global.BYD_FALLBACK_DATA && global.BYD_FALLBACK_DATA[fallbackKey]) {
+        return { ok: true, source: "fallback", data: global.BYD_FALLBACK_DATA[fallbackKey] };
+      }
+      return { ok: false, source: "error", data: null };
+    }
+  }
+
   global.BydDataLoader = {
     CACHE_KEY,
     loadAll,
     refresh,
+    loadExtraJson,
     readCache,
     getLastResult: () => lastLoadedResult,
     renderStatusBar,

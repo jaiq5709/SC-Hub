@@ -1,4 +1,4 @@
-const CACHE_NAME = "byd-hub-v8";
+const CACHE_NAME = "byd-hub-v13";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   "./quote.html",
   "./installment.html",
   "./hana-installment.html",
+  "./hana-lease.html",
   "./charging.html",
   "./models/index.html",
   "./css/common.css",
@@ -20,6 +21,7 @@ const CORE_ASSETS = [
   "./data/subsidies.json",
   "./data/finance.json",
   "./data/hana-finance.json",
+  "./data/hana-lease.json",
   "./lib/html2canvas.min.js",
   "./lib/html2pdf.bundle.min.js",
   "./manifest.json"

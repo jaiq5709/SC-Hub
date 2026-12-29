@@ -225,6 +225,106 @@
       color: var(--dolphin);
     }
 
+    .tag-sealion6 {
+      background: #dcfce7;
+      color: #065f46;
+    }
+
+    .sealion6-promo-wrap {
+      margin-bottom: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sealion6-cb-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f0fdf4;
+      color: #065f46;
+      border: 1.5px solid #86efac;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+    }
+
+    .sealion6-cb-btn:active {
+      transform: scale(0.99);
+    }
+
+    .sealion6-cb-btn .s6-meta {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #047857;
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+
+    .sealion6-cb-btn .s6-state {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #047857;
+      border: 1px solid #86efac;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sealion6-cb-btn.active {
+      background: #047857;
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 3px 10px rgba(4, 120, 87, 0.22);
+    }
+
+    .sealion6-cb-btn.active .s6-meta {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .sealion6-cb-btn.active .s6-state {
+      background: #ffffff;
+      color: #047857;
+      border-color: #ffffff;
+    }
+
+    .cb-promo-notice.sealion6-notice {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .cashback-highlight.sealion6-cb-highlight {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+
+    .cb-sub-breakdown {
+      display: none;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(6, 95, 70, 0.25);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #065f46;
+      line-height: 1.45;
+    }
+
+    .cb-sub-breakdown.visible {
+      display: block;
+    }
+
     .tag-green {
       background: var(--cashback-bg);
       color: var(--cashback-text);
@@ -986,7 +1086,7 @@
     <div class="header-top">
       <h1>다이렉트 오토 금융계산기</h1>
       <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-        <span class="badge">카드할부 · 돌핀 프로모션 · 캐시백 · 견적서</span>
+        <span class="badge">카드할부 · 돌핀/씨라이언6 프로모션 · 캐시백 · 견적서</span>
         <button type="button" class="customer-mode-btn" id="customerModeBtn" onclick="toggleCustomerViewMode()">고객 보기 모드</button>
       </div>
     </div>
@@ -1019,12 +1119,12 @@
       </button>
       <button type="button" class="mode-btn" id="modeDolphinBtn" onclick="setRateMode('dolphin')">
         <span class="m-title">BYD 돌핀 프로모션</span>
-        <span class="m-sub">26.11.16~12.31 원금구간별 금리</span>
+        <span class="m-sub">26.12.01~12.31 원금구간별 금리</span>
       </button>
     </div>
 
     <div class="promo-notice" id="promoNotice">
-      BYD DOLPHIN 전용 금리 적용 중 · 현재 할부원금 기준 구간이 자동 반영되었습니다.
+      BYD DOLPHIN 전용 금리 적용 중 (26.12.01~12.31, 카드 승인일 기준) · 현재 할부원금 기준 구간이 자동 반영되었습니다.
     </div>
 
     <div class="input-group">
@@ -1173,7 +1273,17 @@
         <button type="button" class="quick-cb-btn dolphin-cb-btn" id="cbBtnDolphin50" onclick="setCbRate(5.0, true)">돌핀 5.0% 이벤트</button>
       </div>
       <div class="cb-promo-notice" id="cbDolphinNotice">
-        BYD DOLPHIN 5.0% 캐시백 이벤트 적용 (기본 1.0% + 이벤트 추가 4.0%, ~26.12.31) · 다이렉트 오토 카드일시불 1,000만원 이상 결제 기준이며, 할부/무이자 혜택과 중복 시 이벤트 추가 캐시백(4.0%)은 제외됩니다.
+        BYD DOLPHIN 5.0% 캐시백 이벤트 적용 (기본 1.0% + 이벤트 추가 4.0%, 26.12.01~12.31) · 다이렉트 오토 카드일시불 1,000만원 이상 결제 기준이며, 할부/무이자 혜택과 중복 시 이벤트 추가 캐시백(4.0%)은 제외됩니다.
+      </div>
+    </div>
+
+    <div class="sealion6-promo-wrap">
+      <button type="button" class="sealion6-cb-btn" id="cbBtnSealion6" onclick="toggleSealion6Promo()">
+        <span><span class="s6-meta" id="cbSealion6Period">26.12.07~12.31</span><span id="cbBtnSealion6Label">씨라이언 6 DM-i FWD +4.0% 추가 캐시백 (할부+일시불)</span></span>
+        <span class="s6-state" id="cbBtnSealion6State">미적용</span>
+      </button>
+      <div class="cb-promo-notice sealion6-notice" id="cbSealion6Notice">
+        BYD SEALION 6 DM-i FWD 구매 찬스 적용 (26.12.07~12.31, 카드 승인일 기준) · 다이렉트 오토(카드할부/오토할부/카드일시불) 총 결제금액의 4.0% 추가 캐시백이 제공됩니다 (1인 1회, 익월 세 번째 목요일 입금 · AWD 트림 및 타 제휴금융사 혜택 중복 제외).
       </div>
     </div>
 
@@ -1182,6 +1292,7 @@
         <span class="cb-label" id="cbResultLabel">선납금 캐시백 혜택</span>
         <span class="cb-val" id="cbAmountResult">+ 100,000 원</span>
       </div>
+      <div class="cb-sub-breakdown" id="cbSubBreakdown"></div>
     </div>
   </div>
 
@@ -1202,7 +1313,7 @@
     <div class="quote-meta-grid">
       <div class="quote-meta-item">
         <label class="quote-meta-label" for="quoteModelSelect">차종 선택</label>
-        <select class="quote-meta-input" id="quoteModelSelect">
+        <select class="quote-meta-input" id="quoteModelSelect" onchange="onQuoteModelSelectChange(this.value)">
           <option value="DOLPHIN" selected>DOLPHIN</option>
           <option value="ATTO3">ATTO3</option>
           <option value="SEAL">SEAL</option>
@@ -1254,7 +1365,7 @@
     </table>
 
     <div class="quote-block-title">
-      <span>선납금액(일시불) 캐시백 및 카드결제 요약</span>
+      <span id="qCashbackBlockTitle">선납금액(일시불) 캐시백 및 카드결제 요약</span>
     </div>
     <table class="quote-table">
       <tbody>
@@ -1263,11 +1374,15 @@
           <td id="qDownPay">10,000,000 원</td>
         </tr>
         <tr class="row-burgundy">
-          <th>캐시백 비율</th>
+          <th id="qCbRateTh">캐시백 비율</th>
           <td id="qCbRate">1.0%</td>
         </tr>
+        <tr class="row-burgundy" id="qSealion6CbRow" style="display:none;">
+          <th id="qSealion6CbTh">씨라이언 6 DM-i FWD 추가 캐시백 (총 결제액 4.0%)</th>
+          <td id="qSealion6CbVal">+ 0 원</td>
+        </tr>
         <tr class="row-burgundy">
-          <th>캐시백금액</th>
+          <th id="qCbAmountTh">캐시백금액</th>
           <td id="qCbAmount">+ 100,000 원</td>
         </tr>
         <tr>
@@ -1295,7 +1410,7 @@
 
   <p class="footer-note" id="financeFooterNote">
     ※ 카드할부(원리금균등상환)와 일시불 선납금 캐시백은 별도로 산출됩니다.<br/>
-    BYD DOLPHIN 프로모션 금리 및 캐시백은 행사 기간(2026.11.16~2026.12.31) 및 상품 조건에 따라 달라질 수 있습니다.
+    BYD DOLPHIN 프로모션(2026.12.01~2026.12.31) 및 BYD SEALION 6 DM-i FWD 추가 캐시백(2026.12.07~2026.12.31)은 카드 승인일 기준 행사 기간 및 상품 조건에 따라 달라질 수 있습니다.
   </p>
 </div>
 
@@ -1372,6 +1487,15 @@
   let defaultTerms = [];
   let rateMode = "basic";
   let isDolphinCbSelected = false;
+  let isSealion6PromoSelected = false;
+
+  function getSealion6EventRate() {
+    if (FINANCE_DATA && FINANCE_DATA.cashback && FINANCE_DATA.cashback.sealion6Event) {
+      const r = Number(FINANCE_DATA.cashback.sealion6Event.rate);
+      if (isFinite(r) && r > 0) return r;
+    }
+    return 4.0;
+  }
   let terms = [];
   let selectedIndex = 2;
   let selectedIndices = [2]; // 최대 2개 토글 선택 (개월수 오름차순 유지)
@@ -1387,7 +1511,10 @@
     installmentTotal: 10741104,
     downPay: 10000000,
     cbRate: 1.0,
-    cbAmount: 100000
+    cbAmount: 100000,
+    sealion6Rate: 4.0,
+    sealion6CbAmount: 0,
+    totalCbAmount: 100000
   };
 
   function getDolphinPromoRate(months, principal) {
@@ -1424,6 +1551,15 @@
     }
 
     // 캐시백 문구 동기화
+    if (finance.cashback && finance.cashback.sealion6Event) {
+      const s6 = finance.cashback.sealion6Event;
+      const s6Notice = document.getElementById("cbSealion6Notice");
+      if (s6Notice && s6.noticeText) s6Notice.textContent = s6.noticeText;
+      const s6Label = document.getElementById("cbBtnSealion6Label");
+      if (s6Label && s6.label) s6Label.textContent = s6.label;
+      const s6Period = document.getElementById("cbSealion6Period");
+      if (s6Period && s6.periodText) s6Period.textContent = s6.periodText;
+    }
     if (finance.cashback && finance.cashback.dolphinEvent) {
       const ev = finance.cashback.dolphinEvent;
       const cbNotice = document.getElementById("cbDolphinNotice");
@@ -1644,13 +1780,40 @@
       `;
     }
 
-    document.getElementById("qDownPay").textContent = `${formatNumber(downPay)} 원`;
-    document.getElementById("qCbRate").textContent = isDolphinCbSelected
-      ? `${cbRate.toFixed(1)}% (돌핀 이벤트 적용)`
-      : `${cbRate.toFixed(1)}%`;
-    document.getElementById("qCbAmount").textContent = `+ ${formatNumber(cbAmount)} 원`;
-
+    const s6Rate = latestQuoteData.sealion6Rate || 4.0;
+    const s6CbAmount = latestQuoteData.sealion6CbAmount || 0;
+    const totalCbAmount = latestQuoteData.totalCbAmount !== undefined ? latestQuoteData.totalCbAmount : cbAmount;
     const cardPrincipalSum = principal + downPay;
+
+    const qBlockTitle = document.getElementById("qCashbackBlockTitle");
+    const qCbRateTh = document.getElementById("qCbRateTh");
+    const qSealion6Row = document.getElementById("qSealion6CbRow");
+    const qSealion6Th = document.getElementById("qSealion6CbTh");
+    const qSealion6Val = document.getElementById("qSealion6CbVal");
+    const qCbAmountTh = document.getElementById("qCbAmountTh");
+
+    document.getElementById("qDownPay").textContent = `${formatNumber(downPay)} 원`;
+
+    if (isSealion6PromoSelected) {
+      if (qBlockTitle) qBlockTitle.textContent = "캐시백 혜택(선납금 · 씨라이언 6 프로모션) 및 카드결제 요약";
+      if (qCbRateTh) qCbRateTh.textContent = `선납금 기본 캐시백 (${cbRate.toFixed(1)}%)`;
+      document.getElementById("qCbRate").textContent = `+ ${formatNumber(cbAmount)} 원`;
+      if (qSealion6Row) qSealion6Row.style.display = "";
+      if (qSealion6Th) qSealion6Th.textContent = `씨라이언 6 DM-i FWD 추가 캐시백 (총 결제액 ${s6Rate.toFixed(1)}%)`;
+      if (qSealion6Val) qSealion6Val.textContent = `+ ${formatNumber(s6CbAmount)} 원`;
+      if (qCbAmountTh) qCbAmountTh.textContent = "총 캐시백 혜택 금액";
+      document.getElementById("qCbAmount").textContent = `+ ${formatNumber(totalCbAmount)} 원`;
+    } else {
+      if (qBlockTitle) qBlockTitle.textContent = "선납금액(일시불) 캐시백 및 카드결제 요약";
+      if (qCbRateTh) qCbRateTh.textContent = "캐시백 비율";
+      document.getElementById("qCbRate").textContent = isDolphinCbSelected
+        ? `${cbRate.toFixed(1)}% (돌핀 이벤트 적용)`
+        : `${cbRate.toFixed(1)}%`;
+      if (qSealion6Row) qSealion6Row.style.display = "none";
+      if (qCbAmountTh) qCbAmountTh.textContent = "캐시백금액";
+      document.getElementById("qCbAmount").textContent = `+ ${formatNumber(cbAmount)} 원`;
+    }
+
     document.getElementById("qCardPrincipalSum").textContent = `${formatNumber(cardPrincipalSum)} 원`;
   }
   function applyRateModeToTerms(principal) {
@@ -1681,6 +1844,10 @@
 
     if (isDolphin) {
       document.getElementById("quoteModelSelect").value = "DOLPHIN";
+      if (isSealion6PromoSelected) {
+        isSealion6PromoSelected = false;
+        updateCbUiState();
+      }
     }
     applyRateModeToTerms(getPrincipal());
     recalculateInstallment();
@@ -2001,6 +2168,11 @@
     } else if (data.downPayment >= 0) {
       setDownPay(data.downPayment);
     }
+    if (data.modelId === "SEALION6" && !String(data.trimId || "").toUpperCase().includes("AWD")) {
+      setSealion6Promo(true);
+    } else if (isSealion6PromoSelected) {
+      setSealion6Promo(false);
+    }
   }
 
 
@@ -2212,6 +2384,7 @@
     addRow("월납입금", (r) => r.m);
     addRow("총 할부이자", (r) => r.intr);
     addRow("총납부금액", (r) => r.tot);
+    computeCashbackState();
 
     syncQuoteSheet();
   }
@@ -2242,10 +2415,17 @@
 
   function updateCbUiState() {
     const dolphinBtn = document.getElementById("cbBtnDolphin50");
+    const s6Btn = document.getElementById("cbBtnSealion6");
+    const s6State = document.getElementById("cbBtnSealion6State");
+    const s6Notice = document.getElementById("cbSealion6Notice");
     const badge = document.getElementById("cbBadge");
     const notice = document.getElementById("cbDolphinNotice");
     const highlight = document.getElementById("cashbackHighlight");
     const label = document.getElementById("cbResultLabel");
+
+    if (s6Btn) s6Btn.className = "sealion6-cb-btn" + (isSealion6PromoSelected ? " active" : "");
+    if (s6State) s6State.textContent = isSealion6PromoSelected ? "적용 중" : "미적용";
+    if (s6Notice) s6Notice.className = "cb-promo-notice sealion6-notice" + (isSealion6PromoSelected ? " visible" : "");
 
     if (isDolphinCbSelected) {
       dolphinBtn.className = "quick-cb-btn dolphin-cb-btn active";
@@ -2254,6 +2434,13 @@
       notice.className = "cb-promo-notice visible";
       highlight.className = "cashback-highlight dolphin-cb-highlight";
       label.textContent = "돌핀 5.0% 이벤트 캐시백";
+    } else if (isSealion6PromoSelected) {
+      dolphinBtn.className = "quick-cb-btn dolphin-cb-btn";
+      badge.textContent = "씨라이언6 +4.0% 추가 캐시백";
+      badge.className = "title-tag tag-sealion6";
+      notice.className = "cb-promo-notice";
+      highlight.className = "cashback-highlight sealion6-cb-highlight";
+      label.textContent = "총 캐시백 혜택 (선납금 + 씨라이언6 4.0%)";
     } else {
       dolphinBtn.className = "quick-cb-btn dolphin-cb-btn";
       badge.textContent = "일시불 결제분";
@@ -2265,37 +2452,114 @@
   }
 
   function setCbRate(rate, isDolphin = false) {
+    if (isDolphin) {
+      isSealion6PromoSelected = false;
+      const sel = document.getElementById("quoteModelSelect");
+      if (sel) sel.value = "DOLPHIN";
+    }
     isDolphinCbSelected = isDolphin;
     document.getElementById("cbRateInput").value = rate.toFixed(1);
     updateCbUiState();
     recalculateCashback();
   }
 
+  function setSealion6Promo(enable) {
+    isSealion6PromoSelected = Boolean(enable);
+    if (isSealion6PromoSelected) {
+      if (isDolphinCbSelected) {
+        isDolphinCbSelected = false;
+        const defaultCb = (FINANCE_DATA && FINANCE_DATA.defaults && typeof FINANCE_DATA.defaults.cbRate === "number")
+          ? FINANCE_DATA.defaults.cbRate
+          : 1.0;
+        document.getElementById("cbRateInput").value = Number(defaultCb).toFixed(1);
+      }
+      const sel = document.getElementById("quoteModelSelect");
+      if (sel) sel.value = "SEALION6";
+      if (rateMode === "dolphin") {
+        updateCbUiState();
+        setRateMode("basic");
+        return;
+      }
+    }
+    updateCbUiState();
+    recalculateCashback();
+  }
+
+  function toggleSealion6Promo() {
+    setSealion6Promo(!isSealion6PromoSelected);
+  }
+
+  function onQuoteModelSelectChange(modelVal) {
+    if (modelVal !== "SEALION6" && isSealion6PromoSelected) {
+      isSealion6PromoSelected = false;
+      updateCbUiState();
+      recalculateCashback();
+    }
+    if (modelVal !== "DOLPHIN") {
+      if (isDolphinCbSelected) {
+        isDolphinCbSelected = false;
+        const defaultCb = (FINANCE_DATA && FINANCE_DATA.defaults && typeof FINANCE_DATA.defaults.cbRate === "number")
+          ? FINANCE_DATA.defaults.cbRate
+          : 1.0;
+        document.getElementById("cbRateInput").value = Number(defaultCb).toFixed(1);
+        updateCbUiState();
+        recalculateCashback();
+      }
+      if (rateMode === "dolphin") {
+        setRateMode("basic");
+      }
+    }
+  }
+
   function onCbRateManualInput() {
     const currentVal = parseFloat(document.getElementById("cbRateInput").value);
-    isDolphinCbSelected = Math.abs(currentVal - 5.0) < 0.001;
+    isDolphinCbSelected = !isSealion6PromoSelected && Math.abs(currentVal - 5.0) < 0.001;
     updateCbUiState();
     recalculateCashback();
   }
 
   function resetDownPayment() {
     isDolphinCbSelected = false;
+    isSealion6PromoSelected = false;
     document.getElementById("cbRateInput").value = "1.0";
     updateCbUiState();
     setDownPay(10000000);
   }
 
-  function recalculateCashback() {
+  function computeCashbackState() {
+    const principal = getPrincipal();
     const downPay = getDownPay();
     const cbRate = parseFloat(document.getElementById("cbRateInput").value) || 0;
     const cbAmount = Math.round(downPay * (cbRate / 100));
 
-    document.getElementById("cbAmountResult").textContent = `+ ${formatNumber(cbAmount)} 원`;
+    const s6Rate = getSealion6EventRate();
+    const totalCardPay = principal + downPay;
+    const s6Amount = isSealion6PromoSelected ? Math.round(totalCardPay * (s6Rate / 100)) : 0;
+    const totalCbAmount = cbAmount + s6Amount;
+
+    document.getElementById("cbAmountResult").textContent = `+ ${formatNumber(totalCbAmount)} 원`;
+
+    const subEl = document.getElementById("cbSubBreakdown");
+    if (subEl) {
+      if (isSealion6PromoSelected) {
+        subEl.className = "cb-sub-breakdown visible";
+        subEl.textContent = `선납금 기본(${cbRate.toFixed(1)}%): +${formatNumber(cbAmount)}원 · 씨라이언6 추가(총 결제액 ${formatNumber(totalCardPay)}원의 ${s6Rate.toFixed(1)}%): +${formatNumber(s6Amount)}원`;
+      } else {
+        subEl.className = "cb-sub-breakdown";
+        subEl.textContent = "";
+      }
+    }
 
     latestQuoteData.downPay = downPay;
     latestQuoteData.cbRate = cbRate;
     latestQuoteData.cbAmount = cbAmount;
+    latestQuoteData.sealion6Rate = s6Rate;
+    latestQuoteData.sealion6CbAmount = s6Amount;
+    latestQuoteData.totalCbAmount = totalCbAmount;
+  }
 
+  function recalculateCashback() {
+    computeCashbackState();
     syncQuoteSheet();
   }
 

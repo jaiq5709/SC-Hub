@@ -1188,7 +1188,8 @@
       <a href="models/index.html">모델 안내</a>
       <a href="quote.html" class="active">견적서</a>
       <a href="installment.html">삼성카드</a>
-      <a href="hana-installment.html">하나캐피탈</a>
+      <a href="hana-installment.html">하나할부</a>
+      <a href="hana-lease.html">하나리스</a>
       <a href="charging.html">충전비 계산</a>
     </div>
   </div>
@@ -1623,6 +1624,7 @@
     <div class="bridge-action-bar no-print hide-in-customer">
       <button type="button" class="bridge-btn to-installment" onclick="goToInstallment()">삼성카드 할부 계산 →</button>
       <button type="button" class="bridge-btn to-hana" onclick="goToHanaInstallment()">하나캐피탈 할부 계산 →</button>
+      <button type="button" class="bridge-btn to-hana" style="border-color:#008485; color:#006667; background:#eef8f8;" onclick="goToHanaLease()">하나캐피탈 리스 계산 →</button>
       <button type="button" class="bridge-btn to-charging" onclick="goToCharging()">유지비 계산 →</button>
     </div>
 
@@ -1840,6 +1842,14 @@
       return;
     }
     window.location.href = window.BydStateBridge.buildHanaLink("hana-installment.html", lastHanaSnapshot);
+  }
+
+  function goToHanaLease() {
+    if (!lastHanaSnapshot || !window.BydStateBridge) {
+      window.location.href = "hana-lease.html";
+      return;
+    }
+    window.location.href = window.BydStateBridge.buildHanaLink("hana-lease.html", lastHanaSnapshot);
   }
 
   function goToCharging() {
