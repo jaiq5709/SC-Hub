@@ -1,4 +1,4 @@
-const CACHE_NAME = "byd-hub-v10";
+const CACHE_NAME = "byd-hub-v13";
 const CORE_ASSETS = [
   "./",
   "./index.html",

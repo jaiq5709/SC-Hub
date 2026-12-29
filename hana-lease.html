@@ -1127,7 +1127,7 @@
     <div class="card calc-only">
       <div class="section-title">
         <span>② 운용리스 조건 설정</span>
-        <span style="font-size:11px; color:var(--text-muted); font-weight:600;">보증금+선납금 합산 최대 50%</span>
+        <span id="sumCapHeaderHint" style="font-size:11px; color:var(--primary-dark); font-weight:700;">보증+선납 최대 50% · 잔가+선납+보증 100% 잠금</span>
       </div>
 
       <!-- 작게 정리한 부대비용 & 약정거리 선택 -->
@@ -1159,12 +1159,12 @@
             </div>
           </div>
           <div class="input-box" id="depPctBox">
-            <input type="number" class="num" id="depPctInput" min="0" max="50" step="1" inputmode="decimal" value="0" placeholder="0" oninput="renderAll()" />
+            <input type="number" class="num" id="depPctInput" min="0" max="50" step="1" inputmode="decimal" value="0" placeholder="0" oninput="onDepositInput()" />
             <button type="button" class="input-clear-btn" aria-label="보증금 비율 지우기" onclick="clearDepositInput()">×</button>
             <span class="input-unit">%</span>
           </div>
           <div class="input-box" id="depAmtBox" style="display:none;">
-            <input type="text" class="num" id="depAmtInput" inputmode="numeric" value="0" placeholder="0" oninput="onMoneyInput(this)" />
+            <input type="text" class="num" id="depAmtInput" inputmode="numeric" value="0" placeholder="0" oninput="onDepositMoneyInput(this)" />
             <button type="button" class="input-clear-btn" aria-label="보증금 금액 지우기" onclick="clearDepositInput()">×</button>
             <span class="input-unit">원</span>
           </div>
@@ -1179,38 +1179,42 @@
             </div>
           </div>
           <div class="input-box" id="prePctBox">
-            <input type="number" class="num" id="prePctInput" min="0" max="50" step="1" inputmode="decimal" value="0" placeholder="0" oninput="renderAll()" />
+            <input type="number" class="num" id="prePctInput" min="0" max="50" step="1" inputmode="decimal" value="0" placeholder="0" oninput="onPrepayInput()" />
             <button type="button" class="input-clear-btn" aria-label="선납금 비율 지우기" onclick="clearPrepayInput()">×</button>
             <span class="input-unit">%</span>
           </div>
           <div class="input-box" id="preAmtBox" style="display:none;">
-            <input type="text" class="num" id="preAmtInput" inputmode="numeric" value="0" placeholder="0" oninput="onMoneyInput(this)" />
+            <input type="text" class="num" id="preAmtInput" inputmode="numeric" value="0" placeholder="0" oninput="onPrepayMoneyInput(this)" />
             <button type="button" class="input-clear-btn" aria-label="선납금 금액 지우기" onclick="clearPrepayInput()">×</button>
             <span class="input-unit">원</span>
           </div>
         </div>
       </div>
 
-      <!-- 잔존가치율 (2만km 기준 · 직접 수정 가능) -->
+      <!-- 적용 잔존가치율 (실제 반영 잔가율 직접 수정 + 최소/일반/최대잔가 빠른 선택) -->
       <div class="field" style="padding-top: 6px; border-top: 1px dashed var(--border);">
-        <div class="field-label">
-          <span>기준 잔존가치율 (2만km 기준) <span class="hint" id="rvAppliedHint"></span></span>
-          <button type="button" class="mini-action-btn" onclick="restoreDefaultRv()">잔가율 복원</button>
+        <div class="field-label" style="flex-wrap:wrap; gap:4px;">
+          <span>적용 잔존가치율 <span class="hint" id="rvAppliedHint">(최대잔가 적용 중)</span></span>
+          <div style="display:inline-flex; gap:4px; flex-wrap:wrap;">
+            <button type="button" class="mini-action-btn" onclick="applyRvPreset('min')">최소(30/25/16%)</button>
+            <button type="button" class="mini-action-btn" onclick="applyRvPreset('std')">일반잔가</button>
+            <button type="button" class="mini-action-btn" onclick="restoreDefaultRv()">최대잔가(복원)</button>
+          </div>
         </div>
         <div class="grid-3">
           <div class="input-box" style="height:34px;">
             <span style="font-size:11px; color:var(--text-sub); font-weight:700;">36M</span>
-            <input type="number" class="num" id="rv36Input" step="1" min="10" max="80" inputmode="numeric" value="56" oninput="onManualRvInput()" />
+            <input type="number" class="num" id="rv36Input" step="1" min="10" max="80" inputmode="numeric" value="56" oninput="onManualRvInput(this)" onblur="onManualRvBlur(this, 36)" />
             <span class="input-unit">%</span>
           </div>
           <div class="input-box" style="height:34px;">
             <span style="font-size:11px; color:var(--text-sub); font-weight:700;">48M</span>
-            <input type="number" class="num" id="rv48Input" step="1" min="10" max="80" inputmode="numeric" value="50" oninput="onManualRvInput()" />
+            <input type="number" class="num" id="rv48Input" step="1" min="10" max="80" inputmode="numeric" value="50" oninput="onManualRvInput(this)" onblur="onManualRvBlur(this, 48)" />
             <span class="input-unit">%</span>
           </div>
           <div class="input-box" style="height:34px;">
             <span style="font-size:11px; color:var(--text-sub); font-weight:700;">60M</span>
-            <input type="number" class="num" id="rv60Input" step="1" min="10" max="80" inputmode="numeric" value="44" oninput="onManualRvInput()" />
+            <input type="number" class="num" id="rv60Input" step="1" min="10" max="80" inputmode="numeric" value="44" oninput="onManualRvInput(this)" onblur="onManualRvBlur(this, 60)" />
             <span class="input-unit">%</span>
           </div>
         </div>
@@ -1388,22 +1392,26 @@
   <script src="js/data-loader.js"></script>
   <script>
     const HANA_LEASE_DEFAULT_CFG = (window.BYD_FALLBACK_DATA && window.BYD_FALLBACK_DATA.hanaLease) || {
-      version: "2026.12.28",
+      version: "2026.12.29-v3",
       displayDate: "2026.12 기준",
       rates: {
         irrAnnual: 0.0534,
         depositDiscAnnual: 0.0534,
+        baseAffiliateFeePct: 0.752,
+        highRvStepFeePct: 0.11,
         defaultCommissionPct: 5.0,
         maxCommissionPct: 9.4,
         commissionStepPct: 1.0,
-        maxDepositPrepaySumPct: 50
+        maxDepositPrepaySumPct: 50,
+        maxRvDepPrepayTotalPct: 100
       },
       limits: {
         terms: [36, 48, 60],
         defaultSelectedTerms: [48, 60],
         mileageOptions: [20000, 30000],
         defaultMileage: 20000,
-        rvPenalty30k: 7
+        rvPenalty30k: 7,
+        minRvByTerm: { "36": 30, "48": 25, "60": 16 }
       },
       defaults: {
         includeSideCost: true,
@@ -1427,6 +1435,7 @@
     let prepayUnit = "percent";  // "percent" | "amount"
     let commPct = 5.0;
     let commClampMessage = "";
+    let capClampMessage = "";
     let selectedTerms = [48, 60]; // 최대 2개 기간 선택 비교 (견적서 · 사진 저장 반영)
     let termPickOrder = [48, 60];
 
@@ -1435,6 +1444,7 @@
     let manualTax = false;
     let manualInterestSupport = false;
     let manualRv = false;
+    let rvPresetMode = "max"; // "max" | "std" | "min" | "manual"
 
     function parseNum(v) {
       const cleaned = String(v || "").replace(/[^0-9]/g, "");
@@ -1517,6 +1527,37 @@
       }
     }
 
+    function getKmPenalty() {
+      return mileage === 30000 ? ((LEASE_CFG.limits && Number(LEASE_CFG.limits.rvPenalty30k)) || 7) : 0;
+    }
+
+    function syncRvInputsForPreset(preset) {
+      const obj = getCurrentTrimObj();
+      if (!obj) return;
+      const pen = getKmPenalty();
+      const maxRv20 = obj.rv20 || { "36": 56, "48": 50, "60": 44 };
+      const stdRv20 = obj.stdRv20 || {
+        "36": (Number(maxRv20["36"]) || 56) - 9,
+        "48": (Number(maxRv20["48"]) || 50) - 9,
+        "60": (Number(maxRv20["60"]) || 44) - 9
+      };
+      const minMap = (LEASE_CFG.limits && LEASE_CFG.limits.minRvByTerm) || { "36": 30, "48": 25, "60": 16 };
+
+      if (preset === "min") {
+        document.getElementById("rv36Input").value = Number(minMap["36"]) || 30;
+        document.getElementById("rv48Input").value = Number(minMap["48"]) || 25;
+        document.getElementById("rv60Input").value = Number(minMap["60"]) || 16;
+      } else if (preset === "std") {
+        document.getElementById("rv36Input").value = Math.max(Number(minMap["36"]) || 10, (Number(stdRv20["36"]) || 47) - pen);
+        document.getElementById("rv48Input").value = Math.max(Number(minMap["48"]) || 10, (Number(stdRv20["48"]) || 41) - pen);
+        document.getElementById("rv60Input").value = Math.max(Number(minMap["60"]) || 10, (Number(stdRv20["60"]) || 35) - pen);
+      } else {
+        document.getElementById("rv36Input").value = (Number(maxRv20["36"]) || 56) - pen;
+        document.getElementById("rv48Input").value = (Number(maxRv20["48"]) || 50) - pen;
+        document.getElementById("rv60Input").value = (Number(maxRv20["60"]) || 44) - pen;
+      }
+    }
+
     function applyTrimDefaults() {
       const obj = getCurrentTrimObj();
       if (!obj) return;
@@ -1525,16 +1566,13 @@
       manualTax = false;
       manualInterestSupport = false;
       manualRv = false;
+      rvPresetMode = "max";
 
       document.getElementById("basePriceInput").value = fmt(obj.price);
       document.getElementById("ecoDiscountInput").value = fmt(obj.ecoDiscount || 0);
       document.getElementById("interestSupportInput").value = fmt(obj.interestSupport || 0);
 
-      const rv = obj.rv20 || { "36": 56, "48": 50, "60": 44 };
-      document.getElementById("rv36Input").value = rv["36"] || 56;
-      document.getElementById("rv48Input").value = rv["48"] || 50;
-      document.getElementById("rv60Input").value = rv["60"] || 44;
-
+      syncRvInputsForPreset("max");
       populateColors();
     }
 
@@ -1575,19 +1613,42 @@
       renderAll();
     }
 
-    function restoreDefaultRv() {
-      const obj = getCurrentTrimObj();
-      if (!obj || !obj.rv20) return;
+    function applyRvPreset(preset) {
       manualRv = false;
-      document.getElementById("rv36Input").value = obj.rv20["36"] || 56;
-      document.getElementById("rv48Input").value = obj.rv20["48"] || 50;
-      document.getElementById("rv60Input").value = obj.rv20["60"] || 44;
+      rvPresetMode = (preset === "min" || preset === "std") ? preset : "max";
+      syncRvInputsForPreset(rvPresetMode);
       renderAll();
     }
 
-    function onManualRvInput() {
+    function restoreDefaultRv() {
+      applyRvPreset("max");
+    }
+
+    function onManualRvInput(el) {
+      if (el) {
+        const maxRvCfg = (LEASE_CFG.limits && Number(LEASE_CFG.limits.rvMaxPct)) || 80;
+        const v = parseFloat(el.value);
+        if (isFinite(v) && v > maxRvCfg) {
+          el.value = String(maxRvCfg);
+        }
+      }
       manualRv = true;
-      renderAll();
+      rvPresetMode = "manual";
+      renderAll("rv");
+    }
+
+    function onManualRvBlur(el, term) {
+      if (!el) return;
+      const minRvCfg = (LEASE_CFG.limits && Number(LEASE_CFG.limits.rvMinPct)) || 10;
+      const maxRvCfg = (LEASE_CFG.limits && Number(LEASE_CFG.limits.rvMaxPct)) || 80;
+      const obj = getCurrentTrimObj();
+      const fallback = (obj && obj.rv20 && Number(obj.rv20[String(term)]))
+        ? Math.max(minRvCfg, Number(obj.rv20[String(term)]) - getKmPenalty())
+        : minRvCfg;
+      const raw = parseFloat(el.value);
+      const clamped = !isFinite(raw) ? fallback : Math.max(minRvCfg, Math.min(maxRvCfg, raw));
+      el.value = String(Math.round(clamped * 10) / 10);
+      renderAll("rv");
     }
 
     function setManualInterestSupport(val) {
@@ -1607,6 +1668,9 @@
       mileage = Number(km) === 30000 ? 30000 : 20000;
       document.getElementById("btnKm20").classList.toggle("active", mileage === 20000);
       document.getElementById("btnKm30").classList.toggle("active", mileage === 30000);
+      if (!manualRv && (rvPresetMode === "max" || rvPresetMode === "std")) {
+        syncRvInputsForPreset(rvPresetMode);
+      }
       renderAll();
     }
 
@@ -1638,7 +1702,23 @@
     function clearDepositInput() {
       document.getElementById("depPctInput").value = "0";
       document.getElementById("depAmtInput").value = "0";
-      renderAll();
+      capClampMessage = "";
+      renderAll("deposit");
+    }
+
+    function onDepositInput() {
+      const el = document.getElementById("depPctInput");
+      const raw = parseFloat(el.value);
+      if (isFinite(raw) && raw < 0) el.value = "0";
+      capClampMessage = "";
+      renderAll("deposit");
+    }
+
+    function onDepositMoneyInput(el) {
+      const val = parseNum(el.value);
+      el.value = val > 0 ? fmt(val) : "0";
+      capClampMessage = "";
+      renderAll("deposit");
     }
 
     function setPrepayUnit(unit) {
@@ -1663,7 +1743,136 @@
     function clearPrepayInput() {
       document.getElementById("prePctInput").value = "0";
       document.getElementById("preAmtInput").value = "0";
-      renderAll();
+      capClampMessage = "";
+      renderAll("prepay");
+    }
+
+    function onPrepayInput() {
+      const el = document.getElementById("prePctInput");
+      const raw = parseFloat(el.value);
+      if (isFinite(raw) && raw < 0) el.value = "0";
+      capClampMessage = "";
+      renderAll("prepay");
+    }
+
+    function onPrepayMoneyInput(el) {
+      const val = parseNum(el.value);
+      el.value = val > 0 ? fmt(val) : "0";
+      capClampMessage = "";
+      renderAll("prepay");
+    }
+
+    function setDepositValueByCap(finalCar, targetPct, targetAmt) {
+      if (depositUnit === "amount") {
+        document.getElementById("depAmtInput").value = targetAmt > 0 ? fmt(targetAmt) : "0";
+        const eqPct = finalCar > 0 ? Math.floor(((targetAmt / finalCar) * 1000) + 1e-6) / 10 : 0;
+        document.getElementById("depPctInput").value = String(eqPct);
+      } else {
+        const cleanPct = Math.max(0, Math.floor((targetPct * 10) + 1e-6) / 10);
+        document.getElementById("depPctInput").value = String(cleanPct);
+        document.getElementById("depAmtInput").value = fmt(Math.round(finalCar * (cleanPct / 100)));
+      }
+    }
+
+    function setPrepayValueByCap(finalCar, targetPct, targetAmt) {
+      if (prepayUnit === "amount") {
+        document.getElementById("preAmtInput").value = targetAmt > 0 ? fmt(targetAmt) : "0";
+        const eqPct = finalCar > 0 ? Math.floor(((targetAmt / finalCar) * 1000) + 1e-6) / 10 : 0;
+        document.getElementById("prePctInput").value = String(eqPct);
+      } else {
+        const cleanPct = Math.max(0, Math.floor((targetPct * 10) + 1e-6) / 10);
+        document.getElementById("prePctInput").value = String(cleanPct);
+        document.getElementById("preAmtInput").value = fmt(Math.round(finalCar * (cleanPct / 100)));
+      }
+    }
+
+    /**
+     * 핵심 잠금 규칙:
+     * 1) 잔존가치(잔가율)는 사용자가 직접 낮추지 않는 한 절대 자동으로 깎지 않음
+     * 2) 선택된 기간 중 최대 잔존가치율(maxSelRvPct)을 기준으로
+     *    - 보증금 + 선납금 <= 50%
+     *    - 잔존가치 + 선납금 + 보증금 <= 100% (비율 및 최종 차량가 금액 동시 만족)
+     *    를 초과할 수 없도록 보증금·선납금 입력값을 즉시 상한으로 잠금
+     */
+    function enforceDepositPrepayHardLock(finalCar, appliedRvMap, editSource) {
+      capClampMessage = "";
+      const maxDepPreSumPct = (LEASE_CFG.rates && Number(LEASE_CFG.rates.maxDepositPrepaySumPct)) || 50;
+      const maxTotalPct = (LEASE_CFG.rates && Number(LEASE_CFG.rates.maxRvDepPrepayTotalPct)) || 100;
+
+      let maxSelRvPct = 0;
+      let maxSelTerm = selectedTerms[0] || 48;
+      selectedTerms.forEach((m) => {
+        const rv = Number(appliedRvMap[m]) || 0;
+        if (rv > maxSelRvPct) {
+          maxSelRvPct = rv;
+          maxSelTerm = m;
+        }
+      });
+
+      const rvHeadroomPct = Math.max(0, Math.round((maxTotalPct - maxSelRvPct) * 100) / 100);
+      const effectiveCapPct = Math.min(maxDepPreSumPct, rvHeadroomPct);
+      const effectiveCapAmt = finalCar > 0 ? Math.floor((finalCar * effectiveCapPct) / 100 + 1e-6) : 0;
+      const limitedByRv = rvHeadroomPct < maxDepPreSumPct - 1e-6;
+
+      let depInfo = getDepositInfo(finalCar);
+      let preInfo = getPrepayInfo(finalCar);
+
+      const overPct = (depInfo.pct + preInfo.pct) > (effectiveCapPct + 1e-4);
+      const overAmt = finalCar > 0 && (depInfo.amt + preInfo.amt) > effectiveCapAmt;
+
+      if (overPct || overAmt) {
+        if (editSource === "deposit") {
+          const remAmt = Math.max(0, effectiveCapAmt - preInfo.amt);
+          const remPct = Math.max(0, Math.floor(((effectiveCapPct - preInfo.pct) * 10) + 1e-6) / 10);
+          setDepositValueByCap(finalCar, remPct, remAmt);
+          depInfo = getDepositInfo(finalCar);
+          const shownLim = depositUnit === "percent" ? `${depInfo.pct}% (${fmt(depInfo.amt)}원)` : `${fmt(depInfo.amt)}원 (${depInfo.pct.toFixed(1)}%)`;
+          capClampMessage = limitedByRv
+            ? `${maxSelTerm}개월 잔존가치(${maxSelRvPct}%) 고정 기준, 잔가+선납+보증 총합 100% 한도로 보증금이 최대 ${shownLim}로 잠겼습니다. (추가 설정 시 잔존가치율을 먼저 낮춰주세요)`
+            : `보증금+선납금 합산 ${maxDepPreSumPct}% 한도로 보증금이 최대 ${shownLim}로 잠겼습니다.`;
+        } else if (editSource === "prepay") {
+          const remAmt = Math.max(0, effectiveCapAmt - depInfo.amt);
+          const remPct = Math.max(0, Math.floor(((effectiveCapPct - depInfo.pct) * 10) + 1e-6) / 10);
+          setPrepayValueByCap(finalCar, remPct, remAmt);
+          preInfo = getPrepayInfo(finalCar);
+          const shownLim = prepayUnit === "percent" ? `${preInfo.pct}% (${fmt(preInfo.amt)}원)` : `${fmt(preInfo.amt)}원 (${preInfo.pct.toFixed(1)}%)`;
+          capClampMessage = limitedByRv
+            ? `${maxSelTerm}개월 잔존가치(${maxSelRvPct}%) 고정 기준, 잔가+선납+보증 총합 100% 한도로 선납금이 최대 ${shownLim}로 잠겼습니다. (추가 설정 시 잔존가치율을 먼저 낮춰주세요)`
+            : `보증금+선납금 합산 ${maxDepPreSumPct}% 한도로 선납금이 최대 ${shownLim}로 잠겼습니다.`;
+        } else {
+          // 기간/차종/약정거리/잔가 변경 시: 잔가는 절대 깎지 않고 선납금 → 보증금 순으로 상한 내 잠금
+          const remForPreAmt = Math.max(0, effectiveCapAmt - depInfo.amt);
+          const remForPrePct = Math.max(0, Math.floor(((effectiveCapPct - depInfo.pct) * 10) + 1e-6) / 10);
+          if (preInfo.amt > remForPreAmt || preInfo.pct > remForPrePct + 1e-4) {
+            setPrepayValueByCap(finalCar, remForPrePct, remForPreAmt);
+            preInfo = getPrepayInfo(finalCar);
+          }
+          if (depInfo.amt + preInfo.amt > effectiveCapAmt || depInfo.pct + preInfo.pct > effectiveCapPct + 1e-4) {
+            const remForDepAmt = Math.max(0, effectiveCapAmt - preInfo.amt);
+            const remForDepPct = Math.max(0, Math.floor(((effectiveCapPct - preInfo.pct) * 10) + 1e-6) / 10);
+            setDepositValueByCap(finalCar, remForDepPct, remForDepAmt);
+            depInfo = getDepositInfo(finalCar);
+          }
+          capClampMessage = limitedByRv
+            ? `${maxSelTerm}개월 잔존가치(${maxSelRvPct}%) 유지 기준, 잔가+선납+보증 총합 100% 한도에 맞춰 보증+선납 합계가 최대 ${effectiveCapPct}%(${fmt(effectiveCapAmt)}원) 이내로 잠겼습니다.`
+            : `보증금+선납금 합산 ${maxDepPreSumPct}% 한도에 맞춰 자동 잠겼습니다.`;
+        }
+      }
+
+      // 비율 입력 스피너(max 속성)도 잔여 한도에 맞춰 실시간 동기화
+      const maxDepAttr = Math.max(0, Math.floor(((effectiveCapPct - preInfo.pct) * 10) + 1e-6) / 10);
+      const maxPreAttr = Math.max(0, Math.floor(((effectiveCapPct - depInfo.pct) * 10) + 1e-6) / 10);
+      document.getElementById("depPctInput").max = String(maxDepAttr);
+      document.getElementById("prePctInput").max = String(maxPreAttr);
+
+      const headerHintEl = document.getElementById("sumCapHeaderHint");
+      if (headerHintEl) {
+        headerHintEl.textContent = limitedByRv
+          ? `잔가(${maxSelRvPct}%)+선납+보증 100% 잠금 → 보증+선납 최대 ${effectiveCapPct}%`
+          : `보증+선납 최대 ${maxDepPreSumPct}% · 잔가+선납+보증 100% 잠금`;
+      }
+
+      return { depInfo, preInfo, maxSelRvPct, maxSelTerm, effectiveCapPct, effectiveCapAmt };
     }
 
     function getDepositInfo(finalCar) {
@@ -1733,6 +1942,7 @@
     function resetCommission() {
       commPct = getDefaultComm();
       commClampMessage = "";
+      capClampMessage = "";
       document.getElementById("commInput").value = commPct.toFixed(1);
       renderAll();
     }
@@ -1778,8 +1988,8 @@
       const limit = Number(taxCfg.reductionLimit) || 1400000;
       const supply = finalCarPrice / vatDiv;
 
-      const reg5 = Math.floor((supply * regRate) / 10) * 10;
-      const acq2 = Math.floor((supply * acqRate) / 10) * 10;
+      const reg5 = Math.floor((supply * regRate + 1e-6) / 10) * 10;
+      const acq2 = Math.floor((supply * acqRate + 1e-6) / 10) * 10;
       const rawTax = reg5 + acq2;
 
       if (!trimObj || trimObj.isPhev || trimObj.noEvTaxReduction) {
@@ -1795,17 +2005,40 @@
     }
 
     function computeLeaseTermResult(months, ctx) {
-      const { finalCar, acqTotal, depositAmt, prepayAmt, interestSupport, sideCostInit, rvPct, baseFeePct } = ctx;
-      const irr = (LEASE_CFG.rates && Number(LEASE_CFG.rates.irrAnnual)) || 0.0534;
-      const depRate = (LEASE_CFG.rates && Number(LEASE_CFG.rates.depositDiscAnnual)) || irr;
+      const {
+        finalCar,
+        acqTotal,
+        depositAmt,
+        prepayAmt,
+        interestSupport,
+        sideCostInit,
+        rvPct,
+        stdRvPct
+      } = ctx;
+      const ratesCfg = LEASE_CFG.rates || {};
+      const irr = Number(ratesCfg.irrAnnual) || 0.0534;
+      const depRate = Number(ratesCfg.depositDiscAnnual) || irr;
+      const baseAffiliateFeePct = (typeof ratesCfg.baseAffiliateFeePct === "number")
+        ? ratesCfg.baseAffiliateFeePct
+        : 0.752;
+      const highRvStepFeePct = (typeof ratesCfg.highRvStepFeePct === "number")
+        ? ratesCfg.highRvStepFeePct
+        : 0.11;
       const r = irr / 12;
 
-      // 잔존가치 (최종 차량가 × 잔가율, 1,000원 미만 절사)
-      const rvAmt = Math.floor((finalCar * (rvPct / 100)) / 1000) * 1000;
+      // 잔존가치 (최종 차량가 × 적용 잔가율, 부동소수점 IEEE-754 오차 방지 후 1,000원 미만 절사)
+      const rvRawWon = (finalCar * Math.round(rvPct * 100)) / 10000;
+      const rvAmt = Math.floor((rvRawWon + 1e-6) / 1000) * 1000;
 
-      // 유효 원금 = 취득원가 × (1 + (영업사원 커미션% + 차종별 기본/잔가보장 수수료%)) - 이자지원금
-      const totalFeeFactor = 1 + (Math.max(0, commPct) + Math.max(0, baseFeePct)) / 100;
-      const pvEff = Math.max(0, acqTotal * totalFeeFactor - interestSupport);
+      // 하나캐피탈 수수료 2원 구조 (공식 견적서 15종 42개 구간 역산 검증):
+      // 1) 기본 제휴수수료: 취득원가의 0.752% (최소잔가 30/25/16% 포함 전 구간 공통)
+      // 2) 고잔가(잔가보장) 수수료: 일반잔가(stdRvPct) 초과 +1%p당 최종 차량가의 0.11%(0.10%+VAT)
+      const extraRvPts = Math.max(0, rvPct - stdRvPct);
+      const highRvFeeAmt = finalCar * ((extraRvPts * highRvStepFeePct) / 100);
+
+      // 유효 원금 = 취득원가 × (1 + (영업사원 커미션% + 기본 제휴수수료%)/100) + 고잔가 수수료 - 이자지원금
+      const acqFeeFactor = 1 + (Math.max(0, commPct) + Math.max(0, baseAffiliateFeePct)) / 100;
+      const pvEff = Math.max(0, acqTotal * acqFeeFactor + highRvFeeAmt - interestSupport);
 
       // 무보증·무선납 기준 원 리스료
       const rawZero = excelPmt(r, months, -pvEff, rvAmt);
@@ -1846,7 +2079,7 @@
       };
     }
 
-    function renderAll() {
+    function renderAll(editSource) {
       const trimObj = getCurrentTrimObj();
       const basePrice = parseNum(document.getElementById("basePriceInput").value);
       const ecoDisc = parseNum(document.getElementById("ecoDiscountInput").value);
@@ -1879,26 +2112,35 @@
       document.getElementById("delivModeTag").textContent = includeSideCost ? "(포함)" : "(고객별도)";
       document.getElementById("stripAcqTotal").textContent = `${fmt(acqTotal)} 원`;
 
-      // 보증금 · 선납금 계산 및 변환 힌트
-      const depInfo = getDepositInfo(finalCar);
-      const preInfo = getPrepayInfo(finalCar);
+      // 적용 잔존가치율 먼저 확정 (잔가는 사용자가 의도적으로 수정하지 않는 한 절대 자동 차감 안 함)
+      const kmPenalty = getKmPenalty();
+      const minRvCfg = (LEASE_CFG.limits && Number(LEASE_CFG.limits.rvMinPct)) || 10;
+      const maxRvCfg = (LEASE_CFG.limits && Number(LEASE_CFG.limits.rvMaxPct)) || 80;
+      const defaultTrimRv20 = (trimObj && trimObj.rv20) || { "36": 56, "48": 50, "60": 44 };
+      const appliedRvMap = {
+        36: Math.max(minRvCfg, Math.min(maxRvCfg, parseFloat(document.getElementById("rv36Input").value) || ((Number(defaultTrimRv20["36"]) || 56) - kmPenalty))),
+        48: Math.max(minRvCfg, Math.min(maxRvCfg, parseFloat(document.getElementById("rv48Input").value) || ((Number(defaultTrimRv20["48"]) || 50) - kmPenalty))),
+        60: Math.max(minRvCfg, Math.min(maxRvCfg, parseFloat(document.getElementById("rv60Input").value) || ((Number(defaultTrimRv20["60"]) || 44) - kmPenalty)))
+      };
+      const modeLabelMap = {
+        max: `(최대잔가 · ${(mileage / 10000)}만km 기준)`,
+        std: `(일반잔가 · 고잔가수수료 0%)`,
+        min: `(최소잔가 30/25/16% · 고잔가수수료 0%)`,
+        manual: `(직접 수정됨 · 우측 '최대잔가'로 복원 가능)`
+      };
+      document.getElementById("rvAppliedHint").textContent = modeLabelMap[rvPresetMode] || "";
+
+      // 잔가+선납+보증 <= 100% 및 보증+선납 <= 50% 강제 잠금 (잔가 고정, 보증/선납만 상한 잠금)
+      const lockRes = enforceDepositPrepayHardLock(finalCar, appliedRvMap, editSource || "other");
+      const depInfo = lockRes.depInfo;
+      const preInfo = lockRes.preInfo;
+
       document.getElementById("depConvertedHint").textContent = depositUnit === "percent"
         ? `(${fmt(depInfo.amt)} 원)`
         : `(${depInfo.pct.toFixed(1)}%)`;
       document.getElementById("preConvertedHint").textContent = prepayUnit === "percent"
         ? `(${fmt(preInfo.amt)} 원)`
         : `(${preInfo.pct.toFixed(1)}%)`;
-
-      // 잔존가치율 및 약정거리 패널티
-      const kmPenalty = mileage === 30000 ? ((LEASE_CFG.limits && Number(LEASE_CFG.limits.rvPenalty30k)) || 7) : 0;
-      const rv20Map = {
-        36: Math.max(10, Math.min(80, parseFloat(document.getElementById("rv36Input").value) || 56)),
-        48: Math.max(10, Math.min(80, parseFloat(document.getElementById("rv48Input").value) || 50)),
-        60: Math.max(10, Math.min(80, parseFloat(document.getElementById("rv60Input").value) || 44))
-      };
-      document.getElementById("rvAppliedHint").textContent = kmPenalty > 0
-        ? `→ 3만km 적용 잔가: ${rv20Map[36] - kmPenalty}% / ${rv20Map[48] - kmPenalty}% / ${rv20Map[60] - kmPenalty}%`
-        : "";
 
       // 이자지원금 가이드라인 표시
       const subRules = LEASE_CFG.interestSubsidyRules || {};
@@ -1948,19 +2190,11 @@
         commNote.textContent = "";
       }
 
-      // 검증 배너 (보증금 + 선납금 합계 50% 한도)
-      const maxSumPct = (LEASE_CFG.rates && Number(LEASE_CFG.rates.maxDepositPrepaySumPct)) || 50;
-      const sumAmt = depInfo.amt + preInfo.amt;
-      const maxSumAmt = Math.round(finalCar * (maxSumPct / 100));
-      const issues = [];
-      if (finalCar > 0 && sumAmt > maxSumAmt + 100) {
-        const sumPctNow = ((sumAmt / finalCar) * 100).toFixed(1);
-        issues.push(`보증금+선납금 합계(${fmt(sumAmt)}원, ${sumPctNow}%)가 최종 차량가의 ${maxSumPct}% 한도(${fmt(maxSumAmt)}원)를 초과했습니다.`);
-      }
+      // 안내 / 잠금 알림 배너
       const banner = document.getElementById("validationBanner");
-      if (issues.length > 0) {
+      if (capClampMessage) {
         banner.className = "alert-banner visible is-error";
-        banner.innerHTML = issues.map((m) => `• ${m}`).join("<br/>");
+        banner.textContent = `※ ${capClampMessage}`;
       } else if (trimObj && trimObj.promoNote) {
         banner.className = "alert-banner visible is-info";
         banner.textContent = `※ ${trimObj.promoNote}`;
@@ -1971,11 +2205,18 @@
 
       // 36 · 48 · 60개월 산출
       const allTerms = (LEASE_CFG.limits && LEASE_CFG.limits.terms) || [36, 48, 60];
-      const baseFeePct = (trimObj && typeof trimObj.baseFeePct === "number") ? trimObj.baseFeePct : 1.65;
+      const maxTotalPctCfg = (LEASE_CFG.rates && Number(LEASE_CFG.rates.maxRvDepPrepayTotalPct)) || 100;
+      const defaultTrimStdRv20 = (trimObj && trimObj.stdRv20) || {
+        "36": (Number(defaultTrimRv20["36"]) || 56) - 9,
+        "48": (Number(defaultTrimRv20["48"]) || 50) - 9,
+        "60": (Number(defaultTrimRv20["60"]) || 44) - 9
+      };
       const resultsMap = {};
       allTerms.forEach((m) => {
-        const rvPct = Math.max(10, rv20Map[m] - kmPenalty);
-        resultsMap[m] = computeLeaseTermResult(m, {
+        const rvPct = appliedRvMap[m];
+        const stdRv20ForTerm = Number(defaultTrimStdRv20[String(m)]) || ((Number(defaultTrimRv20[String(m)]) || 56) - 9);
+        const stdRvPct = Math.max(10, stdRv20ForTerm - kmPenalty);
+        const res = computeLeaseTermResult(m, {
           finalCar,
           acqTotal,
           depositAmt: depInfo.amt,
@@ -1983,13 +2224,17 @@
           interestSupport,
           sideCostInit,
           rvPct,
-          baseFeePct
+          stdRvPct
         });
+        res.totalThreePct = rvPct + depInfo.pct + preInfo.pct;
+        res.isOverTotal100 = (res.totalThreePct > maxTotalPctCfg + 1e-4) ||
+          (finalCar > 0 && (res.rvAmt + depInfo.amt + preInfo.amt) > finalCar + 1);
+        resultsMap[m] = res;
       });
 
       document.getElementById("selectedTermsText").textContent = selectedTerms.map((m) => `${m}개월`).join(" vs ");
 
-      // ③ 영업사원용 3기간 전체 미리보기 테이블
+      // ③ 영업사원용 3기간 전체 미리보기 테이블 (미선택 기간이 100% 초과 시 잔가를 깎지 않고 '100% 초과 불가' 표시)
       document.getElementById("compareHeadRow").innerHTML =
         `<th>구분</th>` + allTerms.map((m) =>
           `<th class="${selectedTerms.includes(m) ? "col-selected" : ""}" onclick="toggleTerm(${m})">${m}개월</th>`
@@ -2001,15 +2246,15 @@
         </tr>
         <tr>
           <td>① 매회 리스료</td>
-          ${allTerms.map((m) => `<td class="${selectedTerms.includes(m) ? "col-selected" : ""}">${fmt(resultsMap[m].pmt1)}원</td>`).join("")}
+          ${allTerms.map((m) => `<td class="${selectedTerms.includes(m) ? "col-selected" : ""}">${resultsMap[m].isOverTotal100 ? `<span style="color:var(--err-text); font-size:11px; font-weight:700;">100% 초과 불가</span>` : `${fmt(resultsMap[m].pmt1)}원`}</td>`).join("")}
         </tr>
         <tr>
           <td><strong>납입 리스료</strong></td>
-          ${allTerms.map((m) => `<td class="${selectedTerms.includes(m) ? "col-selected" : ""}"><strong>${fmt(resultsMap[m].finalPmt)}원</strong></td>`).join("")}
+          ${allTerms.map((m) => `<td class="${selectedTerms.includes(m) ? "col-selected" : ""}">${resultsMap[m].isOverTotal100 ? `<strong style="color:var(--err-text); font-size:11px;">총합 ${resultsMap[m].totalThreePct.toFixed(1)}% 불가</strong>` : `<strong>${fmt(resultsMap[m].finalPmt)}원</strong>`}</td>`).join("")}
         </tr>
         <tr>
           <td>초기납입금</td>
-          ${allTerms.map((m) => `<td class="${selectedTerms.includes(m) ? "col-selected" : ""}">${fmt(resultsMap[m].initTotal)}원</td>`).join("")}
+          ${allTerms.map((m) => `<td class="${selectedTerms.includes(m) ? "col-selected" : ""}">${resultsMap[m].isOverTotal100 ? `-` : `${fmt(resultsMap[m].initTotal)}원`}</td>`).join("")}
         </tr>
       `;
 
@@ -2180,6 +2425,7 @@
       prepayUnit = "percent";
       commPct = getDefaultComm();
       commClampMessage = "";
+      capClampMessage = "";
       const defTerms = (LEASE_CFG.limits && Array.isArray(LEASE_CFG.limits.defaultSelectedTerms))
         ? LEASE_CFG.limits.defaultSelectedTerms.slice(0, 2)
         : [48, 60];
@@ -2254,7 +2500,10 @@
 
       if (data.source === "quote") {
         document.getElementById("quoteCustomerInput").value = data.customerName || "VIP 고객님";
-        if (data.basePrice > 0) {
+        const isTrimExactMatch = !data.trimId || !matched ||
+          String(matched.vehicleTrimKey || "").replace(/\s+/g, "").toLowerCase() === String(data.trimId).replace(/\s+/g, "").toLowerCase() ||
+          String(matched.trim || "").replace(/\s+/g, "").toLowerCase() === String(data.trimId).replace(/\s+/g, "").toLowerCase();
+        if (data.basePrice > 0 && isTrimExactMatch) {
           manualBasePrice = true;
           document.getElementById("basePriceInput").value = fmt(data.basePrice);
         }
@@ -2295,7 +2544,7 @@
         const [vRes, leaseRes, hanaFinRes] = await Promise.all([
           window.BydDataLoader.loadAll({ basePath: "./data", forceRefresh: !!forceRefresh }),
           window.BydDataLoader.loadExtraJson
-            ? window.BydDataLoader.loadExtraJson("hana-lease.json", "byd_hana_lease_cache_v1", "hanaLease", { basePath: "./data", forceRefresh: !!forceRefresh })
+            ? window.BydDataLoader.loadExtraJson("hana-lease.json", "byd_hana_lease_cache_v4", "hanaLease", { basePath: "./data", forceRefresh: !!forceRefresh })
             : Promise.resolve({ ok: false }),
           window.BydDataLoader.loadExtraJson
             ? window.BydDataLoader.loadExtraJson("hana-finance.json", "byd_hana_fin_cache_v1", "hanaFinance", { basePath: "./data", forceRefresh: !!forceRefresh })
@@ -2360,6 +2609,7 @@
               if (!manualBasePrice) document.getElementById("basePriceInput").value = fmt(curTrim.price);
               if (!manualEcoDiscount) document.getElementById("ecoDiscountInput").value = fmt(curTrim.ecoDiscount || 0);
               if (!manualInterestSupport) document.getElementById("interestSupportInput").value = fmt(curTrim.interestSupport || 0);
+              if (!manualRv) syncRvInputsForPreset(rvPresetMode);
             }
             renderDocumentsAndNotices();
             loadSalesProfile();
