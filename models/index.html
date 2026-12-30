@@ -6,6 +6,9 @@
   <meta name="color-scheme" content="light" />
   <title>BYD 전체 모델 안내</title>
   <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/leaflet.css" />
+  <!-- 오프라인 사진 저장용 로컬 html2canvas 라이브러리 -->
+  <script src="../lib/html2canvas.min.js"></script>
 </head>
 <body class="page-hub">
   <header>
@@ -205,12 +208,415 @@
         </div>
       </div>
     </section>
+
+    <hr class="leaflet-section-divider no-print" />
+
+    <!-- 하단 2026 BYD 판매 라인업 A4 세로 리플렛 (프린트 / 사진 저장) -->
+    <section id="leafletSection" class="leaflet-hub-section" aria-label="BYD 판매 라인업 리플렛">
+      <div class="leaflet-hub-head no-print">
+        <div>
+          <p class="eyebrow">LINEUP LEAFLET · A4 PORTRAIT</p>
+          <h2>2026 BYD 판매 라인업 리플렛</h2>
+          <p class="sub">전 차종 핵심 제원·가격·보증 안내를 A4 세로 1장으로 바로 인쇄하거나 사진으로 저장할 수 있습니다.</p>
+        </div>
+        <div class="leaflet-action-bar">
+          <button type="button" class="leaflet-action-btn" id="leafletPrintBtn" onclick="printLineupLeaflet()">프린트 / PDF</button>
+          <button type="button" class="leaflet-action-btn primary" id="leafletSaveImgBtn" onclick="saveLineupLeafletAsImage()">사진 저장</button>
+        </div>
+      </div>
+      <p class="leaflet-preview-hint no-print">
+        ※ 내 명함 설정에 저장된 담당자 정보가 하단 연락처 영역에 자동 반영됩니다. (인쇄 설정: A4 세로 / 배율 100% / 배경 그래픽 켜기)
+      </p>
+
+      <div class="leaflet-preview-viewport" id="leafletPreviewViewport">
+        <div class="leaflet-scale-box" id="leafletScaleBox">
+          <div class="byd-leaflet-sheet" id="lineupLeafletSheet">
+            <!-- 1. Header -->
+            <div class="lf-header">
+              <div class="lf-brand-group">
+                <div class="lf-byd-logo">
+                  <div class="lf-byd-wordmark">BYD</div>
+                  <div class="lf-byd-sub">BUILD YOUR DREAMS</div>
+                </div>
+                <div class="lf-title-block">
+                  <h3>2026 BYD 코리아 판매 라인업 안내</h3>
+                  <p>순수 전기차(EV) 4종 · 슈퍼 하이브리드(DM-i PHEV) 1종</p>
+                </div>
+              </div>
+              <div class="lf-header-badges">
+                <div class="lf-h-badge">
+                  <div class="val">세계 1위</div>
+                  <div class="lbl">NEV 판매</div>
+                </div>
+                <div class="lf-h-badge">
+                  <div class="val">수입사 4위</div>
+                  <div class="lbl">14,521대</div>
+                </div>
+                <div class="lf-h-badge">
+                  <div class="val">전 차종 ★5</div>
+                  <div class="lbl">Euro NCAP</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Five Horizontal Vehicle Cards -->
+            <div class="lf-cards-stack">
+              <!-- ① DOLPHIN -->
+              <article class="lf-row-card">
+                <div class="lf-rc-photo">
+                  <img src="../assets/dolphin.webp" alt="BYD DOLPHIN" />
+                  <span class="lf-pt-pill">EV</span>
+                  <div class="lf-ncap-tag">Euro NCAP <span class="stars">★★★★★</span></div>
+                </div>
+                <div class="lf-rc-info">
+                  <div>
+                    <div class="lf-seg-tag">소형 전기 해치백</div>
+                    <div class="lf-m-title"><h4>DOLPHIN</h4><span>돌핀</span></div>
+                  </div>
+                  <div class="lf-trim-table">
+                    <div class="lf-trim-row"><span class="tn">Standard</span><span class="tp">2,450만원</span></div>
+                    <div class="lf-trim-row"><span class="tn">Active</span><span class="tp">2,920만원</span></div>
+                  </div>
+                  <div class="lf-safety-mini">안전: <strong>성인 89% · 어린이 87%</strong></div>
+                </div>
+                <div class="lf-rc-specs">
+                  <div class="lf-kpi-grid">
+                    <div class="lf-kpi"><div class="kl">1회 충전 주행</div><div class="kv">307/354km</div><div class="ks">Std / Active</div></div>
+                    <div class="lf-kpi"><div class="kl">배터리 (LFP)</div><div class="kv">49.9/60.5</div><div class="ks">kWh · Blade</div></div>
+                    <div class="lf-kpi"><div class="kl">복합 전비</div><div class="kv">5.5 / 5.1</div><div class="ks">km/kWh</div></div>
+                    <div class="lf-kpi"><div class="kl">최고 출력</div><div class="kv">95/204ps</div><div class="ks">70/150kW</div></div>
+                  </div>
+                  <div class="lf-dim-bar">
+                    <div class="lf-dim-row"><span>크기(mm)</span><strong>4,290×1,770×1,570</strong></div>
+                    <div class="lf-dim-row"><span>휠베이스 / 트렁크</span><strong>2,700mm · 356/1,310L</strong></div>
+                    <div class="lf-dim-row"><span>구동 / 서스펜션</span><strong>FWD · 토션빔/멀티</strong></div>
+                  </div>
+                </div>
+                <div class="lf-rc-feats">
+                  <div>
+                    <div class="lf-feat-title">핵심 사양</div>
+                    <ul>
+                      <li>10.1" 로테이션 · T-map 내비</li>
+                      <li>파노라믹 글래스 루프(전동)</li>
+                      <li>1열 열선 · 열선 스티어링 휠</li>
+                      <li>서라운드 뷰 · V2L 3.3kW</li>
+                      <li>Active: 17"·투톤·통풍·무선충전</li>
+                    </ul>
+                  </div>
+                  <div class="lf-colors-mini">
+                    <div class="lf-c-row">
+                      <span>외장 4종</span>
+                      <div class="lf-swatches">
+                        <span class="lf-swatch" style="background:#cdc7b2;"></span>
+                        <span class="lf-swatch" style="background:#e3e7ed;"></span>
+                        <span class="lf-swatch lf-swatch-two" style="--c1:#6d7580;--c2:#e3e7ed;"></span>
+                        <span class="lf-swatch lf-swatch-two" style="--c1:#1e232a;--c2:#66788e;"></span>
+                      </div>
+                    </div>
+                    <div class="lf-int-txt">내장: Grey + Black</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ② ATTO 3 -->
+              <article class="lf-row-card">
+                <div class="lf-rc-photo">
+                  <img src="../assets/atto3.webp" alt="BYD ATTO 3" />
+                  <span class="lf-pt-pill">EV</span>
+                  <div class="lf-ncap-tag">Euro NCAP <span class="stars">★★★★★</span></div>
+                </div>
+                <div class="lf-rc-info">
+                  <div>
+                    <div class="lf-seg-tag">준중형 전기 SUV</div>
+                    <div class="lf-m-title"><h4>ATTO 3</h4><span>아토 3</span></div>
+                  </div>
+                  <div class="lf-trim-table">
+                    <div class="lf-trim-row single"><span class="tn">Plus (단일)</span><span class="tp">3,490만원</span></div>
+                  </div>
+                  <div class="lf-safety-mini">안전: <strong>성인 91% · 어린이 89%</strong></div>
+                </div>
+                <div class="lf-rc-specs">
+                  <div class="lf-kpi-grid">
+                    <div class="lf-kpi"><div class="kl">1회 충전 주행</div><div class="kv">321 km</div><div class="ks">단일 트림</div></div>
+                    <div class="lf-kpi"><div class="kl">배터리 (LFP)</div><div class="kv">60.48 kWh</div><div class="ks">Blade · CTP</div></div>
+                    <div class="lf-kpi"><div class="kl">복합 전비</div><div class="kv">4.7</div><div class="ks">km/kWh</div></div>
+                    <div class="lf-kpi"><div class="kl">최고 출력</div><div class="kv">204 ps</div><div class="ks">150kW · 310Nm</div></div>
+                  </div>
+                  <div class="lf-dim-bar">
+                    <div class="lf-dim-row"><span>크기(mm)</span><strong>4,455×1,875×1,615</strong></div>
+                    <div class="lf-dim-row"><span>휠베이스 / 트렁크</span><strong>2,720mm · 440/1,338L</strong></div>
+                    <div class="lf-dim-row"><span>구동 / 서스펜션</span><strong>FWD · 멀티링크</strong></div>
+                  </div>
+                </div>
+                <div class="lf-rc-feats">
+                  <div>
+                    <div class="lf-feat-title">핵심 사양</div>
+                    <ul>
+                      <li>15.6" 고정식 · 카카오-Map</li>
+                      <li>18" 투톤 휠 · 파노라믹 선루프</li>
+                      <li>1열 열선&amp;통풍 · 전동 테일게이트</li>
+                      <li>50W 무선충전 · HIFI 8스피커</li>
+                      <li>서라운드 뷰 · V2L 2.2kW</li>
+                    </ul>
+                  </div>
+                  <div class="lf-colors-mini">
+                    <div class="lf-c-row">
+                      <span>외장 6종</span>
+                      <div class="lf-swatches">
+                        <span class="lf-swatch" style="background:#747b84;"></span>
+                        <span class="lf-swatch" style="background:#4b6078;"></span>
+                        <span class="lf-swatch" style="background:#b01f2d;"></span>
+                        <span class="lf-swatch" style="background:#1e4a8f;"></span>
+                        <span class="lf-swatch" style="background:#dde2e8;"></span>
+                        <span class="lf-swatch" style="background:#1b1f26;"></span>
+                      </div>
+                    </div>
+                    <div class="lf-int-txt">내장: Grey · Beige+Brown</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ③ SEALION 6 DM-i -->
+              <article class="lf-row-card is-phev">
+                <div class="lf-rc-photo">
+                  <img src="../assets/sealion6.webp" alt="BYD SEALION 6 DM-i" />
+                  <span class="lf-pt-pill">DM-i PHEV</span>
+                  <div class="lf-ncap-tag">Euro NCAP <span class="stars">★★★★★</span></div>
+                </div>
+                <div class="lf-rc-info">
+                  <div>
+                    <div class="lf-seg-tag">중형 PHEV SUV</div>
+                    <div class="lf-m-title"><h4 class="long">SEALION 6 DM-i</h4><span>씨라이언 6</span></div>
+                  </div>
+                  <div class="lf-trim-table">
+                    <div class="lf-trim-row"><span class="tn">DM-i (FWD)</span><span class="tp">3,750만원</span></div>
+                    <div class="lf-trim-row"><span class="tn">AWD</span><span class="tp">4,190만원</span></div>
+                  </div>
+                  <div class="lf-safety-mini">안전: <strong>성인 90% · 어린이 86%</strong></div>
+                </div>
+                <div class="lf-rc-specs">
+                  <div class="lf-kpi-grid">
+                    <div class="lf-kpi"><div class="kl">EV 주행 (합산)</div><div class="kv">70 / 93km</div><div class="ks">총 ~982km*</div></div>
+                    <div class="lf-kpi"><div class="kl">배터리 (LFP)</div><div class="kv">18.3/26.6</div><div class="ks">kWh · 급속18kW</div></div>
+                    <div class="lf-kpi"><div class="kl">복합 연비/전비</div><div class="kv">15.2/12.7</div><div class="ks">km/L (4.2/3.6)</div></div>
+                    <div class="lf-kpi"><div class="kl">엔진 + 모터</div><div class="kv">1.5T+150kW</div><div class="ks">AWD 전·후150kW</div></div>
+                  </div>
+                  <div class="lf-dim-bar">
+                    <div class="lf-dim-row"><span>크기(mm)</span><strong>4,775×1,890×1,670</strong></div>
+                    <div class="lf-dim-row"><span>휠베이스 / 트렁크</span><strong>2,765mm · 425/1,440L</strong></div>
+                    <div class="lf-dim-row"><span>연료탱크 / 구동</span><strong>60L · FWD / AWD</strong></div>
+                  </div>
+                </div>
+                <div class="lf-rc-feats">
+                  <div>
+                    <div class="lf-feat-title">핵심 사양</div>
+                    <ul>
+                      <li>15.6" 스크린 · 12.3" 계기판</li>
+                      <li>19" 블랙 휠 · 파노라믹 선루프</li>
+                      <li>전좌석 열선&amp;1열 통풍 · 전동트렁크</li>
+                      <li>50W 무선충전 · V2L 3.3kW</li>
+                      <li>AWD: HUD·Infinity 10스피커</li>
+                    </ul>
+                  </div>
+                  <div class="lf-colors-mini">
+                    <div class="lf-c-row">
+                      <span>외장 4종</span>
+                      <div class="lf-swatches">
+                        <span class="lf-swatch" style="background:#e9edf2;"></span>
+                        <span class="lf-swatch" style="background:#939aa3;"></span>
+                        <span class="lf-swatch" style="background:#646c76;"></span>
+                        <span class="lf-swatch" style="background:#1c2026;"></span>
+                      </div>
+                    </div>
+                    <div class="lf-int-txt">내장: Black+Brown · Black</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ④ SEAL -->
+              <article class="lf-row-card">
+                <div class="lf-rc-photo">
+                  <img src="../assets/seal.webp" alt="BYD SEAL" />
+                  <span class="lf-pt-pill">EV</span>
+                  <div class="lf-ncap-tag">Euro NCAP <span class="stars">★★★★★</span></div>
+                </div>
+                <div class="lf-rc-info">
+                  <div>
+                    <div class="lf-seg-tag">중형 전기 스포츠 세단</div>
+                    <div class="lf-m-title"><h4>SEAL</h4><span>씰</span></div>
+                  </div>
+                  <div class="lf-trim-table">
+                    <div class="lf-trim-row"><span class="tn">RWD / Plus</span><span class="tp">3,990/4,190만</span></div>
+                    <div class="lf-trim-row"><span class="tn">AWD</span><span class="tp">4,690만원</span></div>
+                  </div>
+                  <div class="lf-safety-mini">안전: <strong>성인 89% · 어린이 87%</strong></div>
+                </div>
+                <div class="lf-rc-specs">
+                  <div class="lf-kpi-grid">
+                    <div class="lf-kpi"><div class="kl">1회 충전 주행</div><div class="kv">449/407km</div><div class="ks">RWD / AWD</div></div>
+                    <div class="lf-kpi"><div class="kl">배터리 (LFP)</div><div class="kv">82.56 kWh</div><div class="ks">Blade · CTB</div></div>
+                    <div class="lf-kpi"><div class="kl">복합 전비</div><div class="kv">4.7 / 4.2</div><div class="ks">km/kWh</div></div>
+                    <div class="lf-kpi"><div class="kl">최고 출력</div><div class="kv">312/530ps</div><div class="ks">360/670Nm</div></div>
+                  </div>
+                  <div class="lf-dim-bar">
+                    <div class="lf-dim-row"><span>크기(mm)</span><strong>4,800×1,875×1,460</strong></div>
+                    <div class="lf-dim-row"><span>휠베이스 / 트렁크</span><strong>2,920mm · 전53/후400L</strong></div>
+                    <div class="lf-dim-row"><span>구동 / 서스펜션</span><strong>RWD/AWD · 더블위시본</strong></div>
+                  </div>
+                </div>
+                <div class="lf-rc-feats">
+                  <div>
+                    <div class="lf-feat-title">핵심 사양</div>
+                    <ul>
+                      <li>12.8" 로테이션 · HUD · T-map</li>
+                      <li>2중 파노라믹 루프 · Dynaudio 12</li>
+                      <li>19" 휠 · 9에어백 · 전동트렁크</li>
+                      <li>Plus: 나파가죽·1열통풍·V2L케이블</li>
+                      <li>AWD: FSD 댐핑 · iTAC 토크제어</li>
+                    </ul>
+                  </div>
+                  <div class="lf-colors-mini">
+                    <div class="lf-c-row">
+                      <span>외장 4종</span>
+                      <div class="lf-swatches">
+                        <span class="lf-swatch" style="background:#e9edf2;"></span>
+                        <span class="lf-swatch" style="background:#9ba3ad;"></span>
+                        <span class="lf-swatch" style="background:#4b627a;"></span>
+                        <span class="lf-swatch" style="background:#191d23;"></span>
+                      </div>
+                    </div>
+                    <div class="lf-int-txt">내장: Thaumas Black</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ⑤ SEALION 7 -->
+              <article class="lf-row-card is-flagship">
+                <div class="lf-rc-photo">
+                  <img src="../assets/sealion7.webp" alt="BYD SEALION 7" />
+                  <span class="lf-pt-pill">EV</span>
+                  <div class="lf-ncap-tag">Euro NCAP <span class="stars">★★★★★</span></div>
+                </div>
+                <div class="lf-rc-info">
+                  <div>
+                    <div class="lf-seg-tag">중형 전기 쿠페 SUV</div>
+                    <div class="lf-m-title"><h4>SEALION 7</h4><span>씨라이언 7</span></div>
+                  </div>
+                  <div class="lf-trim-table">
+                    <div class="lf-trim-row"><span class="tn">RWD / PLUS</span><span class="tp">4,490/4,690만</span></div>
+                    <div class="lf-trim-row"><span class="tn">Dynamic AWD</span><span class="tp">5,390만원</span></div>
+                  </div>
+                  <div class="lf-safety-mini">안전: <strong>성인 87% · 어린이 93%</strong></div>
+                </div>
+                <div class="lf-rc-specs">
+                  <div class="lf-kpi-grid">
+                    <div class="lf-kpi"><div class="kl">1회 충전 주행</div><div class="kv">398/384km</div><div class="ks">RWD / AWD</div></div>
+                    <div class="lf-kpi"><div class="kl">배터리 (LFP)</div><div class="kv">82.56 kWh</div><div class="ks">Blade · CTB</div></div>
+                    <div class="lf-kpi"><div class="kl">복합 전비</div><div class="kv">4.3 / 4.0</div><div class="ks">km/kWh</div></div>
+                    <div class="lf-kpi"><div class="kl">최고 출력</div><div class="kv">312/530ps</div><div class="ks">380/690Nm</div></div>
+                  </div>
+                  <div class="lf-dim-bar">
+                    <div class="lf-dim-row"><span>크기(mm)</span><strong>4,830×1,925×1,620</strong></div>
+                    <div class="lf-dim-row"><span>휠베이스 / 트렁크</span><strong>2,930mm · 58/500/1,769L</strong></div>
+                    <div class="lf-dim-row"><span>구동 / 서스펜션</span><strong>RWD/AWD · 더블위시본</strong></div>
+                  </div>
+                </div>
+                <div class="lf-rc-feats">
+                  <div>
+                    <div class="lf-feat-title">핵심 사양</div>
+                    <ul>
+                      <li>15.6" 스크린 · T-map · FSD 댐핑</li>
+                      <li>파노라믹 루프 · 전좌석열선&amp;통풍</li>
+                      <li>50W 무선충전 · 9에어백</li>
+                      <li>PLUS: 나파가죽·HUD·Dynaudio 12</li>
+                      <li>AWD: iTAC·레드 캘리퍼·20"휠</li>
+                    </ul>
+                  </div>
+                  <div class="lf-colors-mini">
+                    <div class="lf-c-row">
+                      <span>외장 4종</span>
+                      <div class="lf-swatches">
+                        <span class="lf-swatch" style="background:#e9edf2;"></span>
+                        <span class="lf-swatch" style="background:#9ba3ad;"></span>
+                        <span class="lf-swatch" style="background:#4b627a;"></span>
+                        <span class="lf-swatch" style="background:#191d23;"></span>
+                      </div>
+                    </div>
+                    <div class="lf-int-txt">내장: Tahiti Blue · Thaumas Black</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- 3. Warranty / AS / Why BYD -->
+            <div class="lf-trust-strip">
+              <div class="lf-t-box">
+                <h4>■ BYD 업계 최고 수준 보증</h4>
+                <div class="lf-t-grid">
+                  <div class="lf-t-item">기본 보증 <strong>6년/15만km</strong></div>
+                  <div class="lf-t-item">고전압 배터리 <strong>8년/16만km</strong></div>
+                  <div class="lf-t-item">구동 장치 <strong>8년/15만km</strong></div>
+                  <div class="lf-t-item">긴급출동·견인 <strong>6년/15만km</strong></div>
+                  <div class="lf-t-item">전장·멀티 <strong>3년/6만km</strong></div>
+                  <div class="lf-t-item">조명·새시·센서 <strong>4년/10만km</strong></div>
+                </div>
+              </div>
+              <div class="lf-t-box">
+                <h4>■ 전국 AS &amp; 합리적 수리비</h4>
+                <div class="lf-t-grid">
+                  <div class="lf-t-item">서비스센터 <strong>21곳</strong> (연말 26곳)</div>
+                  <div class="lf-t-item">시간당 공임 <strong>11.5만원</strong></div>
+                  <div class="lf-t-item">워크베이 <strong>92개</strong>·일 600대</div>
+                  <div class="lf-t-item">국내 물류 <strong>부품 사전확보</strong></div>
+                  <div class="lf-t-item" style="grid-column:1/-1;">국산차(3년/6만km) 대비 <strong>2배 보증</strong> · 아우다텍스 표준 견적</div>
+                </div>
+              </div>
+              <div class="lf-t-box dark">
+                <h4>■ 왜 BYD인가?</h4>
+                <div class="lf-t-item">· <strong>블레이드 배터리(LFP)</strong> 네일 침투 통과</div>
+                <div class="lf-t-item">· <strong>수직계열화</strong> 배터리·모터·반도체 생산</div>
+                <div class="lf-t-item">· <strong>글로벌 누적 1,500만 대+</strong> · R&amp;D 12만명</div>
+              </div>
+            </div>
+
+            <!-- 4. Advisor / Dealer Contact Card (내 명함 설정 자동 연동) -->
+            <div class="lf-advisor-card">
+              <div class="lf-adv-left">
+                <div class="lf-adv-badge">
+                  시승 · 견적 문의
+                  <span>BYD KOREA</span>
+                </div>
+                <div class="lf-adv-info">
+                  <div class="lf-adv-name">
+                    <span id="lfAdvName">홍길동</span>
+                    <span class="lf-adv-role" id="lfAdvRole">세일즈 컨설턴트</span>
+                  </div>
+                  <div class="lf-adv-branch" id="lfAdvBranch">BYD 공식 딜러 · OO전시장</div>
+                </div>
+              </div>
+              <div class="lf-adv-right">
+                <div class="lf-adv-phone" id="lfAdvPhone">010-1234-5678</div>
+                <div class="lf-adv-extra" id="lfAdvExtra">시승 · 견적 · 금융 맞춤 상담 도와드립니다.</div>
+              </div>
+            </div>
+
+            <!-- 5. Micro Legal Notice -->
+            <div class="lf-legal">
+              <span>※ 표기 가격은 차량 기본 권장 소비자 가격(VAT 포함)이며, 보조금·옵션·프로모션에 따라 실구매가가 달라질 수 있습니다. (*씨라이언 6 DM-i 합산 주행거리 기준)</span>
+              <span id="lfLegalBasis">자료 기준: 2026.11.03 BYD 공식 라인업</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     BYD 차량 안내 및 스마트 계산기 허브 · 표시 가격 및 사양은 최신 공식 조건에 따라 변동될 수 있습니다.
   </footer>
 
+  <script src="../js/storage.js"></script>
+  <script src="../js/export-share.js"></script>
   <script src="../js/data-fallback.js"></script>
   <script src="../js/data-loader.js"></script>
   <script src="../js/models-sync.js"></script>
@@ -317,8 +723,92 @@
         .join("");
     }
 
+    // 리플렛 담당자 정보 자동 연동 (내 명함 설정 저장 시 반영)
+    function applyLeafletAdvisorProfile() {
+      const saved = window.BydStorage ? window.BydStorage.loadProfile() : null;
+      const p = window.BydStorage
+        ? window.BydStorage.getHeaderDisplayProfile(saved)
+        : { dealer: "BYD 공식 딜러", showroom: "OO전시장", name: "홍길동", phone: "010-1234-5678" };
+      const elName = document.getElementById("lfAdvName");
+      const elRole = document.getElementById("lfAdvRole");
+      const elBranch = document.getElementById("lfAdvBranch");
+      const elPhone = document.getElementById("lfAdvPhone");
+      const elExtra = document.getElementById("lfAdvExtra");
+
+      if (saved && window.BydStorage.hasProfile(saved)) {
+        if (elName) elName.textContent = saved.name || "담당자";
+        if (elRole) elRole.textContent = saved.title || "세일즈 컨설턴트";
+        const org = [saved.dealer, saved.showroom].filter(Boolean).join(" · ");
+        if (elBranch) elBranch.textContent = org || "BYD 공식 전시장";
+        if (elPhone) elPhone.textContent = saved.phone || p.phone;
+        const extras = [saved.kakaoLink, saved.tagline].filter(Boolean);
+        if (elExtra) elExtra.textContent = extras.length > 0 ? extras.join(" · ") : "시승 · 견적 · 금융 맞춤 상담 도와드립니다.";
+      } else {
+        if (elName) elName.textContent = p.name;
+        if (elRole) elRole.textContent = "세일즈 컨설턴트";
+        if (elBranch) elBranch.textContent = [p.dealer, p.showroom].filter(Boolean).join(" · ");
+        if (elPhone) elPhone.textContent = p.phone;
+        if (elExtra) elExtra.textContent = "시승 · 견적 · 금융 맞춤 상담 도와드립니다.";
+      }
+    }
+
+    // 리플렛 미리보기 자동 축소(모바일·태블릿 가로 스크롤 방지)
+    function updateLeafletPreviewScale() {
+      const viewport = document.getElementById("leafletPreviewViewport");
+      const scaleBox = document.getElementById("leafletScaleBox");
+      const sheet = document.getElementById("lineupLeafletSheet");
+      if (!viewport || !scaleBox || !sheet) return;
+      const avail = Math.max(240, viewport.clientWidth - 18);
+      const scale = Math.min(1, avail / 794);
+      sheet.style.transform = scale < 1 ? `scale(${scale})` : "none";
+      scaleBox.style.width = `${Math.round(794 * scale)}px`;
+      scaleBox.style.height = `${Math.round(1123 * scale)}px`;
+    }
+
+    function printLineupLeaflet() {
+      if (window.BydExportShare) {
+        window.BydExportShare.printDocument("BYD_2026_라인업_리플렛");
+      } else {
+        window.print();
+      }
+    }
+
+    async function saveLineupLeafletAsImage() {
+      const btn = document.getElementById("leafletSaveImgBtn");
+      const sheet = document.getElementById("lineupLeafletSheet");
+      if (!sheet || !window.BydExportShare) {
+        alert("이미지 저장 모듈을 불러오지 못했습니다.");
+        return;
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "이미지 생성 중...";
+      }
+      try {
+        const d = new Date();
+        const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+        await window.BydExportShare.captureAndShare(sheet, {
+          filename: `BYD_2026_라인업_리플렛_${ymd}.png`,
+          title: "2026 BYD 코리아 판매 라인업 안내",
+          width: 794,
+          scale: 2,
+          backgroundColor: "#f2f5f9"
+        });
+      } catch (e) {
+        alert("리플렛 이미지 저장 중 오류가 발생했습니다.");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "사진 저장";
+        }
+      }
+    }
+
     setWarrantyTab("ev");
     if (window.BydModelsSync) { window.BydModelsSync.syncLineupPage(); }
+    applyLeafletAdvisorProfile();
+    updateLeafletPreviewScale();
+    window.addEventListener("resize", updateLeafletPreviewScale);
   </script>
 </body>
 </html>
